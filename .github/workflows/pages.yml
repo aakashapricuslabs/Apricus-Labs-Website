@@ -26,7 +26,10 @@ jobs:
         with:
           node-version: 20
       - run: node build.js
-      - uses: actions/configure-pages@v5
+      - id: pages
+        uses: actions/configure-pages@v5
+      # Project sites are served from /<repo>/, so add that sub-folder to root-absolute links
+      - run: node .github/scripts/pages-base-path.js "${{ steps.pages.outputs.base_path }}"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
