@@ -15,8 +15,8 @@
   --line: rgba(255, 255, 255, 0.08);
   --glass: rgba(255, 255, 255, 0.035);
   --glass-border: rgba(255, 255, 255, 0.09);
-  --font-display: "Space Grotesk", system-ui, sans-serif;
-  --font-body: "Inter", system-ui, sans-serif;
+  --font-display: "Google Sans", system-ui, sans-serif;
+  --font-body: "Google Sans", system-ui, sans-serif;
   --container: 1140px;
   --radius: 14px;
   --ease: 0.25s ease;
