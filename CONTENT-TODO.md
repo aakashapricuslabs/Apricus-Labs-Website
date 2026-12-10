@@ -16,7 +16,8 @@ Supply the fact → replace the placeholder (search the code for `class="tbd`). 
 - [x] GSTIN: 27AAXCA3323N1Z4
 - [x] Founding year: 2022
 - [x] Team size: 10+
-- [ ] GeM seller status, seller ID and **GeM listing URL** (enables the "View on GeM" button on /government)
+- [x] GeM seller ID: UPXI12000457030926
+- [ ] **GeM product listing URL** (enables the "View on GeM" button on /government)
 - [ ] Udyam (MSE) registration / DPIIT startup recognition status
 - [ ] ISO 9001:2015 certificate number, issuer, issue & expiry dates
 - [ ] Make in India: products covered, supplier class, local-content %, declaration date
