@@ -4,7 +4,7 @@ Every item below is shown on the site as an amber dashed **placeholder** (`class
 Supply the fact → replace the placeholder (search the code for `class="tbd`). Grouped by who usually owns the answer.
 
 ## ⚠️ Decide before going live
-- [ ] **ISO 9001:2015 PDF is a DRAFT COPY** (certificate no. "Draft Copy", all dates XX/XX/XXXX). Replace `certificates/apricus-labs-iso-9001-2015.pdf` with the issued certificate, or remove the badge.
+- [x] **ISO 9001:2015:** issued certificate IN/61427307/5791 (ICV Assessments, 24 Aug 2026 to 23 Aug 2029) is now in `certificates/apricus-labs-iso-9001-2015.pdf`.
 - [ ] **"Make in India" PDF is issued for Nesecure Telecom Pvt Ltd's NE-WAN product**, not Apricus Labs. Replace with Apricus Labs' own declaration, or remove the badge/link. (Shown on home, footer, about, certifications, government.)
 - [ ] **NeSecure Telecom** — customer or partner? It is shown as a customer logo only.
 - [ ] **Written permission** for each of the 10 customer logos (BSNL, BESCOM, RailTel, Karnataka Police, Georgia Tech, Christ University, Govt. of Uttarakhand, NeSecure Telecom, ASM IBMR, Maharashtra Police). Higher-resolution / transparent logo files would also look much better (current files are ~150×75 px).
@@ -19,7 +19,7 @@ Supply the fact → replace the placeholder (search the code for `class="tbd`). 
 - [x] GeM seller ID: UPXI12000457030926
 - [ ] **GeM product listing URL** (enables the "View on GeM" button on /government)
 - [ ] Udyam (MSE) registration / DPIIT startup recognition status
-- [ ] ISO 9001:2015 certificate number, issuer, issue & expiry dates
+- [x] ISO 9001:2015 certificate number, issuer, issue & expiry dates
 - [ ] Make in India: products covered, supplier class, local-content %, declaration date
 - [ ] Central sales phone number (to replace the two personal mobiles on /contact)
 - [ ] Business hours

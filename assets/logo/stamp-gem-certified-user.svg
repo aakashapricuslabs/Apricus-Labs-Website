@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <linearGradient id="gemGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e2e8f0" />
+      <stop offset="50%" stop-color="#94a3b8" />
+      <stop offset="100%" stop-color="#cbd5e1" />
+    </linearGradient>
+    <filter id="gemShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#94a3b8" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+
+  <!-- Outer ring (silver: the certificate is a Silver-level award) -->
+  <circle cx="100" cy="100" r="92" fill="#080d22" stroke="url(#gemGrad)" stroke-width="4" filter="url(#gemShadow)"/>
+  <circle cx="100" cy="100" r="82" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.6"/>
+  <circle cx="100" cy="100" r="74" fill="#040714" stroke="url(#gemGrad)" stroke-width="2"/>
+
+  <!-- Top arc text -->
+  <path id="arcTopGem" d="M 32,100 A 68,68 0 0,1 168,100" fill="none"/>
+  <text font-family="'Google Sans', 'Space Grotesk', Arial, sans-serif" font-size="11" font-weight="700" fill="#cbd5e1" letter-spacing="2" text-anchor="middle">
+    <textPath href="#arcTopGem" startOffset="50%">GeM PORTAL USER</textPath>
+  </text>
+
+  <!-- Centre -->
+  <text x="100" y="94" font-family="'Google Sans', 'Space Grotesk', Arial, sans-serif" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle" letter-spacing="1">GeM</text>
+  <text x="100" y="118" font-family="'Google Sans', 'Space Grotesk', Arial, sans-serif" font-size="18" font-weight="700" fill="#cbd5e1" text-anchor="middle">SILVER</text>
+  <text x="100" y="136" font-family="'Google Sans', Arial, sans-serif" font-size="9" font-weight="600" fill="#94a3b8" text-anchor="middle" letter-spacing="1.5">CERTIFIED · 2023</text>
+
+  <!-- Laurel accent -->
+  <g fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round">
+    <path d="M 82,156 q -8,-4 -12,-12"/>
+    <path d="M 118,156 q 8,-4 12,-12"/>
+  </g>
+  <g fill="#94a3b8">
+    <ellipse cx="74" cy="150" rx="3" ry="1.6" transform="rotate(-40 74 150)"/>
+    <ellipse cx="79" cy="154" rx="3" ry="1.6" transform="rotate(-20 79 154)"/>
+    <ellipse cx="126" cy="150" rx="3" ry="1.6" transform="rotate(40 126 150)"/>
+    <ellipse cx="121" cy="154" rx="3" ry="1.6" transform="rotate(20 121 154)"/>
+    <circle cx="100" cy="156" r="2.2" fill="#cbd5e1"/>
+  </g>
+</svg>
