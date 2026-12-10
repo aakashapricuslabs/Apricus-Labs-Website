@@ -1,0 +1,134 @@
+/* =====================================================================
+   Resources section: /resources, /faq, /resources/* explainers
+   Page-specific layout only. Shared components live in /css/style.css.
+   ===================================================================== */
+
+.visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* ---------- Article hero ---------- */
+.article-hero .solution-hero-layout { max-width: 48rem; }
+.article-hero h1 { font-size: clamp(1.9rem, 4.2vw, 2.9rem); }
+.article-meta {
+  display: flex; flex-wrap: wrap; gap: 0.35rem 0; margin-top: 1.25rem;
+  color: var(--muted); font-size: 0.85rem;
+}
+.article-meta span + span::before { content: "·"; margin: 0 0.6rem; opacity: 0.6; }
+.article-hero .page-summary a,
+.page-hero .page-summary a { color: var(--cyan); text-underline-offset: 3px; }
+
+/* ---------- Article body ---------- */
+.article-section { padding-top: 3.5rem; }
+.prose h2[id], .prose h3[id], .faq-group { scroll-margin-top: calc(var(--header-h, 72px) + 1rem); }
+.prose > section > h2:first-child { margin-top: 2.75rem; }
+.prose em { color: var(--white); font-style: italic; }
+.prose a.btn { color: var(--white); text-decoration: none; }
+.prose a.btn-primary { color: #fff; }
+.prose .btn-row { margin-top: 1.25rem; }
+.prose .faq-list { margin-top: 1rem; }
+.prose .faq-answer p { margin-bottom: 0; }
+.prose .faq-answer a { color: var(--cyan); }
+.prose .data-table caption { padding-bottom: 0.5rem; }
+.prose .table-wrap:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+
+/* Key takeaways */
+.key-takeaways {
+  margin-bottom: 1.75rem; padding: 1.25rem 1.4rem 1.1rem;
+  border: 1px solid rgba(6, 182, 212, 0.35); border-radius: var(--radius);
+  background: linear-gradient(135deg, rgba(6, 182, 212, 0.08), rgba(79, 70, 229, 0.06));
+}
+.key-takeaways-title,
+.toc-title {
+  font-family: var(--font-display); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--cyan); margin-bottom: 0.6rem !important;
+}
+.key-takeaways ul { margin: 0 !important; padding-left: 1.2rem; }
+.key-takeaways li { color: var(--white); }
+.key-takeaways li::marker { color: var(--cyan); }
+.toc-title { color: var(--muted); }
+.toc ol { margin-bottom: 0 !important; }
+.prose .toc li + li { margin-top: 0; }
+
+/* Callout (e.g. "not legal advice") */
+.prose .callout {
+  padding: 1rem 1.15rem; border-radius: 0 10px 10px 0;
+  border-left: 3px solid var(--indigo); background: rgba(79, 70, 229, 0.1);
+  font-size: 0.94rem;
+}
+
+/* Two-column bullet list on wide screens */
+@media (min-width: 760px) {
+  .prose ul.two-col { columns: 2; column-gap: 2.25rem; }
+  .prose ul.two-col li { break-inside: avoid; }
+}
+
+/* Numbered steps inside prose */
+.prose ol.steps { padding-left: 0; }
+.prose ol.steps h3 { margin: 0 0 0.3rem; font-size: 1rem; }
+.prose ol.steps p { margin: 0; }
+.prose ol.steps li + li { margin-top: 0; }
+
+/* "How Apricus Labs helps": clearly separated vendor section */
+.vendor-section {
+  margin-top: 3rem; padding: 1.6rem 1.6rem 1.4rem; border-radius: 18px;
+  background: linear-gradient(135deg, rgba(79, 70, 229, 0.14), rgba(6, 182, 212, 0.06));
+  border: 1px solid var(--border-strong);
+}
+.prose .vendor-section h2 { margin-top: 0.25rem; }
+.vendor-label {
+  margin-bottom: 0 !important; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em;
+  text-transform: uppercase; color: #a5b4fc;
+}
+.vendor-section .btn-row { margin-bottom: 0; }
+@media (max-width: 520px) { .vendor-section { padding: 1.25rem 1.1rem; } }
+
+.related-more { margin-top: 1.5rem; }
+
+/* ---------- Hub ---------- */
+.tile-kicker { flex: 0 0 auto !important; font-size: 0.75rem !important; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cyan) !important; margin-top: 0.35rem; }
+
+.resource-card { display: flex; flex-direction: column; gap: 0.6rem; }
+.resource-card ul { margin: 0.25rem 0 0.25rem; flex: 1; }
+.resource-status { margin-top: 0.25rem; }
+.resource-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; margin-top: 0.5rem; }
+.resource-actions .btn-link { font-size: 0.88rem; }
+
+.deck-layout { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 3rem; align-items: center; }
+.deck-layout .lede { margin-bottom: 1.75rem; }
+.deck-panel { display: flex; flex-direction: column; gap: 0.6rem; }
+.deck-panel ul { margin-bottom: 0.25rem; }
+@media (max-width: 860px) { .deck-layout { grid-template-columns: 1fr; gap: 2rem; } }
+
+.video-card { margin: 0; display: flex; flex-direction: column; gap: 0.85rem; }
+.video-card figcaption { display: grid; gap: 0.2rem; }
+.video-card figcaption strong { font-family: var(--font-display); color: var(--white); font-size: 1rem; }
+.video-card figcaption span { color: var(--muted); font-size: 0.88rem; }
+
+/* ---------- FAQ page ---------- */
+.faq-layout { display: grid; grid-template-columns: 14rem minmax(0, 1fr); gap: 3rem; align-items: start; }
+.faq-topics {
+  position: sticky; top: calc(var(--header-h, 72px) + 1.5rem);
+  padding: 1.1rem 1.1rem 0.9rem; border-radius: 12px; background: var(--surface); border: 1px solid var(--border);
+}
+.faq-topics-title { font-family: var(--font-display); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.5rem; }
+.faq-topics ol { list-style: none; display: grid; gap: 0.15rem; }
+.faq-topics a {
+  display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;
+  padding: 0.4rem 0.5rem; border-radius: 8px; color: var(--text-soft); text-decoration: none; font-size: 0.9rem;
+}
+.faq-topics a:hover, .faq-topics a:focus-visible { background: var(--surface-2); color: var(--white); }
+.faq-count { font-size: 0.75rem; color: var(--muted); }
+.faq-groups { display: grid; gap: 3rem; min-width: 0; }
+.faq-group h2 { font-family: var(--font-display); color: var(--white); font-size: 1.45rem; letter-spacing: -0.02em; margin-bottom: 1rem; }
+.faq-group .faq-list { max-width: none; }
+.faq-answer a { color: var(--cyan); text-underline-offset: 3px; }
+
+@media (max-width: 900px) {
+  .faq-layout { grid-template-columns: 1fr; gap: 2rem; }
+  .faq-topics { position: static; }
+  .faq-topics ol { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .faq-topics a { border: 1px solid var(--border); border-radius: 999px; padding: 0.35rem 0.8rem; font-size: 0.85rem; }
+  .faq-count { display: none; }
+}

@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>What Is NDR? Network Detection &amp; Response | Apricus Labs</title>
+  <meta name="description" content="What network detection and response (NDR) is and how it works — traffic capture, flow metadata, DPI, ML baselining, MITRE ATT&amp;CK — plus a buyer checklist.">
+  <link rel="canonical" href="https://apricuslabs.io/resources/what-is-ndr">
+  <meta name="theme-color" content="#040714">
+  <meta name="robots" content="index, follow">
+  <!-- Open Graph / social share -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Apricus Labs">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:title" content="What Is NDR? Network Detection &amp; Response | Apricus Labs">
+  <meta property="og:description" content="What network detection and response (NDR) is and how it works — traffic capture, flow metadata, DPI, ML baselining, MITRE ATT&amp;CK — plus a buyer checklist.">
+  <meta property="og:url" content="https://apricuslabs.io/resources/what-is-ndr">
+  <meta property="og:image" content="https://apricuslabs.io/assets/og/og-default.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Apricus Labs — AI-driven enterprise infrastructure">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/logo/mark.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/logo/logo-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/pages/resources.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <!-- Structured data: Organization (identical on every page) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://apricuslabs.io/#organization",
+    "name": "Apricus Labs",
+    "legalName": "Apricus Labs Private Limited",
+    "url": "https://apricuslabs.io",
+    "logo": "https://apricuslabs.io/assets/logo/logo-icon.png",
+    "email": "info@apricuslabs.in",
+    "description": "Apricus Labs is a Pune-based Indian technology company that builds AI-powered IT infrastructure products — Apricus EMS (Enterprise Management System), Apricus NDR (Network Detection and Response) and Apricus SD-WAN — for government, PSUs, police, telecom, power utilities, education and MSSPs.",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Sr. No. 97, 7D/1A, Kumbharkar Vasti, Manjari Bk, Gopal Patti Haveli, Manjari Road",
+      "addressLocality": "Pune",
+      "addressRegion": "Maharashtra",
+      "postalCode": "412307",
+      "addressCountry": "IN"
+    },
+    "areaServed": "IN",
+    "hasCredential": {
+      "@type": "EducationalOccupationalCredential",
+      "credentialCategory": "certification",
+      "name": "ISO/IEC 27001:2022 Information Security Management System",
+      "identifier": "IN/65227308/8715"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://apricuslabs.io"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Resources",
+        "item": "https://apricuslabs.io/resources"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "What is NDR?",
+        "item": "https://apricuslabs.io/resources/what-is-ndr"
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": "https://apricuslabs.io/resources/what-is-ndr#article",
+    "headline": "What is NDR? Network detection and response explained",
+    "description": "What network detection and response (NDR) is and how it works — traffic capture, flow metadata, DPI, ML baselining, MITRE ATT&CK — plus a buyer checklist.",
+    "url": "https://apricuslabs.io/resources/what-is-ndr",
+    "mainEntityOfPage": "https://apricuslabs.io/resources/what-is-ndr",
+    "inLanguage": "en-IN",
+    "image": "https://apricuslabs.io/assets/og/og-default.png",
+    "datePublished": "2026-12-09",
+    "dateModified": "2026-12-09",
+    "wordCount": 1485,
+    "timeRequired": "PT7M",
+    "author": {
+      "@id": "https://apricuslabs.io/#organization"
+    },
+    "publisher": {
+      "@id": "https://apricuslabs.io/#organization"
+    },
+    "about": [
+      {
+        "@type": "Thing",
+        "name": "Network detection and response"
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is NDR the same as an intrusion detection system (IDS)?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. A traditional IDS matches traffic against signatures of known attacks. NDR usually includes signature detection but adds behavioural analytics, richer metadata, traffic history for investigation and integrations for response. It is designed to find unknown and low-and-slow activity that signatures miss."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can NDR detect threats in encrypted traffic?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, to a useful degree. Without decrypting traffic, NDR analyses TLS handshake metadata, client fingerprints, and the size and timing of connections to identify patterns such as C2 beaconing. Inspecting the encrypted payload itself requires decryption elsewhere in the network."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does NDR replace EDR or a SIEM?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. NDR sees network traffic, EDR sees activity inside managed hosts, and a SIEM correlates logs from across the environment. Each covers blind spots of the others, which is why most security operations teams use them together."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do I need to install agents to use NDR?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. NDR works from a copy of network traffic, delivered by SPAN ports, network TAPs or cloud traffic mirroring. That is why it can monitor devices that cannot run an agent, such as IoT, OT and legacy systems."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="nav-overlay" id="nav-overlay"></div>
+
+  <!-- ===== HEADER (copy verbatim; active state is set automatically by js/script.js) ===== -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="Apricus Labs — home">
+        <img class="brand-logo" src="/assets/logo/logo-wordmark.png" alt="Apricus Labs" width="250" height="34">
+      </a>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-panel" aria-label="Open menu">
+        <span></span>
+      </button>
+      <nav class="nav-panel" id="nav-panel" aria-label="Primary">
+        <ul class="nav-links">
+          <li class="nav-dropdown">
+            <button class="nav-dropdown-toggle" type="button" aria-expanded="false">Solutions <svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+            <ul class="nav-dropdown-menu">
+              <li><a href="/ems">Apricus EMS<span class="menu-desc">Enterprise Management System — IT monitoring, SIEM/SOAR, ITSM</span></a></li>
+              <li><a href="/ndr">Apricus NDR<span class="menu-desc">Network Detection &amp; Response</span></a></li>
+              <li><a href="/sd-wan">Apricus SD-WAN<span class="menu-desc">Software-defined wide-area networking</span></a></li>
+            </ul>
+          </li>
+          <li class="nav-dropdown">
+            <button class="nav-dropdown-toggle" type="button" aria-expanded="false">Industries <svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+            <ul class="nav-dropdown-menu">
+              <li><a href="/industries/government-psu">State Government &amp; PSUs</a></li>
+              <li><a href="/industries/police">Police &amp; Public Safety</a></li>
+              <li><a href="/industries/power-utilities">Power Utilities</a></li>
+              <li><a href="/industries/telecom">Telecom</a></li>
+              <li><a href="/industries/education">Education</a></li>
+              <li><a href="/industries/mssp">MSSPs &amp; Partners</a></li>
+              <li class="menu-sep" role="separator"></li>
+              <li><a href="/industries">All industries</a></li>
+            </ul>
+          </li>
+          <li><a href="/government">Government Buyers</a></li>
+          <li class="nav-dropdown">
+            <button class="nav-dropdown-toggle" type="button" aria-expanded="false">Resources <svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+            <ul class="nav-dropdown-menu">
+              <li><a href="/resources">Guides &amp; datasheets</a></li>
+              <li><a href="/customers">Customers &amp; case studies</a></li>
+              <li><a href="/trust">Trust centre</a></li>
+              <li><a href="/certifications">Certifications</a></li>
+              <li><a href="/faq">FAQ</a></li>
+            </ul>
+          </li>
+          <li class="nav-dropdown">
+            <button class="nav-dropdown-toggle" type="button" aria-expanded="false">Company <svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+            <ul class="nav-dropdown-menu">
+              <li><a href="/about">About Apricus Labs</a></li>
+              <li><a href="/about#leadership">Leadership</a></li>
+              <li><a href="/partners">Partners</a></li>
+              <li><a href="/careers">Careers</a></li>
+              <li><a href="/contact">Contact us</a></li>
+            </ul>
+          </li>
+        </ul>
+        <a class="btn btn-primary header-cta" href="/contact?interest=Request%20a%20demo#contact-form" data-track="click_demo">Request a demo</a>
+      </nav>
+    </div>
+  </header>
+  <!-- ===== /HEADER ===== -->
+
+  <main id="main">
+    <section class="solution-hero page-hero article-hero">
+      <div class="hero-bg" aria-hidden="true"><div class="orb orb-1"></div><div class="orb orb-2"></div><div class="hero-grid"></div></div>
+      <div class="container solution-hero-layout">
+        <div>
+          <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/resources">Resources</a></li><li><span aria-current="page">What is NDR?</span></li></ol></nav>
+          <p class="eyebrow">Explainer · Network security</p>
+          <h1>What is NDR? Network detection and response explained</h1>
+          <p class="solution-hero-copy">Attackers can evade an endpoint agent or delete a log, but they still have to move across the network. Network detection and response (NDR) watches that movement. This guide explains what NDR is, how it works, what it detects and how to evaluate it.</p>
+          <p class="article-meta"><span>By Apricus Labs</span><span>Published <time datetime="2026-12-09">9 December 2026</time></span><span>7 min read</span></p>
+          <p class="page-summary"><strong>Network detection and response (NDR)</strong> is a category of security tools that continuously analyses network traffic — packets and flow metadata — to detect suspicious behaviour, support investigation and trigger response. It sees every device that communicates on a monitored segment, including systems that cannot run an endpoint agent, and is most effective against lateral movement, command-and-control and data exfiltration.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-white article-section">
+      <div class="container">
+        <article class="prose mx-auto">
+          <aside class="key-takeaways" aria-labelledby="takeaways-title">
+            <p class="key-takeaways-title" id="takeaways-title">Key takeaways</p>
+            <ul>
+              <li>NDR analyses copies of network traffic — packet data and flow metadata — to detect threats that have slipped past preventive controls, then supports investigation and response.</li>
+              <li>Because it needs no agent, NDR sees devices that endpoint tools miss: IoT and OT equipment, legacy servers, printers, cameras and unmanaged laptops.</li>
+              <li>NDR is strongest at catching activity <em>between</em> systems: lateral movement, command-and-control (C2) traffic and data exfiltration.</li>
+              <li>NDR complements EDR and SIEM rather than replacing them; together they give a SOC network, endpoint and log visibility.</li>
+            </ul>
+          </aside>
+
+          <nav class="toc" aria-labelledby="toc-title">
+            <p class="toc-title" id="toc-title">On this page</p>
+            <ol>
+              <li><a href="#definition">What NDR is</a></li>
+              <li><a href="#how-it-works">How NDR works</a></li>
+              <li><a href="#use-cases">What NDR detects</a></li>
+              <li><a href="#where-it-fits">Where NDR fits alongside EDR and SIEM</a></li>
+              <li><a href="#deployment">Deployment considerations</a></li>
+              <li><a href="#buyer-checklist">NDR buyer checklist</a></li>
+              <li><a href="#how-apricus-helps">How Apricus Labs helps</a></li>
+              <li><a href="#faq">Frequently asked questions</a></li>
+            </ol>
+          </nav>
+
+          <section aria-labelledby="definition">
+            <h2 id="definition">What NDR is</h2>
+            <p>Network detection and response (NDR) is a security technology that monitors network traffic continuously, builds a picture of normal behaviour, and raises alerts when it observes activity that indicates an attack. Unlike a firewall or intrusion prevention system, which sit in the traffic path to block known-bad connections, most NDR deployments are passive: they analyse a copy of the traffic and focus on detecting and investigating threats that are already inside the network.</p>
+            <p>The category was previously known as network traffic analysis (NTA). The change of name reflects the addition of the "response" half: modern NDR tools do not only alert, they help analysts investigate — with traffic history and, in many products, packet capture — and they can trigger containment through firewalls, network access control, EDR or a SOAR platform.</p>
+          </section>
+
+          <section aria-labelledby="how-it-works">
+            <h2 id="how-it-works">How NDR works</h2>
+            <p>Most NDR products follow the same broad pipeline, although the depth of each stage varies by vendor.</p>
+            <h3>1. Traffic capture</h3>
+            <p>Sensors receive a copy of network traffic, usually from a switch <strong>SPAN</strong> (port mirroring) session or from a network <strong>TAP</strong>, a device that copies traffic passively on a link. SPAN is easy to configure on existing switches but can drop packets when the switch is under load; TAPs give a more complete copy at the cost of extra hardware. In virtual and cloud environments, sensors use virtual switch mirroring or cloud traffic-mirroring and flow-log services.</p>
+            <h3>2. Flow metadata and protocol analysis</h3>
+            <p>From the raw packets, the sensor extracts metadata: who talked to whom, when, for how long, over which ports and protocols, and how much data moved — similar to NetFlow or IPFIX records, but usually richer. Protocol parsers add context such as DNS queries and responses, HTTP hosts and user agents, SMB file operations, Kerberos and NTLM authentication events, and RDP or SSH sessions.</p>
+            <h3>3. Deep packet inspection, including encrypted traffic</h3>
+            <p>Where traffic is unencrypted, deep packet inspection (DPI) can examine payloads for malicious content and protocol misuse. Most traffic today is encrypted with TLS, and NDR does not need to decrypt it to be useful: it analyses handshake metadata (such as the server name indication and, where visible, certificate details), client fingerprints such as JA3 or JA4, and patterns in packet size and timing. Full payload inspection of encrypted sessions requires decryption elsewhere in the network.</p>
+            <h3>4. Behavioural baselining with machine learning</h3>
+            <p>Signatures catch known threats; behaviour catches the rest. NDR tools use statistical models and machine learning to learn what is normal for each host, user, subnet and protocol — typical peers, volumes, times of day and services — and flag meaningful deviations, such as a workstation suddenly authenticating to dozens of servers or a database server sending large volumes of data to an unfamiliar external address.</p>
+            <h3>5. Detections mapped to MITRE ATT&amp;CK</h3>
+            <p>Good NDR tools explain their detections. Mapping each alert to the <strong>MITRE ATT&amp;CK</strong> framework — the publicly available knowledge base of adversary tactics and techniques — tells analysts which stage of an attack they are looking at (for example discovery, lateral movement or exfiltration) and makes it easier to correlate network alerts with endpoint and log alerts.</p>
+            <h3>6. Investigation and response</h3>
+            <p>Analysts pivot from an alert to the surrounding traffic history, related hosts and, where stored, the packets themselves. Response actions range from manual (an analyst blocks an address) to automated (a playbook asks the firewall to block a C2 destination or asks EDR to isolate a host).</p>
+          </section>
+
+          <section aria-labelledby="use-cases">
+            <h2 id="use-cases">What NDR detects</h2>
+            <p>NDR is most valuable against the stages of an attack that depend on network communication:</p>
+            <ul>
+            <li><strong>Lateral movement.</strong> An attacker moving from a compromised machine to others — remote service creation over SMB, unusual RDP or SSH sessions, pass-the-hash and other credential-abuse patterns visible in authentication traffic.</li>
+            <li><strong>Command-and-control (C2).</strong> Malware "beaconing" to an external server at regular intervals, DNS tunnelling, traffic to newly registered or low-reputation domains, and unusual TLS fingerprints.</li>
+            <li><strong>Data exfiltration.</strong> Large or unusual outbound transfers, data moving to cloud storage or file-sharing services the organisation does not use, or data hidden inside protocols such as DNS.</li>
+            <li><strong>Ransomware staging.</strong> The activity that typically precedes encryption: internal network scanning, mass access to file shares, use of remote administration tools and bulk data staging before theft.</li>
+            <li><strong>Unmanaged and unknown devices.</strong> New or rogue devices appearing on the network, and risky behaviour from IoT and operational technology (OT) systems that cannot host an agent.</li>
+            </ul>
+          </section>
+
+          <section aria-labelledby="where-it-fits">
+            <h2 id="where-it-fits">Where NDR fits alongside EDR and SIEM</h2>
+            <p>NDR is one of three complementary sources of detection in a security operations centre. Endpoint detection and response (EDR) sees what happens <em>inside</em> a managed host; a SIEM collects and correlates logs from across the estate; NDR sees the traffic <em>between</em> systems — including systems that have no agent and produce no useful logs. Our guide <a href="/resources/ndr-vs-edr-vs-siem">NDR vs EDR vs SIEM</a> compares the three in detail.</p>
+          </section>
+
+          <section aria-labelledby="deployment">
+            <h2 id="deployment">Deployment considerations</h2>
+            <ul>
+            <li><strong>Sensor placement.</strong> Decide which traffic matters most. Internet-facing (north–south) traffic reveals C2 and exfiltration; internal (east–west) traffic between server segments, user networks and data centres reveals lateral movement.</li>
+            <li><strong>SPAN or TAP.</strong> Check switch capacity for mirroring sessions and whether packet loss on SPAN is acceptable for each link.</li>
+            <li><strong>Sizing.</strong> Size sensors for peak — not average — throughput, and plan for growth. Ask how licensing behaves when traffic spikes during an incident.</li>
+            <li><strong>Retention.</strong> Metadata is compact and can be kept for months; full packet capture is storage-intensive and is usually kept for days. Align retention with your investigation and regulatory needs.</li>
+            <li><strong>Data residency.</strong> Network metadata can contain personal and sensitive information. Confirm where it is processed and stored — on-premises or in which cloud region.</li>
+            <li><strong>Integrations.</strong> Plan how detections reach your SIEM, ticketing system and response tools.</li>
+            </ul>
+          </section>
+
+          <section aria-labelledby="buyer-checklist">
+            <h2 id="buyer-checklist">NDR buyer checklist</h2>
+            <p>Use these questions to compare NDR products in a proof of concept.</p>
+            <div class="table-wrap" role="region" aria-labelledby="ndr-checklist-caption" tabindex="0">
+            <table class="data-table">
+            <caption id="ndr-checklist-caption">Questions to ask NDR vendors</caption>
+            <thead><tr><th scope="col">Question</th><th scope="col">Why it matters</th></tr></thead>
+            <tbody>
+            <tr><th scope="row">Which deployment options are supported — physical, virtual, cloud, air-gapped?</th><td>Must match your data centres, branches and security policies.</td></tr>
+            <tr><th scope="row">How is encrypted traffic analysed without decryption?</th><td>Most traffic is TLS; metadata and fingerprint analysis determine real-world coverage.</td></tr>
+            <tr><th scope="row">Are detections explained and mapped to MITRE ATT&amp;CK?</th><td>Analysts need context to triage quickly and correlate with other tools.</td></tr>
+            <tr><th scope="row">How much traffic history and packet capture can be retained, and where?</th><td>Determines how far back an investigation can go and where data resides.</td></tr>
+            <tr><th scope="row">What response integrations exist — firewall, NAC, EDR, SIEM, SOAR?</th><td>Detection without a fast path to containment leaves the attacker time.</td></tr>
+            <tr><th scope="row">How is the product licensed, and what happens during traffic spikes?</th><td>Volume-based pricing can create unplanned costs during an attack.</td></tr>
+            <tr><th scope="row">How noisy is it in your environment during the proof of concept?</th><td>Alert volume and false positives decide whether a small team can run it.</td></tr>
+            </tbody>
+            </table>
+            </div>
+          </section>
+
+          <section class="vendor-section" aria-labelledby="how-apricus-helps">
+            <p class="vendor-label">From Apricus Labs</p>
+            <h2 id="how-apricus-helps">How Apricus Labs helps</h2>
+            <p><a href="/ndr">Apricus NDR (Network Detection and Response)</a> uses lightweight, software-based sensors deployed passively and out-of-band from a SPAN port, so it does not sit in the traffic path. It applies AI-driven behavioural analytics, maps detections to MITRE ATT&amp;CK, supports both filter-based and natural-language threat hunting, and offers live packet capture for forensic investigation.</p>
+            <div class="btn-row">
+            <a class="btn btn-primary" href="/contact?interest=Apricus%20NDR%20demo#contact-form" data-track="click_demo">Request an NDR demo</a>
+            <a class="btn btn-secondary" href="/ndr">Explore Apricus NDR</a>
+            </div>
+          </section>
+
+          <section aria-labelledby="faq">
+            <h2 id="faq">Frequently asked questions</h2>
+            <div class="faq-list">
+              <details class="faq-item">
+                <summary>Is NDR the same as an intrusion detection system (IDS)?</summary>
+                <div class="faq-answer">
+                  <p>No. A traditional IDS matches traffic against signatures of known attacks. NDR usually includes signature detection but adds behavioural analytics, richer metadata, traffic history for investigation and integrations for response. It is designed to find unknown and low-and-slow activity that signatures miss.</p>
+                </div>
+              </details>
+              <details class="faq-item">
+                <summary>Can NDR detect threats in encrypted traffic?</summary>
+                <div class="faq-answer">
+                  <p>Yes, to a useful degree. Without decrypting traffic, NDR analyses TLS handshake metadata, client fingerprints, and the size and timing of connections to identify patterns such as C2 beaconing. Inspecting the encrypted payload itself requires decryption elsewhere in the network.</p>
+                </div>
+              </details>
+              <details class="faq-item">
+                <summary>Does NDR replace EDR or a SIEM?</summary>
+                <div class="faq-answer">
+                  <p>No. NDR sees network traffic, EDR sees activity inside managed hosts, and a SIEM correlates logs from across the environment. Each covers blind spots of the others, which is why most security operations teams use them together.</p>
+                </div>
+              </details>
+              <details class="faq-item">
+                <summary>Do I need to install agents to use NDR?</summary>
+                <div class="faq-answer">
+                  <p>No. NDR works from a copy of network traffic, delivered by SPAN ports, network TAPs or cloud traffic mirroring. That is why it can monitor devices that cannot run an agent, such as IoT, OT and legacy systems.</p>
+                </div>
+              </details>
+            </div>
+          </section>
+        </article>
+      </div>
+    </section>
+
+    <section class="section section-light">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Keep reading</p>
+          <h2 class="section-title">Related guides</h2>
+        </div>
+        <div class="related">
+          <a class="tile" href="/resources/ndr-vs-edr-vs-siem">
+            <span class="tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5-10-5Z"/><path d="m2 16 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg></span>
+            <h3>NDR vs EDR vs SIEM</h3>
+            <p>What each tool sees, where each is blind, and how network, endpoint and log telemetry work together in a SOC — with the role of SOAR.</p>
+            <span class="tile-more">Read the explainer</span>
+          </a>
+          <a class="tile" href="/resources/sd-wan-vs-mpls">
+            <span class="tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="5" rx="1"/><rect x="2" y="17" width="6" height="5" rx="1"/><rect x="16" y="17" width="6" height="5" rx="1"/><path d="M12 7v5M5 17v-2.5h14V17"/></svg></span>
+            <h3>SD-WAN vs MPLS</h3>
+            <p>Cost model, provisioning, application-aware routing, SLAs and security compared — plus a practical hybrid migration approach.</p>
+            <span class="tile-more">Read the explainer</span>
+          </a>
+          <a class="tile" href="/resources/cert-in-directions-explained">
+            <span class="tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.4 8 9 4.6-.6 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+            <h3>CERT-In Directions explained</h3>
+            <p>The April 2022 Directions in plain language: 6-hour incident reporting, 180-day log retention in India, NTP clock sync and more.</p>
+            <span class="tile-more">Read the explainer</span>
+          </a>
+          <a class="tile" href="/ndr">
+            <span class="tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12l6-6"/></svg></span>
+            <h3>Apricus NDR</h3>
+            <p>Network Detection and Response with behavioural analytics, threat hunting and live PCAP, deployed passively from a SPAN port.</p>
+            <span class="tile-more">Explore the product</span>
+          </a>
+        </div>
+        <p class="related-more"><a class="btn-link" href="/resources">All resources</a></p>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="container">
+        <h2>See network detection in your environment</h2>
+        <p>Walk through Apricus NDR with our engineers against your own network context. We reply within one business day.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary btn-lg" href="/contact?interest=Apricus%20NDR%20demo#contact-form" data-track="click_demo">Request an NDR demo</a>
+          <a class="btn btn-secondary btn-lg" href="/contact?interest=Capability%20deck#contact-form" data-track="click_deck">Download capability deck</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER (copy verbatim) ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid footer-grid-5">
+        <div class="footer-brand">
+          <img src="/assets/logo/logo-wordmark.png" alt="Apricus Labs" width="220" height="30" loading="lazy">
+          <p>Apricus Labs builds AI-powered IT infrastructure products — Apricus EMS, Apricus NDR and Apricus SD-WAN — for government, PSUs, police, telecom, power utilities, education and MSSPs across India.</p>
+        </div>
+        <div>
+          <h2>Solutions</h2>
+          <ul>
+            <li><a href="/ems">Apricus EMS</a></li>
+            <li><a href="/ndr">Apricus NDR</a></li>
+            <li><a href="/sd-wan">Apricus SD-WAN</a></li>
+            <li><a href="/government">Government buyers</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Industries</h2>
+          <ul>
+            <li><a href="/industries/government-psu">Government &amp; PSUs</a></li>
+            <li><a href="/industries/police">Police</a></li>
+            <li><a href="/industries/power-utilities">Power utilities</a></li>
+            <li><a href="/industries/telecom">Telecom</a></li>
+            <li><a href="/industries/education">Education</a></li>
+            <li><a href="/industries/mssp">MSSPs</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Company</h2>
+          <ul>
+            <li><a href="/about">About us</a></li>
+            <li><a href="/customers">Customers</a></li>
+            <li><a href="/partners">Partners</a></li>
+            <li><a href="/careers">Careers</a></li>
+            <li><a href="/contact">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Trust &amp; resources</h2>
+          <ul>
+            <li><a href="/trust">Trust centre</a></li>
+            <li><a href="/certifications">Certifications</a></li>
+            <li><a href="/resources">Resources</a></li>
+            <li><a href="/faq">FAQ</a></li>
+            <li><a href="mailto:info@apricuslabs.in">info@apricuslabs.in</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-stamps">
+        <a href="/certifications#make-in-india" title="Make in India"><img src="/assets/logo/stamp-make-in-india.png" alt="Make in India" loading="lazy"></a>
+        <a href="/certifications#iso-9001" title="ISO 9001:2015"><img src="/assets/logo/stamp-iso-9001.png" alt="ISO 9001:2015" loading="lazy"></a>
+        <a href="/certifications#iso-27001" title="ISO/IEC 27001:2022"><img src="/assets/logo/stamp-iso-27001.png" alt="ISO/IEC 27001:2022" loading="lazy"></a>
+      </div>
+
+      <div class="footer-legal">
+        <p><strong>Apricus Labs Private Limited</strong> · CIN: <span class="tbd">to be added</span> · GSTIN: <span class="tbd">to be added</span></p>
+        <address>Registered office: Sr. No. 97, 7D/1A, Kumbharkar Vasti, Manjari Bk, Manjari Road, Pune 412307, Maharashtra, India</address>
+      </div>
+      <div class="footer-bottom" style="margin-top:1rem">
+        <p class="copyright">© <span id="year">2026</span> Apricus Labs Private Limited. All rights reserved.</p>
+        <ul>
+          <li><a href="/privacy">Privacy Policy</a></li>
+          <li><a href="/terms">Terms of Use</a></li>
+          <li><a href="/sitemap.xml">Sitemap</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <!-- ===== /FOOTER ===== -->
+
+  <script src="/js/script.js" defer></script>
+</body>
+</html>

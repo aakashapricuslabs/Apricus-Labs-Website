@@ -1,0 +1,67 @@
+/* =====================================================================
+   Company pages: /about, /careers, /partners
+   Page-specific layout only. Shared components live in /css/style.css.
+   ===================================================================== */
+
+/* About: company description + facts panel */
+.company-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 3rem;
+  align-items: start;
+}
+.company-intro .lede { margin-bottom: 1rem; }
+.company-intro .lede:last-of-type { margin-bottom: 0; }
+.company-intro .pill-row { margin-top: 1.5rem; }
+.company-intro .feature-list { grid-template-columns: 1fr; margin-bottom: 1.25rem; }
+.company-intro .feature-list a { color: var(--white); font-weight: 600; text-underline-offset: 3px; }
+.company-intro .feature-list a:hover { color: var(--cyan); }
+
+.facts-table { min-width: 0; }
+.facts-table tbody th { width: 40%; font-size: 0.88rem; }
+.facts-table td { overflow-wrap: anywhere; }
+.facts-table td a { color: var(--cyan); text-underline-offset: 3px; }
+.facts-table address { font-style: normal; }
+
+/* Our story: keep copy column readable */
+.story-copy .lede { margin-bottom: 1rem; }
+.story-copy .complexity-tags { margin-bottom: 1.25rem; }
+
+/* Leadership */
+.leader-card .leader-links { margin-top: auto; padding-top: 0.25rem; }
+
+/* Milestones: cap the measure */
+.timeline-wrap { max-width: 46rem; }
+
+/* Link blocks (Partners / Careers / Press) and generic panels with a trailing link */
+.panel .btn-link { margin-top: 0.85rem; }
+.panel-stack { display: flex; flex-direction: column; }
+.panel-stack p { flex: 1; }
+.panel a:not(.btn):not(.btn-link) { color: var(--cyan); text-underline-offset: 3px; }
+
+/* Certifications strip */
+.cert-strip .cert-stamps-banner { margin: 0; }
+.cert-strip .cert-stamp-label { text-align: center; }
+
+/* Careers / partners: two-column text + aside */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 2.5rem;
+  align-items: start;
+}
+.split .lede { margin-bottom: 1rem; }
+
+/* CTA band: centre the button row */
+.cta-band .btn-row { justify-content: center; }
+
+@media (max-width: 900px) {
+  .company-intro,
+  .split { grid-template-columns: 1fr; gap: 2rem; }
+}
+
+/* Careers: note under the open-roles placeholder */
+.tbd-block + .lede { margin-top: 1.5rem; margin-bottom: 0; }
+
+/* Inline links inside step lists */
+.steps a { color: var(--cyan); text-underline-offset: 3px; }

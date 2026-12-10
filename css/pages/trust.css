@@ -1,0 +1,98 @@
+/* =====================================================================
+   Trust pages: /trust, /certifications, /customers
+   Page-specific layout only. Shared components live in /css/style.css.
+   ===================================================================== */
+
+/* Jump links (pill-styled anchors) */
+.jump-links { margin-top: 1.5rem; }
+.jump-links a.pill { text-decoration: none; transition: background var(--ease), border-color var(--ease); }
+.jump-links a.pill:hover,
+.jump-links a.pill:focus-visible { background: rgba(6,182,212,0.18); border-color: rgba(6,182,212,0.55); }
+
+/* Certification detail: badge column + facts column */
+.cert-detail {
+  display: grid;
+  grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+  gap: 2.5rem;
+  align-items: start;
+}
+.cert-badge {
+  display: flex; flex-direction: column; align-items: center; gap: 1rem;
+  padding: 1.75rem 1.25rem; border-radius: var(--radius);
+  background: var(--surface); border: 1px solid var(--border);
+  text-align: center;
+  position: sticky; top: calc(var(--header-h) + 1.5rem);
+}
+.cert-badge .cert-stamp-img { height: 140px; }
+.cert-badge .cert-stamp-img.is-wide { height: auto; width: 100%; max-width: 13rem; }
+.cert-badge .btn { width: 100%; justify-content: center; }
+.cert-badge .cert-stamp-label { margin: 0; }
+.cert-body > .lede { margin-bottom: 1.25rem; }
+.cert-body .table-wrap { margin-bottom: 1.25rem; }
+.cert-body .tbd-block { margin-top: 1.25rem; }
+.cert-scope {
+  margin: 0; padding: 1rem 1.15rem; border-left: 3px solid var(--indigo);
+  background: rgba(79,70,229,0.08); border-radius: 0 10px 10px 0;
+  color: var(--text-soft); font-size: 0.95rem;
+}
+.cert-scope cite { display: block; margin-top: 0.4rem; font-style: normal; font-size: 0.8rem; color: var(--muted); }
+.verify-note { margin-top: 1rem; color: var(--muted); font-size: 0.9rem; }
+.verify-note a, .facts-table a, .trust-copy a:not(.btn):not(.btn-link) { color: var(--cyan); text-underline-offset: 3px; }
+
+/* Facts tables (certificate details): allow wrapping on small screens */
+.facts-table { min-width: 0; }
+.facts-table tbody th { width: 34%; font-size: 0.88rem; }
+.facts-table td { overflow-wrap: anywhere; }
+.facts-table address { font-style: normal; }
+
+/* Certification summary tiles on /trust */
+.cert-tile { align-items: flex-start; }
+.cert-tile .cert-stamp-img { height: 72px; margin-bottom: 0.25rem; }
+.cert-tile .cert-stamp-img.is-wide { height: 56px; }
+
+/* Two-column copy + aside */
+.trust-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 2.5rem;
+  align-items: start;
+}
+.trust-copy .lede { margin-bottom: 1rem; }
+.trust-copy .lede:last-child { margin-bottom: 0; }
+.stack { display: grid; gap: 1.25rem; }
+
+/* Feature items on this page use h3 */
+.feature-item h3 { font-family: var(--font-display); color: var(--white); font-size: 1.05rem; margin-bottom: 0.5rem; letter-spacing: -0.01em; }
+.feature-item .tbd { margin-top: 0.6rem; }
+
+/* SLA table */
+.sla-table td .tbd { white-space: nowrap; }
+.table-note { margin-top: 1rem; color: var(--muted); font-size: 0.88rem; }
+
+/* Customers */
+.customer-card { min-width: 0; }
+.case-list { display: grid; gap: 1.5rem; }
+.case-card .pill { margin-bottom: 0.85rem; }
+.case-card dl { display: grid; gap: 0.75rem; margin: 0; }
+.case-card dt { font-family: var(--font-display); color: var(--white); font-size: 0.9rem; font-weight: 600; }
+.case-card dd { margin: 0.2rem 0 0; color: var(--text-soft); font-size: 0.92rem; }
+.case-side { display: grid; gap: 1rem; }
+.case-side .tbd-block { font-size: 0.86rem; }
+.case-side .tbd-block ul { margin: 0.5rem 0 0; padding-left: 1.1rem; display: grid; gap: 0.2rem; }
+
+/* CTA band: centre the button row */
+.cta-band .btn-row { justify-content: center; }
+
+@media (max-width: 900px) {
+  .cert-detail, .trust-split { grid-template-columns: 1fr; gap: 1.75rem; }
+  .cert-badge { max-width: 22rem; position: static; }
+}
+
+/* Spacing + inline links */
+.after-table { margin-top: 1.25rem; }
+.lede a:not(.btn), .panel a:not(.btn):not(.btn-link) { color: var(--cyan); text-underline-offset: 3px; }
+.panel .btn-link { margin-top: 0.85rem; }
+.tbd-block.table-note { margin-top: 1.25rem; color: #fcd34d; font-size: 0.92rem; }
+ul.customer-grid { list-style: none; margin: 0; padding: 0; }
+.case-card h3 .tbd { font-size: 0.75em; }
+.case-card blockquote.quote p { margin: 0; }

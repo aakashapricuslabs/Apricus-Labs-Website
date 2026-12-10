@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apricus EMS: IT Monitoring, SIEM/SOAR &amp; ITSM | Apricus Labs</title>
+  <meta name="description" content="Apricus EMS (Enterprise Management System): IT monitoring with AIOps, SIEM &amp; SOAR, network monitoring, APM, IT asset management and ITSM in one system.">
+  <link rel="canonical" href="https://apricuslabs.io/ems">
+  <meta name="theme-color" content="#040714">
+  <meta name="robots" content="index, follow">
+  <!-- Open Graph / social share -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Apricus Labs">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:title" content="Apricus EMS: IT Monitoring, SIEM/SOAR &amp; ITSM | Apricus Labs">
+  <meta property="og:description" content="Apricus EMS (Enterprise Management System): IT monitoring with AIOps, SIEM &amp; SOAR, network monitoring, APM, IT asset management and ITSM in one system.">
+  <meta property="og:url" content="https://apricuslabs.io/ems">
+  <meta property="og:image" content="https://apricuslabs.io/assets/og/og-default.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Apricus Labs — AI-driven enterprise infrastructure">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/logo/mark.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/logo/logo-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/pages/ems.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <!-- Structured data: Organization (identical on every page) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://apricuslabs.io/#organization",
+    "name": "Apricus Labs",
+    "legalName": "Apricus Labs Private Limited",
+    "url": "https://apricuslabs.io",
+    "logo": "https://apricuslabs.io/assets/logo/logo-icon.png",
+    "email": "info@apricuslabs.in",
+    "description": "Apricus Labs is a Pune-based Indian technology company that builds AI-powered IT infrastructure products — Apricus EMS (Enterprise Management System), Apricus NDR (Network Detection and Response) and Apricus SD-WAN — for government, PSUs, police, telecom, power utilities, education and MSSPs.",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Sr. No. 97, 7D/1A, Kumbharkar Vasti, Manjari Bk, Gopal Patti Haveli, Manjari Road",
+      "addressLocality": "Pune",
+      "addressRegion": "Maharashtra",
+      "postalCode": "412307",
+      "addressCountry": "IN"
+    },
+    "areaServed": "IN",
+    "hasCredential": {
+      "@type": "EducationalOccupationalCredential",
+      "credentialCategory": "certification",
+      "name": "ISO/IEC 27001:2022 Information Security Management System",
+      "identifier": "IN/65227308/8715"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://apricuslabs.io/" },
+      { "@type": "ListItem", "position": 2, "name": "Apricus EMS", "item": "https://apricuslabs.io/ems" }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "@id": "https://apricuslabs.io/ems#software",
+    "name": "Apricus EMS",
+    "alternateName": "Apricus EMS (Enterprise Management System)",
+    "url": "https://apricuslabs.io/ems",
+    "applicationCategory": "BusinessApplication",
+    "applicationSubCategory": "Enterprise Management System / IT monitoring",
+    "description": "Apricus EMS (Enterprise Management System) is an AI-powered IT monitoring and operations system from Apricus Labs. It combines ITOps with AIOps, SIEM and SOAR, network monitoring (NMS), application performance monitoring (APM), IT asset management (ITAM) and IT service management (ITSM).",
+    "featureList": [
+      "ITOps and AIOps: unified operations visibility, AI event correlation, root cause analysis, predictive failure forecasting",
+      "SIEM: log management, event correlation, MITRE ATT&CK mapping, UEBA, STIX/TAXII threat intelligence",
+      "SOAR: low-code playbook automation, cross-platform orchestration, case management",
+      "Network monitoring (NMS): fault, performance, configuration and SLA management, NetFlow and Syslog analysis, topology mapping",
+      "Application performance monitoring (APM) with OpenTelemetry",
+      "IT asset management (ITAM): discovery, inventory and lifecycle management",
+      "IT service management (ITSM): incident, problem, change and service request management, SLA tracking, CMDB"
+    ],
+    "publisher": { "@id": "https://apricuslabs.io/#organization" },
+    "creator": { "@id": "https://apricuslabs.io/#organization" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is Apricus EMS?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Apricus EMS (Enterprise Management System) is an AI-powered IT monitoring and operations system built by Apricus Labs in Pune, India. It gives IT, network and security teams one view of infrastructure, networks, applications, assets and service desks, and uses AI to correlate events, find root causes and automate response."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Which modules does Apricus EMS include?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Apricus EMS includes six modules: ITOps with AIOps, SIEM & SOAR, Network Monitoring (NMS), Application Performance Monitoring (APM), IT Asset Management (ITAM) and IT Service Management (ITSM). The modules share the same data, so an alert, the affected asset and the resulting ticket stay linked."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does Apricus EMS include a service desk?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Apricus EMS includes an ITIL-aligned IT Service Management (ITSM) module with incident, problem, change and service request management, a self-service portal, SLA tracking and escalation, and a CMDB populated by ITAM asset discovery. EMS alerts and SOAR playbooks open and update tickets automatically."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does Apricus EMS help with CERT-In's 2022 directions?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Apricus EMS supports the operational side of the CERT-In directions of 28 April 2022: SIEM detection and SOAR case management help teams identify and document incidents quickly for the 6-hour reporting window, and centralised log management supports the 180-day log retention requirement. Compliance itself remains the responsibility of each organisation."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Which data sources and tools can Apricus EMS integrate with?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Apricus EMS ingests Syslog, JSON and CEF logs, NetFlow and network telemetry, OpenTelemetry data from applications, and STIX/TAXII threat-intelligence feeds. SOAR playbooks integrate with firewalls, EDR, identity and access management (IAM) and cloud platforms to block malicious IPs, disable accounts and isolate endpoints."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="nav-overlay" id="nav-overlay"></div>
+
+  <!-- ===== HEADER (copy verbatim; active state is set automatically by js/script.js) ===== -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="Apricus Labs — home">
+        <img class="brand-logo" src="/assets/logo/logo-wordmark.png" alt="Apricus Labs" width="250" height="34">
+      </a>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-panel" aria-label="Open menu">
+        <span></span>
+      </button>
+      <nav class="nav-panel" id="nav-panel" aria-label="Primary">
+        <ul class="nav-links">
+          <li class="nav-dropdown">
+            <button class="nav-dropdown-toggle" type="button" aria-expanded="false">Solutions <svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+            <ul class="nav-dropdown-menu">
+              <li><a href="/ems">Apricus EMS<span class="menu-desc">Enterprise Management System — IT monitoring, SIEM/SOAR, ITSM</span></a></li>
+              <li><a href="/ndr">Apricus NDR<span class="menu-desc">Network Detection &amp; Response</span></a></li>
+              <li><a href="/sd-wan">Apricus SD-WAN<span class="menu-desc">Software-defined wide-area networking</span></a></li>
+            </ul>
+          </li>
+          <li class="nav-dropdown">
+            <button class="nav-dropdown-toggle" type="button" aria-expanded="false">Industries <svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+            <ul class="nav-dropdown-menu">
+              <li><a href="/industries/government-psu">State Government &amp; PSUs</a></li>
+              <li><a href="/industries/police">Police &amp; Public Safety</a></li>
+              <li><a href="/industries/power-utilities">Power Utilities</a></li>
+              <li><a href="/industries/telecom">Telecom</a></li>
+              <li><a href="/industries/education">Education</a></li>
+              <li><a href="/industries/mssp">MSSPs &amp; Partners</a></li>
+              <li class="menu-sep" role="separator"></li>
+              <li><a href="/industries">All industries</a></li>
+            </ul>
+          </li>
+          <li><a href="/government">Government Buyers</a></li>
+          <li class="nav-dropdown">
+            <button class="nav-dropdown-toggle" type="button" aria-expanded="false">Resources <svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+            <ul class="nav-dropdown-menu">
+              <li><a href="/resources">Guides &amp; datasheets</a></li>
+              <li><a href="/customers">Customers &amp; case studies</a></li>
+              <li><a href="/trust">Trust centre</a></li>
+              <li><a href="/certifications">Certifications</a></li>
+              <li><a href="/faq">FAQ</a></li>
+            </ul>
+          </li>
+          <li class="nav-dropdown">
+            <button class="nav-dropdown-toggle" type="button" aria-expanded="false">Company <svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+            <ul class="nav-dropdown-menu">
+              <li><a href="/about">About Apricus Labs</a></li>
+              <li><a href="/about#leadership">Leadership</a></li>
+              <li><a href="/partners">Partners</a></li>
+              <li><a href="/careers">Careers</a></li>
+              <li><a href="/contact">Contact us</a></li>
+            </ul>
+          </li>
+        </ul>
+        <a class="btn btn-primary header-cta" href="/contact?interest=Request%20a%20demo#contact-form" data-track="click_demo">Request a demo</a>
+      </nav>
+    </div>
+  </header>
+  <!-- ===== /HEADER ===== -->
+
+  <main id="main">
+
+    <!-- ===== Hero ===== -->
+    <section class="solution-hero ems-hero">
+      <div class="hero-bg" aria-hidden="true"><div class="orb orb-1"></div><div class="orb orb-2"></div><div class="hero-grid"></div></div>
+      <div class="container solution-hero-layout">
+        <div>
+          <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><span aria-current="page">Apricus EMS</span></li></ol></nav>
+          <p class="eyebrow">Enterprise Management System · IT monitoring</p>
+          <h1>Apricus EMS — Enterprise Management System for IT monitoring, security and service management</h1>
+          <p class="solution-hero-copy">Apricus EMS (Enterprise Management System) gives IT, network and security teams full-stack visibility from monitoring to intelligent operations — across infrastructure, networks, applications and microservices. It is AI-native, scalable to enterprise-grade deployments, and hybrid and cloud-native ready.</p>
+          <div class="btn-row">
+            <a class="btn btn-primary btn-lg" href="/contact?interest=Apricus%20EMS%20demo#contact-form" data-track="click_demo">Request an EMS demo</a>
+            <a class="btn btn-secondary btn-lg" href="/contact?interest=Datasheet#contact-form">Request datasheet</a>
+          </div>
+          <p class="page-summary"><strong>Apricus EMS</strong> is an AI-powered Enterprise Management System from Apricus Labs, Pune. It combines six modules — ITOps with AIOps, SIEM &amp; SOAR, network monitoring (NMS), application performance monitoring (APM), IT asset management (ITAM) and IT service management (ITSM) — so that alerts, assets and tickets share one operational view. It is built for government departments, PSUs, police, telecom, power utilities, education and MSSPs.</p>
+        </div>
+        <div class="solution-hero-image">
+          <img src="/assets/images/eam-dashboard.svg" alt="Illustration of an IT monitoring dashboard with status tiles and trend charts" width="800" height="600">
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Module overview ===== -->
+    <section class="section section-light" id="modules" aria-labelledby="modules-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Modules</p>
+          <h2 class="section-title" id="modules-title">Six modules that share one view of your estate</h2>
+          <p class="lede">Each module covers a distinct operational job. Because they share telemetry, an alert in one module carries its context — the affected asset, the network path, the open ticket — into the others.</p>
+        </div>
+        <nav aria-label="Apricus EMS modules">
+          <ul class="ems-module-grid">
+            <li>
+              <a class="tile" href="#aiops">
+                <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span>
+                <h3>ITOps (AIOps)</h3>
+                <p>Unified operations visibility, AI event correlation, root cause analysis and failure forecasting.</p>
+                <span class="tile-more">Explore ITOps</span>
+              </a>
+            </li>
+            <li>
+              <a class="tile" href="#siem-soar">
+                <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+                <h3>SIEM &amp; SOAR</h3>
+                <p>Log management, threat detection, UEBA, playbook automation and case management for the SOC.</p>
+                <span class="tile-more">Explore SIEM &amp; SOAR</span>
+              </a>
+            </li>
+            <li>
+              <a class="tile" href="#network-monitoring">
+                <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="5" rx="1"/><rect x="2.5" y="16.5" width="6" height="5" rx="1"/><rect x="15.5" y="16.5" width="6" height="5" rx="1"/><path d="M12 7.5v4M5.5 16.5v-2.5h13v2.5"/></svg></span>
+                <h3>Network Monitoring (NMS)</h3>
+                <p>Fault, performance, configuration and SLA management across routers, switches, firewalls, SD-WAN and VSAT.</p>
+                <span class="tile-more">Explore NMS</span>
+              </a>
+            </li>
+            <li>
+              <a class="tile" href="#apm">
+                <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 13l4-4M12 3v2"/></svg></span>
+                <h3>Application Performance (APM)</h3>
+                <p>Response times, transactions, microservices and database queries, instrumented with OpenTelemetry.</p>
+                <span class="tile-more">Explore APM</span>
+              </a>
+            </li>
+            <li>
+              <a class="tile" href="#itam">
+                <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></span>
+                <h3>IT Asset Management (ITAM)</h3>
+                <p>Discovery, onboarding, tagging, inventory and lifecycle management of hardware and software assets.</p>
+                <span class="tile-more">Explore ITAM</span>
+              </a>
+            </li>
+            <li>
+              <a class="tile" href="#itsm">
+                <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v4a3 3 0 0 0 0 6v4H4v-4a3 3 0 0 0 0-6V5Z"/><path d="M10 9h4M10 15h4"/></svg></span>
+                <h3>IT Service Management (ITSM)</h3>
+                <p>Incident, problem, change and service request management with SLA tracking and a CMDB.</p>
+                <span class="tile-more">Explore ITSM</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ===== ITOps / AIOps ===== -->
+    <section class="section section-white ems-module" id="aiops" aria-labelledby="aiops-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Module 1 · ITOps</p>
+          <h2 class="section-title" id="aiops-title">ITOps with AIOps: intelligent operations at enterprise scale</h2>
+          <p class="lede">One operational view across data centres, networks, cloud, applications and IoT, with AI that cuts through alert noise and points teams to the cause — not just the symptom.</p>
+        </div>
+        <div class="feature-grid feature-grid-3">
+          <article class="feature-item">
+            <h3>Unified operations visibility</h3>
+            <p>A single dashboard across data centres, networks, cloud, applications and IoT — one pane for the entire estate.</p>
+          </article>
+          <article class="feature-item">
+            <h3>AI event correlation</h3>
+            <p>Correlates related events into a single incident, cutting alert noise by up to 90%<sup><span class="tbd">source to be added</span></sup> and speeding up identification and prioritisation.</p>
+          </article>
+          <article class="feature-item">
+            <h3>Intelligent root cause analysis</h3>
+            <p>Traces incidents to their origin for faster resolution, less downtime and a better service experience for users and citizens alike.</p>
+          </article>
+          <article class="feature-item">
+            <h3>Predictive failure forecasting</h3>
+            <p>Predicts server and network failures before they affect production workloads.</p>
+          </article>
+          <article class="feature-item">
+            <h3>Automated incident resolution</h3>
+            <p>Supports 24/7 operational continuity with lower mean time to resolve (MTTR) and better SLA adherence.</p>
+          </article>
+          <article class="feature-item">
+            <h3>Capacity &amp; resource optimisation</h3>
+            <p>Reduces infrastructure spend by making better use of the assets you already own.</p>
+          </article>
+          <article class="feature-item">
+            <h3>Intelligent service health monitoring</h3>
+            <p>Spots service degradation early, before it turns into an outage that users notice.</p>
+          </article>
+          <article class="feature-item">
+            <h3>AI-powered executive dashboards</h3>
+            <p>Role-based dashboards for Secretaries, CIOs and command centres — insight without noise.</p>
+          </article>
+        </div>
+        <figure class="ems-shot">
+          <div class="media-placeholder" role="img" aria-label="Apricus EMS executive dashboard screenshot — to be added">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 17-5-5-9 9"/></svg>
+            <span>Executive dashboard screenshot to be added</span>
+          </div>
+          <figcaption>Role-based executive dashboard for CIOs and command centres.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===== SIEM & SOAR ===== -->
+    <section class="section section-light ems-module" id="siem-soar" aria-labelledby="siem-soar-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Module 2 · Cyber security</p>
+          <h2 class="section-title" id="siem-soar-title">SIEM &amp; SOAR: detect, investigate and respond</h2>
+          <p class="lede">Detection, visibility and automated response for SOC teams that need signal, speed and orchestration.</p>
+        </div>
+        <div class="grid-2 ems-cap-groups">
+          <div class="panel ems-cap-panel">
+            <h3>SIEM — Security Information and Event Management</h3>
+            <dl class="ems-cap-list">
+              <div>
+                <dt>Log management &amp; ingestion</dt>
+                <dd>Ingests high volumes of multi-format logs (Syslog, JSON, CEF) with real-time indexing and search, and scales to high event-per-second (EPS) rates.</dd>
+              </div>
+              <div>
+                <dt>Event correlation &amp; analytics</dt>
+                <dd>Rule-based detection and multi-event correlation, mapped to the MITRE ATT&amp;CK framework.</dd>
+              </div>
+              <div>
+                <dt>AI-driven detection &amp; UEBA</dt>
+                <dd>Machine-learning baselines of user and entity behaviour surface insider threats, anomalous logins, privilege escalation and data exfiltration, with dynamic risk scoring.</dd>
+              </div>
+              <div>
+                <dt>Threat intelligence</dt>
+                <dd>STIX/TAXII threat feeds enrich events with indicator-of-compromise (IOC) context and reputation scoring.</dd>
+              </div>
+            </dl>
+          </div>
+          <div class="panel ems-cap-panel">
+            <h3>SOAR — Security Orchestration, Automation and Response</h3>
+            <dl class="ems-cap-list">
+              <div>
+                <dt>Playbook automation</dt>
+                <dd>Runs predefined, customisable response workflows built in a low-code playbook builder.</dd>
+              </div>
+              <div>
+                <dt>Cross-platform orchestration</dt>
+                <dd>Integrates with firewalls, EDR, IAM and cloud platforms to block malicious IPs, disable accounts and isolate endpoints in real time.</dd>
+              </div>
+              <div>
+                <dt>Case management</dt>
+                <dd>Shared workspaces to track incidents, collaborate across the SOC and gather forensic evidence.</dd>
+              </div>
+              <div>
+                <dt>Autonomous SOC capabilities</dt>
+                <dd>AI-driven alert triage, automated classification and self-executing remediation to lower mean time to detect (MTTD) and MTTR.</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+        <figure class="ems-shot">
+          <div class="media-placeholder" role="img" aria-label="Apricus EMS SIEM investigation view screenshot — to be added">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 17-5-5-9 9"/></svg>
+            <span>SIEM investigation view screenshot to be added</span>
+          </div>
+          <figcaption>SIEM investigation view with correlated events and MITRE ATT&amp;CK mapping.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===== Network monitoring ===== -->
+    <section class="section section-white ems-module" id="network-monitoring" aria-labelledby="nms-title">
+      <div class="container ems-split">
+        <div>
+          <p class="eyebrow">Module 3 · NMS</p>
+          <h2 class="section-title" id="nms-title">Network Management System (NMS)</h2>
+          <p class="lede">Network monitoring for every link and device in a distributed estate — from the data-centre core to remote offices on SD-WAN or VSAT — with telemetry, fault and performance data in one place.</p>
+          <ul class="feature-list">
+            <li>Advanced network telemetry</li>
+            <li>Fault management</li>
+            <li>Performance management</li>
+            <li>Configuration management and automation</li>
+            <li>SLA management</li>
+            <li>Network traffic flow analysis</li>
+            <li>Network topology mapping</li>
+            <li>NetFlow &amp; Syslog monitoring</li>
+            <li>BGP routing table monitoring</li>
+            <li>Switches, routers, firewalls, SD-WAN, access points and VSAT</li>
+          </ul>
+        </div>
+        <figure class="ems-shot ems-shot-side">
+          <div class="media-placeholder" role="img" aria-label="Apricus EMS network topology map screenshot — to be added">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 17-5-5-9 9"/></svg>
+            <span>Network topology map screenshot to be added</span>
+          </div>
+          <figcaption>Network topology map with live link and device status.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===== APM ===== -->
+    <section class="section section-light ems-module" id="apm" aria-labelledby="apm-title">
+      <div class="container ems-split">
+        <div>
+          <p class="eyebrow">Module 4 · APM</p>
+          <h2 class="section-title" id="apm-title">Application Performance Monitoring (APM)</h2>
+          <p class="lede">See how applications and citizen-facing services actually perform for users — from front-end response time down to the slow database query behind it.</p>
+          <ul class="feature-list">
+            <li>Response time monitoring</li>
+            <li>Real-time user experience monitoring</li>
+            <li>Microservices monitoring</li>
+            <li>Database query monitoring</li>
+            <li>Transaction monitoring</li>
+            <li>Error rate &amp; availability tracking</li>
+            <li>OpenTelemetry-based instrumentation</li>
+            <li>Root cause analysis</li>
+          </ul>
+        </div>
+        <figure class="ems-shot ems-shot-side">
+          <div class="media-placeholder" role="img" aria-label="Apricus EMS APM service view screenshot — to be added">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 17-5-5-9 9"/></svg>
+            <span>APM service and transaction view screenshot to be added</span>
+          </div>
+          <figcaption>Application service view with response times and error rates.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===== ITAM ===== -->
+    <section class="section section-white ems-module" id="itam" aria-labelledby="itam-title">
+      <div class="container ems-split">
+        <div>
+          <p class="eyebrow">Module 5 · ITAM</p>
+          <h2 class="section-title" id="itam-title">IT Asset Management (ITAM)</h2>
+          <p class="lede">Know what you own, where it is and what state it is in. Discovered assets populate the configuration management database (CMDB) used by <a href="#itsm">ITSM</a>, so every alert and ticket points to a real asset record.</p>
+          <ul class="feature-list">
+            <li>Asset discovery</li>
+            <li>Asset onboarding</li>
+            <li>Asset tagging</li>
+            <li>Asset inventory</li>
+            <li>Lifecycle management</li>
+            <li>Reporting services</li>
+          </ul>
+        </div>
+        <figure class="ems-shot ems-shot-side">
+          <div class="media-placeholder" role="img" aria-label="Apricus EMS asset inventory screenshot — to be added">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 17-5-5-9 9"/></svg>
+            <span>Asset inventory screenshot to be added</span>
+          </div>
+          <figcaption>Asset inventory with discovery status and lifecycle stage.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===== ITSM ===== -->
+    <section class="section section-light ems-module" id="itsm" aria-labelledby="itsm-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Module 6 · ITSM</p>
+          <h2 class="section-title" id="itsm-title">IT Service Management (ITSM)</h2>
+          <p class="lede">An ITIL-aligned service desk built into the Enterprise Management System. Because ITSM sits on the same data as monitoring and security, tickets open with the alert, the asset and the evidence already attached.</p>
+        </div>
+        <div class="feature-grid feature-grid-3">
+          <article class="feature-item">
+            <h3>Incident management</h3>
+            <p>Log, categorise, prioritise and resolve incidents, with full history from first alert to closure.</p>
+          </article>
+          <article class="feature-item">
+            <h3>Problem management</h3>
+            <p>Group recurring incidents, record root causes and known errors, and track permanent fixes.</p>
+          </article>
+          <article class="feature-item">
+            <h3>Change management</h3>
+            <p>Raise, assess, approve and schedule changes with a clear record of who changed what, and when.</p>
+          </article>
+          <article class="feature-item">
+            <h3>Service request management</h3>
+            <p>Handle routine requests — access, hardware, software — through defined fulfilment workflows.</p>
+          </article>
+          <article class="feature-item">
+            <h3>Service catalogue &amp; self-service portal</h3>
+            <p>Users raise requests and track their status from a self-service portal backed by a published service catalogue.</p>
+          </article>
+          <article class="feature-item">
+            <h3>SLA tracking &amp; escalation</h3>
+            <p>Track response and resolution targets per service and escalate automatically before an SLA is breached.</p>
+          </article>
+          <article class="feature-item">
+            <h3>CMDB linked to ITAM discovery</h3>
+            <p>Configuration items stay current because they come from ITAM asset discovery, not manual spreadsheets.</p>
+          </article>
+          <article class="feature-item">
+            <h3>Auto-ticketing from alerts &amp; playbooks</h3>
+            <p>EMS alerts and SOAR playbooks open and update tickets automatically, so no critical event is left untracked.</p>
+          </article>
+        </div>
+        <figure class="ems-shot">
+          <div class="media-placeholder" role="img" aria-label="Apricus EMS ITSM ticket view screenshot — to be added">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 17-5-5-9 9"/></svg>
+            <span>ITSM ticket view screenshot to be added</span>
+          </div>
+          <figcaption>ITSM ticket view with linked alert, asset and SLA timer.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===== Scale & deployment ===== -->
+    <section class="section section-white" id="deployment" aria-labelledby="deployment-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Scale &amp; deployment</p>
+          <h2 class="section-title" id="deployment-title">Deployment, scale and data residency</h2>
+          <p class="lede">Apricus EMS is scalable to enterprise-grade deployments and is hybrid and cloud-native ready. Specifications still being confirmed are marked below.</p>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <caption>Apricus EMS deployment and scale summary</caption>
+            <thead>
+              <tr><th scope="col">Topic</th><th scope="col">Detail</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Deployment models</th>
+                <td>Hybrid and cloud-native ready. On-premise and private cloud: <span class="tbd">supported deployment models to be confirmed</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Scale</th>
+                <td>Scalable to enterprise-grade deployments, with high event-per-second (EPS) log ingestion.</td>
+              </tr>
+              <tr>
+                <th scope="row">Devices / EPS supported</th>
+                <td><span class="tbd">Tested number of monitored devices and sustained EPS to be added</span></td>
+              </tr>
+              <tr>
+                <th scope="row">High availability</th>
+                <td><span class="tbd">High-availability and disaster-recovery architecture to be added</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Data residency</th>
+                <td>In an on-premise deployment, logs, telemetry, asset records and tickets stay within the customer's own environment.</td>
+              </tr>
+              <tr>
+                <th scope="row">Hardware &amp; sizing</th>
+                <td><span class="tbd">Reference server sizing and prerequisites to be added</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Integrations ===== -->
+    <section class="section section-light" id="integrations" aria-labelledby="integrations-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Integrations</p>
+          <h2 class="section-title" id="integrations-title">Works with the tools and devices you already run</h2>
+          <p class="lede">Apricus EMS collects data through open standards and orchestrates response through the security controls already in your environment.</p>
+        </div>
+        <div class="grid-3 ems-integrations">
+          <div class="panel">
+            <h3>Network devices</h3>
+            <ul class="pill-row" aria-label="Network device integrations">
+              <li class="pill">NetFlow</li>
+              <li class="pill">Syslog</li>
+              <li class="pill">BGP monitoring</li>
+              <li class="pill">SNMP <span class="tbd">versions to be confirmed</span></li>
+            </ul>
+            <p>Routers, switches, firewalls, SD-WAN edges, access points and VSAT.</p>
+          </div>
+          <div class="panel">
+            <h3>Logs &amp; events</h3>
+            <ul class="pill-row" aria-label="Log format integrations">
+              <li class="pill">Syslog</li>
+              <li class="pill">JSON</li>
+              <li class="pill">CEF</li>
+            </ul>
+            <p>Multi-format log ingestion with real-time indexing and search.</p>
+          </div>
+          <div class="panel">
+            <h3>Security controls</h3>
+            <ul class="pill-row" aria-label="Security control integrations">
+              <li class="pill">Firewalls</li>
+              <li class="pill">EDR</li>
+              <li class="pill">IAM</li>
+              <li class="pill">Active Directory <span class="tbd">to be confirmed</span></li>
+            </ul>
+            <p>SOAR playbooks block IPs, disable accounts and isolate endpoints.</p>
+          </div>
+          <div class="panel">
+            <h3>Cloud platforms</h3>
+            <p>SOAR playbooks act on cloud platforms as well as on-premise controls.</p>
+            <p>Supported cloud providers: <span class="tbd">list to be added</span></p>
+          </div>
+          <div class="panel">
+            <h3>Threat intelligence &amp; observability</h3>
+            <ul class="pill-row" aria-label="Threat intelligence and observability integrations">
+              <li class="pill">STIX/TAXII</li>
+              <li class="pill">MITRE ATT&amp;CK</li>
+              <li class="pill">OpenTelemetry</li>
+            </ul>
+            <p>IOC enrichment for SIEM; standards-based tracing and metrics for APM.</p>
+          </div>
+          <div class="panel">
+            <h3>Ticketing</h3>
+            <ul class="pill-row" aria-label="Ticketing integrations">
+              <li class="pill">Built-in ITSM</li>
+            </ul>
+            <p>Third-party ticketing tools: <span class="tbd">supported tools to be added</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Compliance ===== -->
+    <section class="section section-white" id="compliance" aria-labelledby="compliance-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Compliance support</p>
+          <h2 class="section-title" id="compliance-title">Supporting <span class="nowrap">CERT-In</span> and <span class="nowrap">ISO/IEC 27001</span> obligations</h2>
+          <p class="lede">Indian organisations must meet the CERT-In directions of 28 April 2022, and many run an ISO/IEC 27001 information security management system. Apricus EMS supplies the monitoring, logging and incident records these frameworks depend on. <a class="btn-link" href="/resources/cert-in-directions-explained">CERT-In directions explained</a></p>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table ems-compliance">
+            <caption>How Apricus EMS supports common compliance requirements</caption>
+            <thead>
+              <tr>
+                <th scope="col">Requirement</th>
+                <th scope="col">What it asks for</th>
+                <th scope="col">How Apricus EMS helps</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">CERT-In directions (28 April 2022) — incident reporting</th>
+                <td>Report specified cyber security incidents to CERT-In within 6 hours of noticing them.</td>
+                <td>SIEM detection and correlation surface incidents quickly; SOAR case management records the timeline and evidence; reports help assemble the details needed for submission.</td>
+              </tr>
+              <tr>
+                <th scope="row">CERT-In directions — log retention</th>
+                <td>Maintain logs of all ICT systems securely for a rolling period of 180 days, within Indian jurisdiction.</td>
+                <td>Centralised log management and retention. With an on-premise deployment in India, logs remain in your own Indian environment. Retention capacity: <span class="tbd">sizing for 180-day retention to be added</span></td>
+              </tr>
+              <tr>
+                <th scope="row">CERT-In directions — clock synchronisation</th>
+                <td>Synchronise ICT system clocks with the NTP servers of NIC or NPL, or with servers traceable to them.</td>
+                <td>Consistent, time-stamped log records across sources. Monitoring and alerting on device time-sync drift: <span class="tbd">capability to be confirmed</span></td>
+              </tr>
+              <tr>
+                <th scope="row">ISO/IEC 27001:2022 — logging &amp; monitoring (Annex A 8.15, 8.16)</th>
+                <td>Produce, protect and analyse logs; monitor networks and systems for anomalous behaviour.</td>
+                <td>Log management, SIEM correlation, UEBA and network monitoring provide the records and monitoring evidence auditors look for.</td>
+              </tr>
+              <tr>
+                <th scope="row">ISO/IEC 27001:2022 — incident management (Annex A 5.24–5.28)</th>
+                <td>Plan, assess, respond to and learn from information security incidents, and collect evidence.</td>
+                <td>SOAR playbooks, case management and ITSM incident and problem records document each incident from detection to closure.</td>
+              </tr>
+              <tr>
+                <th scope="row">ISO/IEC 27001:2022 — assets &amp; change (Annex A 5.9, 8.32)</th>
+                <td>Maintain an inventory of information assets; control changes to systems.</td>
+                <td>ITAM discovery and inventory keep the asset register current; ITSM change management records approvals and changes.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="ems-footnote">Apricus EMS is a tool that supports compliance activities; it does not by itself make an organisation compliant. Responsibility for meeting CERT-In directions, ISO/IEC 27001 and other obligations remains with each organisation. This summary is not legal advice. Apricus Labs itself holds ISO/IEC 27001:2022 certification for its own information security management system — see <a href="/certifications">certifications</a>.</p>
+      </div>
+    </section>
+
+    <!-- ===== Datasheet & case study ===== -->
+    <section class="section section-light" id="datasheet" aria-labelledby="datasheet-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Resources</p>
+          <h2 class="section-title" id="datasheet-title">Datasheet and customer stories</h2>
+        </div>
+        <div class="grid-2">
+          <div class="panel ems-resource">
+            <h3>Apricus EMS datasheet</h3>
+            <p>Module-by-module capabilities, integrations and deployment options in a short document you can share with your team and procurement.</p>
+            <div class="btn-row">
+              <a class="btn btn-primary" href="/contact?interest=Datasheet#contact-form">Request datasheet</a>
+            </div>
+          </div>
+          <div class="panel ems-resource">
+            <h3>Apricus EMS in production</h3>
+            <div class="tbd-block"><strong>To be added:</strong> one Apricus EMS case study approved by the customer — organisation and sector, deployment scope (modules, sites, devices), the problem solved and measurable outcomes.</div>
+            <a class="btn-link" href="/customers">See our customers</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FAQ ===== -->
+    <section class="section section-white" id="faq" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">FAQ</p>
+          <h2 class="section-title" id="faq-title">Apricus EMS — frequently asked questions</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>What is Apricus EMS?</summary>
+            <div class="faq-answer"><p>Apricus EMS (Enterprise Management System) is an AI-powered IT monitoring and operations system built by Apricus Labs in Pune, India. It gives IT, network and security teams one view of infrastructure, networks, applications, assets and service desks, and uses AI to correlate events, find root causes and automate response.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Which modules does Apricus EMS include?</summary>
+            <div class="faq-answer"><p>Apricus EMS includes six modules: ITOps with AIOps, SIEM &amp; SOAR, Network Monitoring (NMS), Application Performance Monitoring (APM), IT Asset Management (ITAM) and IT Service Management (ITSM). The modules share the same data, so an alert, the affected asset and the resulting ticket stay linked.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Does Apricus EMS include a service desk?</summary>
+            <div class="faq-answer"><p>Yes. Apricus EMS includes an ITIL-aligned IT Service Management (ITSM) module with incident, problem, change and service request management, a self-service portal, SLA tracking and escalation, and a CMDB populated by ITAM asset discovery. EMS alerts and SOAR playbooks open and update tickets automatically.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Does Apricus EMS help with CERT-In's 2022 directions?</summary>
+            <div class="faq-answer"><p>Apricus EMS supports the operational side of the CERT-In directions of 28 April 2022: SIEM detection and SOAR case management help teams identify and document incidents quickly for the 6-hour reporting window, and centralised log management supports the 180-day log retention requirement. Compliance itself remains the responsibility of each organisation.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Which data sources and tools can Apricus EMS integrate with?</summary>
+            <div class="faq-answer"><p>Apricus EMS ingests Syslog, JSON and CEF logs, NetFlow and network telemetry, OpenTelemetry data from applications, and STIX/TAXII threat-intelligence feeds. SOAR playbooks integrate with firewalls, EDR, identity and access management (IAM) and cloud platforms to block malicious IPs, disable accounts and isolate endpoints.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Related ===== -->
+    <section class="section section-light" id="related" aria-labelledby="related-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Related</p>
+          <h2 class="section-title" id="related-title">Explore further</h2>
+        </div>
+        <div class="related">
+          <a class="tile" href="/ndr">
+            <h3>Apricus NDR</h3>
+            <p>Network Detection and Response with behavioural analytics, threat hunting and live packet capture.</p>
+            <span class="tile-more">View Apricus NDR</span>
+          </a>
+          <a class="tile" href="/sd-wan">
+            <h3>Apricus SD-WAN</h3>
+            <p>Software-defined wide-area networking for multi-site organisations.</p>
+            <span class="tile-more">View Apricus SD-WAN</span>
+          </a>
+          <a class="tile" href="/government">
+            <h3>Government buyers</h3>
+            <p>Procurement information for government departments and PSUs.</p>
+            <span class="tile-more">For government buyers</span>
+          </a>
+          <a class="tile" href="/resources/cert-in-directions-explained">
+            <h3>CERT-In directions explained</h3>
+            <p>What the April 2022 directions require, in plain language.</p>
+            <span class="tile-more">Read the guide</span>
+          </a>
+        </div>
+        <h3 class="subsection-title">Apricus EMS by industry</h3>
+        <ul class="pill-row ems-industry-links">
+          <li><a class="pill" href="/industries/government-psu">State government &amp; PSUs</a></li>
+          <li><a class="pill" href="/industries/police">Police &amp; public safety</a></li>
+          <li><a class="pill" href="/industries/power-utilities">Power utilities</a></li>
+          <li><a class="pill" href="/industries/telecom">Telecom</a></li>
+          <li><a class="pill" href="/industries/education">Education</a></li>
+          <li><a class="pill" href="/industries/mssp">MSSPs &amp; partners</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== CTA ===== -->
+    <section class="cta-band">
+      <div class="container">
+        <h2>See Apricus EMS in your environment</h2>
+        <p>Book a tailored demo — we will walk through monitoring, correlation, automation and service management against your own use cases. We reply within one business day.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary btn-lg" href="/contact?interest=Apricus%20EMS%20demo#contact-form" data-track="click_demo">Request an EMS demo</a>
+          <a class="btn btn-secondary btn-lg" href="/contact?interest=Datasheet#contact-form">Request datasheet</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER (copy verbatim) ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid footer-grid-5">
+        <div class="footer-brand">
+          <img src="/assets/logo/logo-wordmark.png" alt="Apricus Labs" width="220" height="30" loading="lazy">
+          <p>Apricus Labs builds AI-powered IT infrastructure products — Apricus EMS, Apricus NDR and Apricus SD-WAN — for government, PSUs, police, telecom, power utilities, education and MSSPs across India.</p>
+        </div>
+        <div>
+          <h2>Solutions</h2>
+          <ul>
+            <li><a href="/ems">Apricus EMS</a></li>
+            <li><a href="/ndr">Apricus NDR</a></li>
+            <li><a href="/sd-wan">Apricus SD-WAN</a></li>
+            <li><a href="/government">Government buyers</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Industries</h2>
+          <ul>
+            <li><a href="/industries/government-psu">Government &amp; PSUs</a></li>
+            <li><a href="/industries/police">Police</a></li>
+            <li><a href="/industries/power-utilities">Power utilities</a></li>
+            <li><a href="/industries/telecom">Telecom</a></li>
+            <li><a href="/industries/education">Education</a></li>
+            <li><a href="/industries/mssp">MSSPs</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Company</h2>
+          <ul>
+            <li><a href="/about">About us</a></li>
+            <li><a href="/customers">Customers</a></li>
+            <li><a href="/partners">Partners</a></li>
+            <li><a href="/careers">Careers</a></li>
+            <li><a href="/contact">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Trust &amp; resources</h2>
+          <ul>
+            <li><a href="/trust">Trust centre</a></li>
+            <li><a href="/certifications">Certifications</a></li>
+            <li><a href="/resources">Resources</a></li>
+            <li><a href="/faq">FAQ</a></li>
+            <li><a href="mailto:info@apricuslabs.in">info@apricuslabs.in</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-stamps">
+        <a href="/certifications#make-in-india" title="Make in India"><img src="/assets/logo/stamp-make-in-india.png" alt="Make in India" loading="lazy"></a>
+        <a href="/certifications#iso-9001" title="ISO 9001:2015"><img src="/assets/logo/stamp-iso-9001.png" alt="ISO 9001:2015" loading="lazy"></a>
+        <a href="/certifications#iso-27001" title="ISO/IEC 27001:2022"><img src="/assets/logo/stamp-iso-27001.png" alt="ISO/IEC 27001:2022" loading="lazy"></a>
+      </div>
+
+      <div class="footer-legal">
+        <p><strong>Apricus Labs Private Limited</strong> · CIN: <span class="tbd">to be added</span> · GSTIN: <span class="tbd">to be added</span></p>
+        <address>Registered office: Sr. No. 97, 7D/1A, Kumbharkar Vasti, Manjari Bk, Manjari Road, Pune 412307, Maharashtra, India</address>
+      </div>
+      <div class="footer-bottom" style="margin-top:1rem">
+        <p class="copyright">© <span id="year">2026</span> Apricus Labs Private Limited. All rights reserved.</p>
+        <ul>
+          <li><a href="/privacy">Privacy Policy</a></li>
+          <li><a href="/terms">Terms of Use</a></li>
+          <li><a href="/sitemap.xml">Sitemap</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <!-- ===== /FOOTER ===== -->
+
+  <script src="/js/script.js" defer></script>
+</body>
+</html>

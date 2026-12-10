@@ -1,0 +1,11 @@
+.vercel
+.env*
+
+dist/
+node_modules/
+
+# Private working files - never publish
+*.zip
+COMPANY-DETAILS-REQUEST.md
+Apricus Labs - Website Details Request.txt
+Apricus Labs Website Changes - Dec 8 2026.pdf

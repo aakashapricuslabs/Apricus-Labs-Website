@@ -1,0 +1,124 @@
+/* =====================================================================
+   Industry pages (/industries, /industries/*) and /government
+   Page-specific layout only. Shared components live in /css/style.css.
+   ===================================================================== */
+
+.visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+/* ---------- Sector challenges ---------- */
+.challenge { position: relative; scroll-margin-top: calc(var(--header-h) + 1.5rem); }
+.challenge-num {
+  display: inline-block; margin-bottom: 0.65rem;
+  font-family: var(--font-display); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em;
+  color: var(--cyan);
+}
+.challenge:target { border-color: rgba(6, 182, 212, 0.55); background: var(--surface-2); }
+
+/* ---------- Product → challenge mapping ---------- */
+.product-fit-grid { align-items: stretch; }
+.product-fit h3 { margin-top: 0.25rem; }
+.card.product-fit p { flex: none; }
+.product-fit-kicker {
+  font-family: var(--font-display); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--cyan);
+}
+.fit-list { flex: 1; margin: 1rem 0 0; padding-left: 1.1rem; display: grid; gap: 0.4rem; align-content: start; }
+.fit-list li { color: var(--muted); font-size: 0.9rem; }
+.fit-list a, #how-we-help .lede a, .compliance-item a, .compliance-disclaimer a, .route a:not(.btn) { color: var(--cyan); text-underline-offset: 3px; }
+.fit-addresses { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+.card.product-fit .fit-addresses-label {
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 0.5rem;
+}
+.fit-addresses .pill-row { list-style: none; padding: 0; }
+.fit-addresses .pill { text-decoration: none; text-align: left; line-height: 1.35; }
+.fit-addresses .pill:hover, .fit-addresses .pill:focus-visible { background: rgba(6, 182, 212, 0.2); }
+.pill-num { opacity: 0.75; font-variant-numeric: tabular-nums; }
+.product-fit .btn-link { margin-top: 1.25rem; align-self: flex-start; }
+
+@media (max-width: 960px) {
+  .product-fit-grid { grid-template-columns: 1fr; }
+}
+
+/* ---------- Regulation ---------- */
+.compliance-single { max-width: 52rem; }
+.compliance-item p + p { margin-top: 0.75rem; }
+.compliance-source { margin-top: 1rem; font-size: 0.82rem !important; }
+.compliance-disclaimer { margin-top: 1.5rem; max-width: 52rem; color: var(--muted); font-size: 0.85rem; }
+
+/* ---------- Sector customers ---------- */
+.sector-customers {
+  list-style: none; padding: 0;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 200px));
+}
+.sector-case { margin-top: 1.5rem; max-width: 52rem; }
+.sector-more { margin-top: 1.25rem; }
+@media (max-width: 640px) {
+  .sector-customers { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ---------- Hub ---------- */
+.sector-tiles .tile { min-height: 100%; }
+.buyers-panel { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem 2rem; padding: 1.75rem; }
+.buyers-panel .buyers-title { margin: 0 0 0.35rem; }
+.buyers-panel p { max-width: 38rem; }
+
+/* ---------- Government buyers ---------- */
+.route-grid { align-items: stretch; }
+.route { display: flex; flex-direction: column; gap: 0.85rem; scroll-margin-top: calc(var(--header-h) + 1.5rem); }
+.route h3 { margin-bottom: 0; }
+.route > p { flex: 1; }
+.route .btn-link { align-self: flex-start; }
+.route-tbd { font-size: 0.85rem; padding: 0.9rem 1rem; }
+.btn.is-disabled {
+  align-self: flex-start; opacity: 0.45; cursor: not-allowed; pointer-events: none;
+  border-style: dashed; transform: none;
+}
+
+.credential { display: flex; flex-direction: column; gap: 0.75rem; }
+.credential > p { flex: 1; }
+.credential h3 { margin-bottom: 0; }
+.credential-badge { display: inline-flex; align-items: center; height: 72px; }
+.credential-badge img { height: 64px; width: auto; object-fit: contain; filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.3)); }
+.credential-badge img[width="122"] { height: 56px; }
+.credential .btn-link { align-self: flex-start; }
+
+.tender-grid .feature-item h3 { color: var(--white); }
+.tender-note { margin-top: 1.25rem; font-size: 0.9rem; }
+
+.download-block {
+  margin-top: 2.5rem; display: grid; grid-template-columns: auto 1fr auto; gap: 1.25rem 1.5rem; align-items: center;
+  padding: 1.75rem; border-radius: 18px;
+  background: linear-gradient(135deg, rgba(79, 70, 229, 0.14), rgba(6, 182, 212, 0.07));
+  border: 1px solid var(--border-strong);
+  scroll-margin-top: calc(var(--header-h) + 1.5rem);
+}
+.download-icon { width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; background: rgba(6, 182, 212, 0.14); color: var(--cyan); }
+.download-icon svg { width: 26px; height: 26px; }
+.download-copy h3 { font-family: var(--font-display); color: var(--white); font-size: 1.15rem; letter-spacing: -0.01em; margin-bottom: 0.35rem; }
+.download-copy p { color: var(--muted); font-size: 0.92rem; }
+.download-copy p + p { margin-top: 0.6rem; }
+@media (max-width: 860px) {
+  .download-block { grid-template-columns: 1fr; padding: 1.5rem; }
+  .download-block .btn { justify-self: start; }
+}
+
+.procurement-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2.5rem; align-items: start; }
+.procurement-split .lede { margin-bottom: 1.5rem; }
+.facts-table { min-width: 0; }
+.facts-table tbody th { width: 38%; font-size: 0.88rem; }
+.facts-table td { overflow-wrap: anywhere; }
+.facts-table td a { color: var(--cyan); text-underline-offset: 3px; }
+.facts-table address { font-style: normal; }
+@media (max-width: 900px) {
+  .procurement-split { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 480px) {
+  .btn-row .btn { width: 100%; justify-content: center; }
+  .download-block .btn { width: 100%; justify-content: center; }
+}
+.nowrap { white-space: nowrap; }

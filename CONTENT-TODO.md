@@ -1,0 +1,90 @@
+# Content still needed from Apricus Labs
+
+Every item below is shown on the site as an amber dashed **placeholder** (`class="tbd"`) so nothing is invented.
+Supply the fact → replace the placeholder (search the code for `class="tbd`). Grouped by who usually owns the answer.
+
+## ⚠️ Decide before going live
+- [ ] **ISO 9001:2015 PDF is a DRAFT COPY** (certificate no. "Draft Copy", all dates XX/XX/XXXX). Replace `certificates/apricus-labs-iso-9001-2015.pdf` with the issued certificate, or remove the badge.
+- [ ] **"Make in India" PDF is issued for Nesecure Telecom Pvt Ltd's NE-WAN product**, not Apricus Labs. Replace with Apricus Labs' own declaration, or remove the badge/link. (Shown on home, footer, about, certifications, government.)
+- [ ] **NeSecure Telecom** — customer or partner? It is shown as a customer logo only.
+- [ ] **Written permission** for each of the 10 customer logos (BSNL, BESCOM, RailTel, Karnataka Police, Georgia Tech, Christ University, Govt. of Uttarakhand, NeSecure Telecom, ASM IBMR, Maharashtra Police). Higher-resolution / transparent logo files would also look much better (current files are ~150×75 px).
+- [ ] **Privacy Policy & Terms of Use** — review by legal counsel (DPDP Act 2023); then remove the review notice at the top of `/privacy` and `/terms`.
+- [ ] Turn on the contact form: add a **Web3Forms access key** in `js/script.js` → `CONFIG.WEB3FORMS_ACCESS_KEY`.
+
+## Company facts (footer, about, government, FAQ)
+- [ ] CIN
+- [ ] GSTIN
+- [ ] Founding year
+- [ ] Team size
+- [ ] GeM seller status, seller ID and **GeM listing URL** (enables the "View on GeM" button on /government)
+- [ ] Udyam (MSE) registration / DPIIT startup recognition status
+- [ ] ISO 9001:2015 certificate number, issuer, issue & expiry dates
+- [ ] Make in India: products covered, supplier class, local-content %, declaration date
+- [ ] Central sales phone number (to replace the two personal mobiles on /contact)
+- [ ] Business hours
+- [ ] Grievance Officer name & designation (privacy policy) and enquiry-data retention period
+- [ ] Confirm whether GA4 / Clarity will be used (affects privacy policy & cookie banner)
+
+## Home page numbers bar
+- [ ] Devices monitored · Sites connected · Years in operation · States served
+
+## Leadership & company (about, careers, partners)
+- [ ] **Photos** of Akash Choudhari (CEO), Aditya Pawar (AI R&D), Akshay Karajagi (Marketing) — Dr Bankar and Shreyash Bhumkar are done
+- [ ] Bio for each leader (2–3 lines) and LinkedIn URLs
+- [ ] Milestones: founding, first product release, first government deployment, ISO 9001 date
+- [ ] Press kit / announcements
+- [ ] Open roles (title, team, location, experience)
+- [ ] Partner logos (with written approval) and partner programme tiers/terms
+- [ ] Confirm the equal-opportunity statement on /careers
+
+## Case studies (home, customers, every industry page, every product page)
+- [ ] 3 approved case studies (Police, Power utilities, Telecom suggested): customer, challenge, products used, 2–3 outcome numbers, a quote with name & designation, written approval
+
+## Apricus EMS
+- [ ] Source for "up to 90% reduction in alert noise" (or drop the number)
+- [ ] 6 screenshots: executive dashboard, SIEM investigation, network topology, APM, asset inventory, ITSM ticket
+- [ ] Deployment models (on-premise / private cloud / hybrid), HA & DR architecture, server sizing
+- [ ] Tested scale: devices monitored, sustained EPS; sizing for 180-day log retention
+- [ ] Integrations to confirm: SNMP versions, Active Directory, cloud providers, third-party ticketing tools
+- [ ] Can EMS alert on device clock drift (CERT-In NTP row)?
+- [ ] Confirm the new ITSM section and "assets populate the CMDB" match the product
+
+## Apricus NDR
+- [ ] Walkthrough screenshots (detection → enrichment → investigation → PCAP evidence)
+- [ ] Investigation timeline view name; PCAP/forensic export formats
+- [ ] MITRE ATT&CK coverage per tactic (14 tactics shown as "to be confirmed")
+- [ ] How alerts reach a customer's own SOC/SIEM (syslog / API / CEF)
+- [ ] Sizing: sensor form factors, throughput per sensor, flows/EPS, PCAP & metadata retention, minimum hardware
+- [ ] Licensing model (per sensor / throughput / subscription)
+- [ ] Source for "deploy in hours"
+- [ ] MSSP: multi-tenancy features, managed / co-managed / white-label models
+- [ ] OT/industrial protocols supported (power utilities page)
+- [ ] Confirm: Apricus Labs does not supply an EDR agent (stated in the NDR vs EDR vs SIEM guide)
+
+## Apricus SD-WAN
+- [ ] Spec table: models, throughput per model, encryption, IPv6, 4G/5G modules, ZTP, routing protocols, orchestrator deployment & API, HA
+- [ ] TEC / MTCTE or other product certifications (only if held)
+- [ ] Orchestrator dashboard screenshot
+- [ ] Multi-tenant capability for service providers (telecom page)
+
+## Trust centre
+- [ ] Data residency per product; any hosted/cloud option; telemetry/licence call-home; air-gapped support
+- [ ] Secure development, vulnerability management, access-control specifics
+- [ ] VAPT / third-party audit: tester, CERT-In empanelled?, date, how to request
+- [ ] Support SLAs: P1–P4 response & resolution times, support hours, channels
+- [ ] Verify EGAC / IAF accreditation details on the ISO 27001 certificate
+
+## Collateral (buttons currently route to the contact form)
+- [ ] Capability deck (12 slides) — then point "Download capability deck" at the PDF
+- [ ] Datasheets for EMS, NDR, SD-WAN
+- [ ] Tender-ready specification templates for EMS, NDR, SD-WAN
+- [ ] 3-minute product videos (3 empty frames on /resources)
+
+## Off-site tasks from the change list (not code)
+- [ ] Vercel: set `apricuslabs.io` as primary domain (www redirect is also in `vercel.json`)
+- [ ] Google Search Console + Bing Webmaster Tools: verify and submit `https://apricuslabs.io/sitemap.xml`
+- [ ] Domain: email is on apricuslabs.in, site on .io — make apricuslabs.in redirect to apricuslabs.io (the .in site didn't load)
+- [ ] GA4 + Microsoft Clarity IDs → `js/script.js` CONFIG; UTM tags on LinkedIn/email/press links
+- [ ] LinkedIn company page (weekly posts), Crunchbase & directories, GeM listing link, Gartner Peer Insights / PeerSpot / G2 reviews, press releases, Indian IT media articles
+- [ ] Monthly check: pages indexed, search clicks, demo requests, AI-tool mentions (ask 10 test questions), page speed
+- [ ] Later: split EMS into sub-pages (SIEM & SOAR, Network Monitoring, APM, ITAM, ITSM) — section anchors already exist

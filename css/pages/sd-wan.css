@@ -1,0 +1,42 @@
+/* Apricus SD-WAN product page (/sd-wan) — page-specific styles only. */
+
+/* Hero: keep the summary readable inside the two-column layout */
+.sdw-hero .page-summary { max-width: 36rem; }
+
+.sdw-transports { margin-top: 1.75rem; }
+
+/* Orchestration: text + screenshot frame */
+.sdw-split { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+.sdw-copy { color: var(--muted); font-size: 1rem; margin-bottom: 1.25rem; max-width: 36rem; }
+.sdw-list { grid-template-columns: 1fr; margin-bottom: 1.25rem; }
+
+/* Use-case panels: challenge → how it helps */
+.sdw-case { display: flex; flex-direction: column; gap: 0.75rem; }
+.sdw-case p strong { color: var(--white); font-weight: 600; }
+.sdw-case .btn-link { margin-top: auto; font-size: 0.9rem; }
+
+/* Tables */
+.sdw-compare th[scope="row"], .sdw-specs th[scope="row"] { white-space: nowrap; }
+.sdw-compare td:last-child { color: var(--white); }
+.sdw-specs td .tbd { margin-top: 0.15rem; }
+
+.sdw-after { margin-top: 1.25rem; }
+
+.sdw-datasheet {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem;
+  margin-top: 1.25rem; padding: 1rem 1.25rem; border-radius: var(--radius);
+  border: 1px solid var(--border); background: var(--surface);
+}
+.sdw-datasheet p { color: var(--text-soft); font-size: 0.95rem; }
+.tbd-block a { color: #fbbf24; }
+
+.sdw-cta-row { justify-content: center; }
+
+@media (max-width: 960px) {
+  .sdw-split { grid-template-columns: 1fr; gap: 2rem; }
+  .sdw-hero .solution-hero-layout { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .sdw-compare th[scope="row"], .sdw-specs th[scope="row"] { white-space: normal; }
+  .sdw-hero .btn-row .btn { width: 100%; justify-content: center; }
+}

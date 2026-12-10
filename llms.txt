@@ -1,0 +1,37 @@
+# Apricus Labs
+
+> Apricus Labs is a Pune-based Indian technology company that builds AI-powered IT infrastructure products — Apricus EMS (Enterprise Management System), Apricus NDR (Network Detection and Response) and Apricus SD-WAN — for government, PSUs, police, telecom, power utilities, education and MSSPs.
+
+Legal name: Apricus Labs Private Limited. Registered office: Manjari Road, Manjari Bk, Pune 412307, Maharashtra, India.
+Certified to ISO/IEC 27001:2022 (certificate IN/65227308/8715, ICV Assessments, valid to 23 August 2029).
+Contact: info@apricuslabs.in. Website: https://apricuslabs.io
+
+## Products
+- [Apricus EMS — Enterprise Management System](https://apricuslabs.io/ems): AI-driven IT monitoring and operations — AIOps event correlation, SIEM & SOAR, network monitoring (NMS), application performance monitoring (APM), IT asset management (ITAM) and IT service management (ITSM).
+- [Apricus NDR — Network Detection and Response](https://apricuslabs.io/ndr): network traffic analytics for threat detection, investigation and response.
+- [Apricus SD-WAN](https://apricuslabs.io/sd-wan): software-defined WAN connecting offices, data centres and remote sites over MPLS, broadband, Internet and 4G/5G with application-aware path selection.
+
+## Who we serve
+- [State government & PSUs](https://apricuslabs.io/industries/government-psu)
+- [Police & public safety](https://apricuslabs.io/industries/police)
+- [Power utilities](https://apricuslabs.io/industries/power-utilities)
+- [Telecom](https://apricuslabs.io/industries/telecom)
+- [Education](https://apricuslabs.io/industries/education)
+- [MSSPs & partners](https://apricuslabs.io/industries/mssp)
+- [Buying as a government organisation](https://apricuslabs.io/government)
+
+## Trust
+- [Trust centre](https://apricuslabs.io/trust)
+- [Certifications](https://apricuslabs.io/certifications)
+- [Customers & case studies](https://apricuslabs.io/customers)
+
+## Guides
+- [What is NDR?](https://apricuslabs.io/resources/what-is-ndr)
+- [NDR vs EDR vs SIEM](https://apricuslabs.io/resources/ndr-vs-edr-vs-siem)
+- [SD-WAN vs MPLS](https://apricuslabs.io/resources/sd-wan-vs-mpls)
+- [CERT-In Directions (2022) explained](https://apricuslabs.io/resources/cert-in-directions-explained)
+- [FAQ](https://apricuslabs.io/faq)
+
+## Company
+- [About Apricus Labs](https://apricuslabs.io/about)
+- [Contact / request a demo](https://apricuslabs.io/contact)
