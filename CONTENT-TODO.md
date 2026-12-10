@@ -12,8 +12,8 @@ Supply the fact → replace the placeholder (search the code for `class="tbd`). 
 - [ ] Turn on the contact form: add a **Web3Forms access key** in `js/script.js` → `CONFIG.WEB3FORMS_ACCESS_KEY`.
 
 ## Company facts (footer, about, government, FAQ)
-- [ ] CIN
-- [ ] GSTIN
+- [x] CIN: U72900PN2022PTC213067
+- [x] GSTIN: 27AAXCA3323N1Z4
 - [ ] Founding year
 - [ ] Team size
 - [ ] GeM seller status, seller ID and **GeM listing URL** (enables the "View on GeM" button on /government)
