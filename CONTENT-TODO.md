@@ -14,8 +14,8 @@ Supply the fact → replace the placeholder (search the code for `class="tbd`). 
 ## Company facts (footer, about, government, FAQ)
 - [x] CIN: U72900PN2022PTC213067
 - [x] GSTIN: 27AAXCA3323N1Z4
-- [ ] Founding year
-- [ ] Team size
+- [x] Founding year: 2022
+- [x] Team size: 10+
 - [ ] GeM seller status, seller ID and **GeM listing URL** (enables the "View on GeM" button on /government)
 - [ ] Udyam (MSE) registration / DPIIT startup recognition status
 - [ ] ISO 9001:2015 certificate number, issuer, issue & expiry dates
@@ -29,7 +29,7 @@ Supply the fact → replace the placeholder (search the code for `class="tbd`). 
 - [ ] Devices monitored · Sites connected · Years in operation · States served
 
 ## Leadership & company (about, careers, partners)
-- [ ] **Photos** of Akash Choudhari (CEO), Aditya Pawar (AI R&D), Akshay Karajagi (Marketing) — Dr Bankar and Shreyash Bhumkar are done
+- [ ] **Photos** of Aditya Pawar (AI R&D), Akshay Karajagi (Marketing) — Dr Bankar, Shreyash Bhumkar and Aakash Chaudhari are done
 - [ ] Bio for each leader (2–3 lines) and LinkedIn URLs
 - [ ] Milestones: founding, first product release, first government deployment, ISO 9001 date
 - [ ] Press kit / announcements
