@@ -12,12 +12,12 @@
 
 /* Use-case panels: challenge → how it helps */
 .sdw-case { display: flex; flex-direction: column; gap: 0.75rem; }
-.sdw-case p strong { color: var(--white); font-weight: 600; }
+.sdw-case p strong { color: var(--ink); font-weight: 600; }
 .sdw-case .btn-link { margin-top: auto; font-size: 0.9rem; }
 
 /* Tables */
 .sdw-compare th[scope="row"], .sdw-specs th[scope="row"] { white-space: nowrap; }
-.sdw-compare td:last-child { color: var(--white); }
+.sdw-compare td:last-child { color: var(--ink); }
 .sdw-specs td .tbd { margin-top: 0.15rem; }
 
 .sdw-after { margin-top: 1.25rem; }
@@ -28,7 +28,7 @@
   border: 1px solid var(--border); background: var(--surface);
 }
 .sdw-datasheet p { color: var(--text-soft); font-size: 0.95rem; }
-.tbd-block a { color: #fbbf24; }
+.tbd-block a { color: #92400E; }
 
 .sdw-cta-row { justify-content: center; }
 

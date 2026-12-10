@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 440" fill="none">
+  <!-- Decorative motif drawn from the Apricus Labs logo: a circuit "tree" of copper
+       traces ending in teal nodes, with the copper seed at the top. -->
+  <g stroke="#D69B6D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.7">
+    <path d="M260 440V150"/>
+    <path d="M260 330L180 250V128"/>
+    <path d="M260 330L340 250V128"/>
+    <path d="M260 270L214 224V100"/>
+    <path d="M260 270L306 224V100"/>
+    <path d="M180 300L116 236V176"/>
+    <path d="M340 300L404 236V176"/>
+    <path d="M116 270L64 218"/>
+    <path d="M404 270L456 218"/>
+  </g>
+  <g fill="#3C9284">
+    <circle cx="180" cy="120" r="5"/>
+    <circle cx="340" cy="120" r="5"/>
+    <circle cx="214" cy="92" r="4"/>
+    <circle cx="306" cy="92" r="4"/>
+    <circle cx="116" cy="168" r="5"/>
+    <circle cx="404" cy="168" r="5"/>
+    <circle cx="60" cy="214" r="3.5"/>
+    <circle cx="460" cy="214" r="3.5"/>
+    <circle cx="140" cy="72" r="3" opacity="0.6"/>
+    <circle cx="380" cy="72" r="3" opacity="0.6"/>
+    <circle cx="96" cy="112" r="2.5" opacity="0.5"/>
+    <circle cx="424" cy="112" r="2.5" opacity="0.5"/>
+  </g>
+  <circle cx="260" cy="138" r="9" fill="#D69B6D"/>
+  <circle cx="260" cy="138" r="15" stroke="#D69B6D" stroke-width="1" opacity="0.45"/>
+</svg>

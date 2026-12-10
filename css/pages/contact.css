@@ -45,7 +45,7 @@
 .contact-panel .contact-meta li { display: grid; gap: 0.35rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border); }
 .contact-panel .contact-meta li:last-child { padding-bottom: 0; border-bottom: 0; }
 .contact-panel .contact-meta small { margin-bottom: 0; }
-.contact-panel .contact-meta a { color: var(--white); font-weight: 600; overflow-wrap: anywhere; }
+.contact-panel .contact-meta a { color: var(--ink); font-weight: 600; overflow-wrap: anywhere; }
 .contact-panel .contact-meta a:hover { color: var(--cyan); }
 .contact-panel .contact-meta .tbd { justify-self: start; font-size: 0.82rem; }
 .contact-panel address { font-style: normal; color: var(--text-soft); font-size: 0.92rem; line-height: 1.6; }
@@ -85,11 +85,11 @@
 
 /* ---------- 404 ---------- */
 .error-page .container { max-width: 44rem; }
-.error-page h1 { font-family: var(--font-display); color: var(--white); font-size: clamp(1.6rem, 4vw, 2.3rem); letter-spacing: -0.02em; margin: 0.75rem 0; }
+.error-page h1 { font-family: var(--font-display); color: var(--ink); font-size: clamp(1.6rem, 4vw, 2.3rem); letter-spacing: -0.02em; margin: 0.75rem 0; }
 .error-page .lede { margin-inline: auto; }
 .error-page .btn-row { justify-content: center; margin-top: 1.75rem; }
 .error-links { margin-top: 2.5rem; padding-top: 1.75rem; border-top: 1px solid var(--border); }
 .error-links h2 { font-family: var(--font-display); font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 1rem; }
 .error-links ul { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; }
 .error-links a { display: inline-block; padding: 0.45rem 0.9rem; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text-soft); font-size: 0.88rem; text-decoration: none; transition: border-color var(--ease), color var(--ease); }
-.error-links a:hover { border-color: rgba(6,182,212,0.45); color: var(--white); }
+.error-links a:hover { border-color: rgba(45, 103, 97, 0.45); color: var(--ink); }

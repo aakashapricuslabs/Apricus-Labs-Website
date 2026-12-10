@@ -14,7 +14,7 @@
 .company-intro .lede:last-of-type { margin-bottom: 0; }
 .company-intro .pill-row { margin-top: 1.5rem; }
 .company-intro .feature-list { grid-template-columns: 1fr; margin-bottom: 1.25rem; }
-.company-intro .feature-list a { color: var(--white); font-weight: 600; text-underline-offset: 3px; }
+.company-intro .feature-list a { color: var(--ink); font-weight: 600; text-underline-offset: 3px; }
 .company-intro .feature-list a:hover { color: var(--cyan); }
 
 .facts-table { min-width: 0; }

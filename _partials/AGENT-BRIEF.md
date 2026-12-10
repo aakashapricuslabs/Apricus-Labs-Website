@@ -66,8 +66,7 @@ Quality bar: **every single detail top-notch** — senior enterprise B2B copy, f
    Add `data-track="click_demo"` to demo buttons and `data-track="click_deck"` to deck buttons.
 8. **Styling**: `css/style.css` is shared and **read-only for you**. Use its components (section 3). If you need
    page-specific CSS, create `css/pages/<page-name>.css` (only your own file) and link it in your page's `<head>`.
-   No inline `style=""` except trivial one-offs. No Tailwind classes. Dark theme only. Respect existing tokens
-   (`--deep`, `--deep-2`, `--indigo`, `--cyan`, `--muted`, `--white`, `--surface`, `--border`, `--radius`).
+   No inline `style=""` except trivial one-offs. No Tailwind classes. Light theme with the logo colours: white and mist (`--mist`) backgrounds, deep teal ink (`--ink`) for headings, leaf teal (`--leaf`) for buttons and links, copper (`--copper`, `--copper-text` for text) as a sparing accent; only the call-to-action band and footer are deep teal (`--footer`). Use the tokens, not new colours: `--ink`, `--leaf`, `--copper`, `--mist`, `--text`, `--text-soft`, `--muted`, `--surface`, `--border`, `--radius` (the light-theme block at the end of css/style.css). Keep text at WCAG AA contrast.
 9. **SEO / GEO for every page**: unique `<title>` (≤60 chars) and meta description (≤160 chars) with real search terms;
    canonical + OG tags filled; exactly one `<h1>`; logical heading order (h2 → h3, never skip to h4); a 2–3 sentence factual
    summary right after the hero intro using `<p class="page-summary">…</p>` that an AI tool could quote;

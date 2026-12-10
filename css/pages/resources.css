@@ -23,8 +23,8 @@
 .article-section { padding-top: 3.5rem; }
 .prose h2[id], .prose h3[id], .faq-group { scroll-margin-top: calc(var(--header-h, 72px) + 1rem); }
 .prose > section > h2:first-child { margin-top: 2.75rem; }
-.prose em { color: var(--white); font-style: italic; }
-.prose a.btn { color: var(--white); text-decoration: none; }
+.prose em { color: var(--ink); font-style: italic; }
+.prose a.btn { color: var(--ink); text-decoration: none; }
 .prose a.btn-primary { color: #fff; }
 .prose .btn-row { margin-top: 1.25rem; }
 .prose .faq-list { margin-top: 1rem; }
@@ -36,8 +36,8 @@
 /* Key takeaways */
 .key-takeaways {
   margin-bottom: 1.75rem; padding: 1.25rem 1.4rem 1.1rem;
-  border: 1px solid rgba(6, 182, 212, 0.35); border-radius: var(--radius);
-  background: linear-gradient(135deg, rgba(6, 182, 212, 0.08), rgba(79, 70, 229, 0.06));
+  border: 1px solid rgba(45, 103, 97, 0.35); border-radius: var(--radius);
+  background: linear-gradient(135deg, rgba(45, 103, 97, 0.08), rgba(45, 103, 97, 0.06));
 }
 .key-takeaways-title,
 .toc-title {
@@ -45,7 +45,7 @@
   text-transform: uppercase; color: var(--cyan); margin-bottom: 0.6rem !important;
 }
 .key-takeaways ul { margin: 0 !important; padding-left: 1.2rem; }
-.key-takeaways li { color: var(--white); }
+.key-takeaways li { color: var(--ink); }
 .key-takeaways li::marker { color: var(--cyan); }
 .toc-title { color: var(--muted); }
 .toc ol { margin-bottom: 0 !important; }
@@ -54,7 +54,7 @@
 /* Callout (e.g. "not legal advice") */
 .prose .callout {
   padding: 1rem 1.15rem; border-radius: 0 10px 10px 0;
-  border-left: 3px solid var(--indigo); background: rgba(79, 70, 229, 0.1);
+  border-left: 3px solid var(--indigo); background: rgba(45, 103, 97, 0.1);
   font-size: 0.94rem;
 }
 
@@ -73,13 +73,13 @@
 /* "How Apricus Labs helps": clearly separated vendor section */
 .vendor-section {
   margin-top: 3rem; padding: 1.6rem 1.6rem 1.4rem; border-radius: 18px;
-  background: linear-gradient(135deg, rgba(79, 70, 229, 0.14), rgba(6, 182, 212, 0.06));
+  background: linear-gradient(135deg, rgba(45, 103, 97, 0.14), rgba(45, 103, 97, 0.06));
   border: 1px solid var(--border-strong);
 }
 .prose .vendor-section h2 { margin-top: 0.25rem; }
 .vendor-label {
   margin-bottom: 0 !important; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em;
-  text-transform: uppercase; color: #a5b4fc;
+  text-transform: uppercase; color: #2D6761;
 }
 .vendor-section .btn-row { margin-bottom: 0; }
 @media (max-width: 520px) { .vendor-section { padding: 1.25rem 1.1rem; } }
@@ -103,7 +103,7 @@
 
 .video-card { margin: 0; display: flex; flex-direction: column; gap: 0.85rem; }
 .video-card figcaption { display: grid; gap: 0.2rem; }
-.video-card figcaption strong { font-family: var(--font-display); color: var(--white); font-size: 1rem; }
+.video-card figcaption strong { font-family: var(--font-display); color: var(--ink); font-size: 1rem; }
 .video-card figcaption span { color: var(--muted); font-size: 0.88rem; }
 
 /* ---------- FAQ page ---------- */
@@ -118,10 +118,10 @@
   display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;
   padding: 0.4rem 0.5rem; border-radius: 8px; color: var(--text-soft); text-decoration: none; font-size: 0.9rem;
 }
-.faq-topics a:hover, .faq-topics a:focus-visible { background: var(--surface-2); color: var(--white); }
+.faq-topics a:hover, .faq-topics a:focus-visible { background: var(--surface-2); color: var(--ink); }
 .faq-count { font-size: 0.75rem; color: var(--muted); }
 .faq-groups { display: grid; gap: 3rem; min-width: 0; }
-.faq-group h2 { font-family: var(--font-display); color: var(--white); font-size: 1.45rem; letter-spacing: -0.02em; margin-bottom: 1rem; }
+.faq-group h2 { font-family: var(--font-display); color: var(--ink); font-size: 1.45rem; letter-spacing: -0.02em; margin-bottom: 1rem; }
 .faq-group .faq-list { max-width: none; }
 .faq-answer a { color: var(--cyan); text-underline-offset: 3px; }
 

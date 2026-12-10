@@ -82,7 +82,7 @@ sup .tbd { font-size: 0.7rem; vertical-align: super; line-height: 1; margin-left
 
 /* Industry pills as links */
 .ems-industry-links a.pill { text-decoration: none; transition: background var(--ease), border-color var(--ease); }
-.ems-industry-links a.pill:hover { background: rgba(6, 182, 212, 0.18); border-color: rgba(6, 182, 212, 0.55); }
+.ems-industry-links a.pill:hover { background: rgba(45, 103, 97, 0.18); border-color: rgba(45, 103, 97, 0.55); }
 .ems-industry-links a.pill:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
 
 /* CTA band buttons centred */
