@@ -19,14 +19,14 @@
 
   <!-- Top Arc Banner Text -->
   <path id="arcTop27" d="M 28,100 A 72,72 0 0,1 172,100" fill="none"/>
-  <text font-family="'Space Grotesk', sans-serif" font-size="10" font-weight="700" fill="#06b6d4" letter-spacing="1.8" text-anchor="middle">
+  <text font-family="'Google Sans', system-ui, sans-serif" font-size="10" font-weight="700" fill="#06b6d4" letter-spacing="1.8" text-anchor="middle">
     <textPath href="#arcTop27" startOffset="50%">INFORMATION SECURITY</textPath>
   </text>
 
   <!-- Center Heading -->
-  <text x="100" y="94" font-family="'Space Grotesk', sans-serif" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle" letter-spacing="1">ISO</text>
-  <text x="100" y="118" font-family="'Space Grotesk', sans-serif" font-size="18" font-weight="700" fill="#38bdf8" text-anchor="middle">27001:2022</text>
-  <text x="100" y="136" font-family="'Inter', sans-serif" font-size="9" font-weight="600" fill="#94a3b8" text-anchor="middle" letter-spacing="1.5">CERTIFIED</text>
+  <text x="100" y="94" font-family="'Google Sans', system-ui, sans-serif" font-size="22" font-weight="800" fill="#ffffff" text-anchor="middle" letter-spacing="1">ISO</text>
+  <text x="100" y="118" font-family="'Google Sans', system-ui, sans-serif" font-size="18" font-weight="700" fill="#38bdf8" text-anchor="middle">27001:2022</text>
+  <text x="100" y="136" font-family="'Google Sans', system-ui, sans-serif" font-size="9" font-weight="600" fill="#94a3b8" text-anchor="middle" letter-spacing="1.5">CERTIFIED</text>
 
   <!-- 5 Stars Badge Accent -->
   <g fill="#06b6d4" transform="translate(100, 154) scale(0.7)">

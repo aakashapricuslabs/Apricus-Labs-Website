@@ -15,5 +15,5 @@
     <circle cx="400" cy="300" r="12" fill="#06b6d4"/>
     <circle cx="600" cy="200" r="8" fill="#4f46e5"/>
   </g>
-  <text x="400" y="320" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" fill="rgba(255,255,255,0.3)">Infrastructure</text>
+  <text x="400" y="320" text-anchor="middle" font-family="'Google Sans', system-ui, sans-serif" font-size="14" fill="rgba(255,255,255,0.3)">Infrastructure</text>
 </svg>
