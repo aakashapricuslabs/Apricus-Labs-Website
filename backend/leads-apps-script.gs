@@ -1,5 +1,5 @@
 /**
- * Apricus Labs — website lead capture
+ * Apricus Labs website lead capture
  * ------------------------------------
  * Receives every demo, datasheet, capability-deck and contact request from
  * apricuslabs.io and saves it as a row in the Google Sheet this script is
@@ -83,7 +83,7 @@ function doPost(e) {
       MailApp.sendEmail({
         to: NOTIFY_EMAIL,
         replyTo: lead.email,
-        subject: 'New website lead: ' + (lead.interest || 'Enquiry') + ' — ' + lead.organisation,
+        subject: 'New website lead: ' + (lead.interest || 'Enquiry') + ', ' + lead.organisation,
         body: COLUMNS.filter(function (c) { return lead[c[0]]; })
           .map(function (c) { return c[1] + ': ' + lead[c[0]].replace(/^'/, ''); })
           .join('\n') + '\n\nAll leads: ' + SpreadsheetApp.getActiveSpreadsheet().getUrl(),

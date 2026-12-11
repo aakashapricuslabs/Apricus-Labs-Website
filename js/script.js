@@ -1,9 +1,9 @@
-/* Apricus Labs — site script (no dependencies). */
+/* Apricus Labs site script (no dependencies). */
 (function () {
   "use strict";
 
   /* ------------------------------------------------------------------
-   * CONFIG — fill these in to switch the integrations on.
+   * CONFIG: fill these in to switch the integrations on.
    * Leaving a value empty keeps that integration fully disabled.
    * ------------------------------------------------------------------ */
   var CONFIG = {
@@ -59,7 +59,7 @@
     if (CONFIG.WEB3FORMS_ACCESS_KEY) {
       var mail = Object.assign({}, data, {
         access_key: CONFIG.WEB3FORMS_ACCESS_KEY,
-        subject: "Website lead: " + (data.interest || "Enquiry") + " — " + (data.organisation || data.name || ""),
+        subject: "Website lead: " + (data.interest || "Enquiry") + ", " + (data.organisation || data.name || ""),
         from_name: "Apricus Labs website",
       });
       jobs.push(fetch("https://api.web3forms.com/submit", {
@@ -85,9 +85,9 @@
     var body = Object.keys(data).filter(function (k) { return data[k] && ["botcheck", "consent", "page"].indexOf(k) < 0; })
       .map(function (k) { return k + ": " + data[k]; }).join("\n");
     var href = "mailto:" + CONFIG.CONTACT_EMAIL + "?subject=" +
-      encodeURIComponent((data.interest || "Enquiry") + " — " + (data.organisation || data.name || "")) + "&body=" + encodeURIComponent(body);
-    var lead = err && err.message === "not-configured" ? "Our online form is being connected." : "Sorry — we couldn't send your request.";
-    return lead + ' Please email us at <a href="' + href + '">' + CONFIG.CONTACT_EMAIL + "</a> — your details are pre-filled in the email.";
+      encodeURIComponent((data.interest || "Enquiry") + ", " + (data.organisation || data.name || "")) + "&body=" + encodeURIComponent(body);
+    var lead = err && err.message === "not-configured" ? "Our online form is being connected." : "Sorry, we couldn't send your request.";
+    return lead + ' Please email us at <a href="' + href + '">' + CONFIG.CONTACT_EMAIL + "</a>. Your details are pre-filled in the email.";
   }
 
   if (CONFIG.GA4_ID) {

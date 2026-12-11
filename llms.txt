@@ -1,14 +1,14 @@
 # Apricus Labs
 
-> Apricus Labs is a Pune-based Indian technology company that builds AI-powered IT infrastructure products — Apricus EMS (Enterprise Management System), Apricus NDR (Network Detection and Response) and Apricus SD-WAN — for government, PSUs, police, telecom, power utilities, education and MSSPs.
+> Apricus Labs is a Pune-based Indian technology company that builds AI-powered IT infrastructure products for government, PSUs, police, telecom, power utilities, education and MSSPs: Apricus EMS (Enterprise Management System), Apricus NDR (Network Detection and Response) and Apricus SD-WAN.
 
 Legal name: Apricus Labs Private Limited. Registered office: Manjari Road, Manjari Bk, Pune 412307, Maharashtra, India.
 Certified to ISO/IEC 27001:2022 (certificate IN/65227308/8715, ICV Assessments, valid to 23 August 2029).
 Contact: info@apricuslabs.in. Website: https://apricuslabs.io
 
 ## Products
-- [Apricus EMS — Enterprise Management System](https://apricuslabs.io/ems): AI-driven IT monitoring and operations — AIOps event correlation, SIEM & SOAR, network monitoring (NMS), application performance monitoring (APM), IT asset management (ITAM) and IT service management (ITSM).
-- [Apricus NDR — Network Detection and Response](https://apricuslabs.io/ndr): network traffic analytics for threat detection, investigation and response. Brochure (PDF): https://apricuslabs.io/downloads/apricus-ndr-brochure.pdf
+- [Apricus EMS: Enterprise Management System](https://apricuslabs.io/ems): AI-driven IT monitoring and operations: AIOps event correlation, SIEM & SOAR, network monitoring (NMS), application performance monitoring (APM), IT asset management (ITAM) and IT service management (ITSM).
+- [Apricus NDR: Network Detection and Response](https://apricuslabs.io/ndr): network traffic analytics for threat detection, investigation and response. Brochure (PDF): https://apricuslabs.io/downloads/apricus-ndr-brochure.pdf
 - [Apricus SD-WAN](https://apricuslabs.io/sd-wan): software-defined WAN connecting offices, data centres and remote sites over MPLS, broadband, Internet and 4G/5G with application-aware path selection.
 
 ## Who we serve
