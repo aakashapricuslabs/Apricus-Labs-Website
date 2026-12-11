@@ -3033,3 +3033,81 @@ h3, h4 { letter-spacing: -0.008em; }
 @media (prefers-reduced-motion: reduce) {
   .btn-primary:hover, .brochure-cover:hover { transform: none; }
 }
+
+/* =====================================================================
+   Calls to action — one button pair everywhere, taken from the
+   call-to-action band:
+   · Primary: copper (the logo's seed colour) with deep-teal text.
+     Copper is kept for actions, so every main CTA stands out against
+     the teal of headings and links.
+   · Secondary: an outline button in deep teal on light backgrounds
+     (white on the deep-teal band). It fills on hover.
+   Plain navigation ("See all customers →") stays a text link.
+   ===================================================================== */
+.btn { font-weight: 600; }
+.btn.btn-primary, .prose a.btn-primary, .btn.btn-primary:visited {
+  background: linear-gradient(180deg, #E2AD81 0%, #D69B6D 100%);
+  color: var(--ink);
+  border: 1px solid #C98D5F;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 1px 2px rgba(18, 48, 45, 0.16), 0 10px 22px -10px rgba(154, 90, 44, 0.6);
+  text-decoration: none;
+}
+.btn.btn-primary:hover, .btn.btn-primary:focus-visible, .prose a.btn-primary:hover {
+  background: linear-gradient(180deg, #EBBA90 0%, #DDA577 100%);
+  color: var(--ink);
+  border-color: #CF9566;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 2px 4px rgba(18, 48, 45, 0.16), 0 16px 28px -12px rgba(154, 90, 44, 0.65);
+  transform: translateY(-1px);
+}
+.btn.btn-primary:active, .btn.btn-secondary:active, .btn.btn-ghost:active { transform: translateY(0); box-shadow: inset 0 1px 2px rgba(18, 48, 45, 0.2); }
+
+.btn.btn-secondary, .btn.btn-ghost, .btn.btn-outline, .prose a.btn-secondary {
+  background: rgba(255, 255, 255, 0.7);
+  color: var(--ink);
+  border: 1px solid var(--ink);
+  box-shadow: 0 1px 2px rgba(18, 48, 45, 0.08);
+  text-decoration: none;
+}
+.btn.btn-secondary:hover, .btn.btn-ghost:hover, .btn.btn-outline:hover,
+.btn.btn-secondary:focus-visible, .btn.btn-ghost:focus-visible, .btn.btn-outline:focus-visible {
+  background: var(--ink);
+  color: #FFFFFF;
+  border-color: var(--ink);
+  box-shadow: 0 2px 4px rgba(18, 48, 45, 0.16), 0 14px 26px -12px rgba(18, 48, 45, 0.55);
+  transform: translateY(-1px);
+}
+.btn.is-disabled, .btn.is-disabled:hover {
+  background: var(--mist); color: var(--muted); border-color: var(--border);
+  box-shadow: none; transform: none; cursor: not-allowed;
+}
+
+/* On the deep-teal band: the same copper primary, a white outline secondary */
+.cta-band .btn.btn-secondary {
+  background: rgba(255, 255, 255, 0.08); color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.75);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+.cta-band .btn.btn-secondary:hover, .cta-band .btn.btn-secondary:focus-visible {
+  background: #FFFFFF; color: var(--ink); border-color: #FFFFFF;
+  box-shadow: 0 10px 22px -10px rgba(0, 0, 0, 0.45);
+}
+.cta-band .btn.btn-primary { border-color: #D69B6D; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 8px 20px -8px rgba(0, 0, 0, 0.45); }
+
+/* Focus ring that shows on both copper and deep teal */
+.btn:focus-visible { outline: 2px solid var(--leaf); outline-offset: 3px; }
+.cta-band .btn:focus-visible { outline-color: #FFFFFF; }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn.btn-primary:hover, .btn.btn-secondary:hover, .btn.btn-ghost:hover, .btn.btn-outline:hover { transform: none; }
+}
+
+/* Buttons that replaced text links inside cards keep their natural width */
+.product-fit > .btn { margin-top: 1.25rem; align-self: flex-start; }
+.route > .btn, .panel > .btn { align-self: flex-start; }
+.section-foot .btn { margin-left: 0.5rem; vertical-align: middle; }
+.section-foot > .btn:first-child { margin-left: 0; }
+
+
+/* Resource cards: the two actions stack at full card width so all three cards line up */
+.resource-actions { display: grid; grid-template-columns: 1fr; gap: 0.6rem; }
+.resource-actions .btn { width: 100%; }

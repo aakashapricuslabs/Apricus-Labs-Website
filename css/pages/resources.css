@@ -25,7 +25,8 @@
 .prose > section > h2:first-child { margin-top: 2.75rem; }
 .prose em { color: var(--ink); font-style: italic; }
 .prose a.btn { color: var(--ink); text-decoration: none; }
-.prose a.btn-primary { color: #fff; }
+.prose a.btn-primary, .prose a.btn-primary:hover { color: var(--ink); }
+.prose a.btn-secondary:hover { color: #FFFFFF; }
 .prose .btn-row { margin-top: 1.25rem; }
 .prose .faq-list { margin-top: 1rem; }
 .prose .faq-answer p { margin-bottom: 0; }
