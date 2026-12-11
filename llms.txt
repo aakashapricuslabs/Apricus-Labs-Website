@@ -8,7 +8,7 @@ Contact: info@apricuslabs.in. Website: https://apricuslabs.io
 
 ## Products
 - [Apricus EMS — Enterprise Management System](https://apricuslabs.io/ems): AI-driven IT monitoring and operations — AIOps event correlation, SIEM & SOAR, network monitoring (NMS), application performance monitoring (APM), IT asset management (ITAM) and IT service management (ITSM).
-- [Apricus NDR — Network Detection and Response](https://apricuslabs.io/ndr): network traffic analytics for threat detection, investigation and response.
+- [Apricus NDR — Network Detection and Response](https://apricuslabs.io/ndr): network traffic analytics for threat detection, investigation and response. Brochure (PDF): https://apricuslabs.io/downloads/apricus-ndr-brochure.pdf
 - [Apricus SD-WAN](https://apricuslabs.io/sd-wan): software-defined WAN connecting offices, data centres and remote sites over MPLS, broadband, Internet and 4G/5G with application-aware path selection.
 
 ## Who we serve

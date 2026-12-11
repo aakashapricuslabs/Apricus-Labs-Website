@@ -15,7 +15,7 @@ const EXCLUDE_HTML = new Set([
 ]);
 
 // Folders copied as-is (assets, styles, scripts, documents, nested pages).
-const DIRS = ['css', 'js', 'assets', 'certificates', 'industries', 'resources', '.well-known'];
+const DIRS = ['css', 'js', 'assets', 'certificates', 'downloads', 'industries', 'resources', '.well-known'];
 
 // Root-level non-HTML files to publish.
 const FILES = ['robots.txt', 'llms.txt', 'favicon.ico'];
@@ -48,7 +48,7 @@ const pages = [];
 (function walk(dir) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     const full = path.join(dir, entry.name);
-    if (entry.isDirectory()) { if (!['css', 'js', 'assets', 'certificates', '.well-known'].includes(entry.name)) walk(full); continue; }
+    if (entry.isDirectory()) { if (!['css', 'js', 'assets', 'certificates', 'downloads', '.well-known'].includes(entry.name)) walk(full); continue; }
     if (!entry.name.endsWith('.html') || NO_INDEX.has(entry.name)) continue;
     const html = fs.readFileSync(full, 'utf8');
     if (/<meta[^>]+name=["']robots["'][^>]+noindex/i.test(html)) continue;
