@@ -1419,30 +1419,6 @@ select:focus-visible {
   mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
 }
 
-.logo-marquee {
-  display: flex;
-  gap: 3rem;
-  width: max-content;
-  animation: marquee 32s linear infinite;
-}
-
-.logo-marquee img {
-  height: 36px;
-  width: auto;
-  opacity: 0.45;
-  filter: grayscale(1);
-  transition: opacity var(--ease);
-}
-
-.logo-marquee img:hover {
-  opacity: 0.75;
-}
-
-@keyframes marquee {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-}
-
 .value-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -3111,3 +3087,153 @@ h3, h4 { letter-spacing: -0.008em; }
 /* Resource cards: the two actions stack at full card width so all three cards line up */
 .resource-actions { display: grid; grid-template-columns: 1fr; gap: 0.6rem; }
 .resource-actions .btn { width: 100%; }
+
+/* =====================================================================
+   Customer marquee — homepage "Trusted by" strip.
+   Moves slowly left to right, pauses on hover or with the pause button,
+   and stands still for visitors who ask for reduced motion.
+   ===================================================================== */
+.trust-strip { padding: 1.1rem 0 1.25rem; }
+.trust-strip .trust-strip-inner {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "label badges" "marquee toggle";
+  align-items: center; gap: 0.6rem 1rem; justify-content: stretch;
+}
+.trust-strip .trust-strip-label { grid-area: label; margin: 0; }
+.trust-strip .trust-badges { grid-area: badges; justify-content: flex-end; gap: 0.25rem; }
+.trust-strip .trust-badges img { height: 28px; }
+.trust-strip .trust-badges a { font-size: 0.78rem; }
+.logo-marquee { grid-area: marquee; }
+.marquee-toggle { grid-area: toggle; }
+.logo-marquee {
+  position: relative; overflow: hidden; min-width: 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
+}
+.logo-marquee-inner { display: flex; width: max-content; animation: logo-marquee-ltr 70s linear infinite; }
+.logo-marquee:hover .logo-marquee-inner, .logo-marquee.is-paused .logo-marquee-inner { animation-play-state: paused; }
+@keyframes logo-marquee-ltr { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+.logo-marquee-track { display: flex; align-items: center; gap: 2.75rem; margin: 0; padding: 0.25rem 1.375rem; list-style: none; }
+.logo-chip { display: inline-flex; align-items: center; gap: 0.65rem; flex-shrink: 0; white-space: nowrap; }
+.logo-chip img {
+  height: 40px; width: auto; object-fit: contain;
+  filter: grayscale(1) contrast(1.05); mix-blend-mode: multiply; opacity: 0.78;
+  transition: filter var(--ease), opacity var(--ease);
+}
+.logo-chip:hover img { filter: none; opacity: 1; }
+.logo-chip span { font-size: 0.86rem; font-weight: 600; color: var(--text-soft); }
+.logo-chip.is-name-only span { font-size: 0.95rem; color: var(--ink); letter-spacing: -0.005em; }
+.logo-chip.is-name-only::before {
+  content: ""; width: 0.45rem; height: 0.45rem; border-radius: 50%;
+  background: var(--copper); box-shadow: 0 0 0 3px var(--copper-tint); flex-shrink: 0;
+}
+.marquee-toggle {
+  display: inline-grid; place-items: center; width: 2rem; height: 2rem; padding: 0;
+  border-radius: 50%; border: 1px solid var(--border-strong); background: #FFFFFF;
+  color: var(--text-soft); cursor: pointer; transition: color var(--ease), border-color var(--ease);
+}
+.marquee-toggle svg { width: 12px; height: 12px; fill: currentColor; }
+.marquee-toggle .icon-play, .marquee-toggle[aria-pressed="true"] .icon-pause { display: none; }
+.marquee-toggle[aria-pressed="true"] .icon-play { display: block; }
+.marquee-toggle:hover { color: var(--ink); border-color: var(--ink); }
+.marquee-toggle:focus-visible { outline: 2px solid var(--leaf); outline-offset: 2px; }
+@media (max-width: 640px) {
+  .trust-strip .trust-strip-inner { grid-template-areas: "label label" "marquee toggle" "badges badges"; gap: 0.75rem; }
+  .trust-strip .trust-strip-label { text-align: center; }
+  .trust-strip .trust-badges { justify-content: center; }
+  .logo-chip img { height: 32px; }
+  .logo-marquee-track { gap: 2rem; padding: 0.25rem 1rem; }
+  .logo-marquee-inner { animation-duration: 55s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .logo-marquee { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+  .logo-marquee-inner { animation: none; }
+  .logo-marquee-track[aria-hidden="true"], .marquee-toggle { display: none; }
+}
+
+/* =====================================================================
+   "Request a demo" bar at the end of each solution module
+   ===================================================================== */
+.module-cta {
+  position: relative; margin-top: 2.5rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 1.25rem 2rem;
+  padding: 1.25rem 1.5rem 1.25rem 1.75rem; border-radius: 16px;
+  background:
+    radial-gradient(70% 140% at 100% 50%, rgba(214, 155, 109, 0.16) 0%, rgba(214, 155, 109, 0) 60%),
+    linear-gradient(90deg, #FFFFFF 0%, #FBF6F1 100%);
+  border: 1px solid rgba(214, 155, 109, 0.4);
+  box-shadow: var(--shadow-crisp);
+}
+.module-cta::before {
+  content: ""; position: absolute; left: 0; top: 1rem; bottom: 1rem; width: 3px;
+  border-radius: 0 3px 3px 0; background: var(--copper);
+}
+.module-cta-text { margin: 0; display: grid; gap: 0.2rem; max-width: 46rem; }
+.module-cta-text strong { color: var(--ink); font-size: 1.05rem; font-weight: 600; letter-spacing: -0.01em; }
+.module-cta-text span { color: var(--text-soft); font-size: 0.92rem; }
+.module-cta .btn { flex-shrink: 0; }
+@media (max-width: 720px) {
+  .module-cta { flex-direction: column; align-items: stretch; }
+  .module-cta .btn { width: 100%; }
+}
+
+/* =====================================================================
+   Demo request pop-up (native <dialog>)
+   ===================================================================== */
+html.has-dialog { overflow: hidden; }
+.demo-dialog {
+  width: min(40rem, calc(100% - 1.5rem)); max-height: calc(100dvh - 1.5rem);
+  margin: auto; padding: 0; overflow: auto;
+  border: 1px solid rgba(18, 48, 45, 0.12); border-radius: 20px;
+  background: #FFFFFF; color: var(--text);
+  box-shadow: 0 30px 80px -20px rgba(18, 48, 45, 0.45);
+}
+.demo-dialog::backdrop { background: rgba(15, 42, 39, 0.5); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+.demo-dialog[open] { animation: demo-in 0.22s ease-out; }
+@keyframes demo-in { from { opacity: 0; transform: translateY(8px) scale(0.985); } to { opacity: 1; transform: none; } }
+.demo-dialog-inner {
+  position: relative; padding: 2rem 2rem 1.75rem;
+  background:
+    radial-gradient(60% 40% at 100% 0%, rgba(214, 155, 109, 0.14) 0%, rgba(214, 155, 109, 0) 70%),
+    radial-gradient(50% 35% at 0% 0%, rgba(60, 146, 132, 0.1) 0%, rgba(60, 146, 132, 0) 70%),
+    #FFFFFF;
+}
+.demo-close {
+  position: absolute; top: 1rem; right: 1rem; width: 2.25rem; height: 2.25rem; padding: 0;
+  display: grid; place-items: center; border-radius: 50%;
+  border: 1px solid var(--border); background: #FFFFFF; color: var(--ink); cursor: pointer;
+}
+.demo-close svg { width: 14px; height: 14px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; }
+.demo-close:hover { background: var(--mist); }
+.demo-close:focus-visible { outline: 2px solid var(--leaf); outline-offset: 2px; }
+.demo-dialog .eyebrow { margin-bottom: 0.5rem; }
+.demo-title { margin: 0 2.75rem 0.4rem 0; font-size: 1.5rem; line-height: 1.2; color: var(--ink); letter-spacing: -0.02em; }
+.demo-intro { margin: 0 0 1.25rem; font-size: 0.95rem; color: var(--text-soft); }
+.demo-form.form { padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; backdrop-filter: none; gap: 0.9rem; }
+.demo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem 1rem; }
+.demo-grid .field { display: grid; gap: 0.35rem; align-content: start; }
+.demo-grid .field.is-wide { grid-column: 1 / -1; }
+.demo-form .field > label { display: block; }
+.demo-form .field > label .req { color: var(--copper-text); }
+.demo-form input:not([type="checkbox"]), .demo-form select, .demo-form textarea { padding: 0.7rem 0.85rem; }
+.demo-form textarea { min-height: 5.5rem; }
+.demo-form .form-error:empty { display: none; }
+.demo-form .form-consent a { color: var(--leaf); }
+.demo-actions { display: flex; align-items: center; gap: 0.75rem 1rem; flex-wrap: wrap; margin-top: 0.25rem; }
+.demo-note { margin: 0; font-size: 0.85rem; color: var(--muted); }
+.demo-form .form-status a { color: inherit; font-weight: 600; text-underline-offset: 3px; }
+.demo-done { padding: 1.25rem 0 0.25rem; text-align: center; }
+.demo-done-icon {
+  width: 3.25rem; height: 3.25rem; margin: 0 auto 1rem; display: grid; place-items: center;
+  border-radius: 50%; background: var(--leaf-tint); color: var(--leaf);
+}
+.demo-done-icon svg { width: 26px; height: 26px; stroke: currentColor; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.demo-done .demo-title { margin-right: 0; }
+.demo-done .demo-title:focus { outline: none; }
+.demo-done .demo-intro { max-width: 30rem; margin: 0 auto 1.5rem; }
+@media (max-width: 560px) {
+  .demo-dialog-inner { padding: 1.5rem 1.25rem 1.25rem; }
+  .demo-grid { grid-template-columns: 1fr; }
+  .demo-actions .btn { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .demo-dialog[open] { animation: none; } }

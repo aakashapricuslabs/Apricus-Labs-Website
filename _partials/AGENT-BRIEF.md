@@ -120,3 +120,9 @@ The page ends with a `.cta-band` section (h2 + p + `.btn-row`) before `</main>`.
 1. Files created/changed.
 2. **Every placeholder you added**, as a bullet list: `file — what is needed`.
 3. Anything you think a shared file needs (CSS/JS/nav), and any accuracy concerns.
+
+## Lead capture (demo pop-up and contact form)
+- Every link to `/contact?interest=…` whose interest is a demo, "Capability deck" or "Datasheet", and any link with `data-demo`, opens the demo pop-up (js/script.js) instead of leaving the page. Give module buttons `data-demo data-product="Apricus EMS" data-module="SIEM & SOAR"` so the request is labelled. Keep the `/contact` href so the link still works without JavaScript.
+- The pop-up and the contact page both call `sendLead()`, which posts to `CONFIG.LEADS_ENDPOINT`: a Google Apps Script web app (backend/leads-apps-script.gs) that appends a row to the team's private "Apricus Labs website leads" Google Sheet and emails info@apricuslabs.in. Never store or expose lead data in the website or this repository.
+- The homepage "Trusted by" strip is a two-copy marquee (`.logo-marquee`); add a customer to both `<ul>` lists, the second one stays `aria-hidden`.
+

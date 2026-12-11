@@ -7,7 +7,12 @@
    * Leaving a value empty keeps that integration fully disabled.
    * ------------------------------------------------------------------ */
   var CONFIG = {
-    // Web3Forms access key (free, from https://web3forms.com — sends to info@apricuslabs.in)
+    // Private lead store: the Web app URL of the Google Apps Script attached to the
+    // team's "Apricus Labs website leads" Google Sheet (see backend/leads-apps-script.gs).
+    // Every demo, datasheet and contact request is saved there; only people the sheet
+    // is shared with can see it. Leave empty until the script is deployed.
+    LEADS_ENDPOINT: "",
+    // Optional email copy of each lead via Web3Forms (free, https://web3forms.com).
     WEB3FORMS_ACCESS_KEY: "",
     // Google Analytics 4 measurement ID, e.g. "G-XXXXXXXXXX"
     GA4_ID: "",
@@ -30,6 +35,60 @@
     if (typeof window.clarity === "function") window.clarity("event", name);
   }
   window.apricusTrack = track;
+
+  /* ---------------- Lead delivery (contact page and demo pop-up) ----------------
+   * A lead is sent to the private Google Sheet (LEADS_ENDPOINT) and, if set up, as
+   * an email copy (Web3Forms). Nothing about a lead is kept in the website itself. */
+  var UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign"];
+  try {
+    var landing = new URLSearchParams(location.search);
+    UTM_KEYS.forEach(function (k) { if (landing.get(k)) sessionStorage.setItem("apricus_" + k, landing.get(k).slice(0, 100)); });
+  } catch (e) { /* storage unavailable: campaign tags are simply not recorded */ }
+
+  function sendLead(data) {
+    data.page = data.page || location.pathname;
+    UTM_KEYS.forEach(function (k) {
+      try { var v = sessionStorage.getItem("apricus_" + k); if (v && !data[k]) data[k] = v; } catch (e) {}
+    });
+    var jobs = [];
+    if (CONFIG.LEADS_ENDPOINT) {
+      jobs.push(fetch(CONFIG.LEADS_ENDPOINT, { method: "POST", body: new URLSearchParams(data) })
+        .then(function (r) { return r.json(); })
+        .then(function (res) { if (!res || !res.ok) throw new Error("rejected"); }));
+    }
+    if (CONFIG.WEB3FORMS_ACCESS_KEY) {
+      var mail = Object.assign({}, data, {
+        access_key: CONFIG.WEB3FORMS_ACCESS_KEY,
+        subject: "Website lead: " + (data.interest || "Enquiry") + " — " + (data.organisation || data.name || ""),
+        from_name: "Apricus Labs website",
+      });
+      jobs.push(fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(mail),
+      }).then(function (r) { return r.json(); })
+        .then(function (res) { if (!res || !res.success) throw new Error("rejected"); }));
+    }
+    if (!jobs.length) return Promise.reject(new Error("not-configured"));
+    // The lead counts as delivered as soon as any destination accepts it.
+    return new Promise(function (resolve, reject) {
+      var failed = 0, settled = false;
+      jobs.forEach(function (job) {
+        job.then(function () { if (!settled) { settled = true; resolve(); } },
+          function () { if (++failed === jobs.length && !settled) reject(new Error("failed")); });
+      });
+    });
+  }
+
+  // When no destination is reachable, offer a pre-filled email so the lead is not lost.
+  function leadFallback(data, err) {
+    var body = Object.keys(data).filter(function (k) { return data[k] && ["botcheck", "consent", "page"].indexOf(k) < 0; })
+      .map(function (k) { return k + ": " + data[k]; }).join("\n");
+    var href = "mailto:" + CONFIG.CONTACT_EMAIL + "?subject=" +
+      encodeURIComponent((data.interest || "Enquiry") + " — " + (data.organisation || data.name || "")) + "&body=" + encodeURIComponent(body);
+    var lead = err && err.message === "not-configured" ? "Our online form is being connected." : "Sorry — we couldn't send your request.";
+    return lead + ' Please email us at <a href="' + href + '">' + CONFIG.CONTACT_EMAIL + "</a> — your details are pre-filled in the email.";
+  }
 
   if (CONFIG.GA4_ID) {
     var ga = document.createElement("script");
@@ -237,40 +296,224 @@
 
       var data = {};
       new FormData(form).forEach(function (v, k) { data[k] = v; });
+      delete data.botcheck;
       var interest = data.interest || "Enquiry";
-
-      if (!CONFIG.WEB3FORMS_ACCESS_KEY) {
-        var body = Object.keys(data).filter(function (k) { return k !== "botcheck" && k !== "consent"; })
-          .map(function (k) { return k + ": " + data[k]; }).join("\n");
-        showStatus('Our online form is being connected. Please email us at <a href="mailto:' + CONFIG.CONTACT_EMAIL +
-          "?subject=" + encodeURIComponent(interest + " — " + (data.organisation || "")) + "&body=" + encodeURIComponent(body) +
-          '">' + CONFIG.CONTACT_EMAIL + "</a> — your details are pre-filled in the email.", true);
-        return;
-      }
-
-      data.access_key = CONFIG.WEB3FORMS_ACCESS_KEY;
-      data.subject = "Website enquiry: " + interest + " — " + (data.organisation || data.name || "");
-      data.from_name = "Apricus Labs website";
-      data.page = location.pathname;
+      data.cta = "Contact page form";
 
       if (submitBtn) { submitBtn.disabled = true; submitBtn.dataset.label = submitBtn.textContent; submitBtn.textContent = "Sending…"; }
 
-      fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(data),
-      })
-        .then(function (r) { return r.json(); })
-        .then(function (res) {
-          if (!res || !res.success) throw new Error((res && res.message) || "Submission failed");
+      sendLead(data)
+        .then(function () {
           track("generate_lead", { interest: interest });
           location.href = CONFIG.THANK_YOU_URL + "?interest=" + encodeURIComponent(interest);
         })
-        .catch(function () {
-          showStatus('Sorry — we couldn\'t send your message. Please try again or email <a href="mailto:' +
-            CONFIG.CONTACT_EMAIL + '">' + CONFIG.CONTACT_EMAIL + "</a>.", true);
+        .catch(function (err) {
+          showStatus(leadFallback(data, err), true);
           if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = submitBtn.dataset.label; }
         });
+    });
+  }
+
+  /* ---------------- Customer marquee: pause / play ---------------- */
+  document.querySelectorAll("[data-marquee-toggle]").forEach(function (btn) {
+    var strip = btn.closest(".trust-strip");
+    var marquee = strip && strip.querySelector("[data-marquee]");
+    if (!marquee) return;
+    btn.addEventListener("click", function () {
+      var paused = marquee.classList.toggle("is-paused");
+      btn.setAttribute("aria-pressed", paused ? "true" : "false");
+    });
+  });
+
+  /* ---------------- Demo request pop-up ----------------
+   * Every demo, datasheet and capability-deck button opens this form in place.
+   * The links still point at the contact page, so they work without JavaScript. */
+  var POPUP_INTERESTS = /^(request a demo|apricus (ems|ndr|sd-wan) demo|capability deck|datasheet)$/i;
+  var BASE = CONFIG.THANK_YOU_URL.replace(/\/thank-you\/?$/, "");
+  var onContactPage = /\/contact\/?$/.test(location.pathname);
+  var dialog, dForm, dStatus, dSubmit, dFields, lastTrigger, dStarted = 0;
+
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function cleanText(el) {
+    var c = el.cloneNode(true);
+    c.querySelectorAll(".visually-hidden").forEach(function (n) { n.remove(); });
+    return c.textContent.replace(/\s+/g, " ").trim();
+  }
+  function productFrom(text) {
+    if (/sd-?wan/i.test(text)) return "Apricus SD-WAN";
+    if (/\bndr\b/i.test(text)) return "Apricus NDR";
+    if (/\bems\b/i.test(text)) return "Apricus EMS";
+    return "";
+  }
+  function field(id, label, type, attrs, required, wide) {
+    var req = required ? ' <span class="req" aria-hidden="true">*</span>' : ' <span class="optional">(optional)</span>';
+    var input = type === "textarea"
+      ? '<textarea id="demo-' + id + '" name="' + id + '" rows="3" ' + attrs + ' aria-describedby="demo-' + id + '-error"></textarea>'
+      : type === "select"
+        ? '<select id="demo-' + id + '" name="' + id + '" ' + attrs + ' aria-describedby="demo-' + id + '-error">' +
+          '<option value="">Select a product</option><option>Apricus EMS</option><option>Apricus NDR</option>' +
+          '<option>Apricus SD-WAN</option><option>More than one product</option><option>Not sure yet</option></select>'
+        : '<input id="demo-' + id + '" name="' + id + '" type="' + type + '" ' + attrs + ' aria-describedby="demo-' + id + '-error">';
+    return '<div class="field' + (wide ? " is-wide" : "") + '"><label for="demo-' + id + '">' + label + req + "</label>" + input +
+      '<span class="form-error" id="demo-' + id + '-error" data-error-for="demo-' + id + '"></span></div>';
+  }
+
+  function buildDialog() {
+    dialog = document.createElement("dialog");
+    dialog.className = "demo-dialog";
+    dialog.setAttribute("aria-labelledby", "demo-title");
+    dialog.setAttribute("aria-describedby", "demo-intro");
+    dialog.innerHTML =
+      '<div class="demo-dialog-inner">' +
+        '<button type="button" class="demo-close" data-demo-close><span class="visually-hidden">Close</span>' +
+          '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button>' +
+        '<div class="demo-view" data-view="form">' +
+          '<p class="eyebrow" data-demo-eyebrow>Apricus Labs</p>' +
+          '<h2 class="demo-title" id="demo-title">Request a demo</h2>' +
+          '<p class="demo-intro" id="demo-intro">Share a few details and our team will contact you within one business day.</p>' +
+          '<form class="form demo-form" novalidate>' +
+            '<div class="demo-grid">' +
+              field("name", "Name", "text", 'autocomplete="name" required maxlength="120"', true) +
+              field("email", "Work email", "email", 'autocomplete="email" inputmode="email" required maxlength="160"', true) +
+              field("phone", "Phone", "tel", 'autocomplete="tel" inputmode="tel" required maxlength="20"', true) +
+              field("organisation", "Organisation", "text", 'autocomplete="organization" required maxlength="160"', true) +
+              field("job_title", "Job title", "text", 'autocomplete="organization-title" maxlength="120"', false) +
+              field("product", "Product", "select", "required", true) +
+              field("message", "What should we cover?", "textarea", 'maxlength="2000"', false, true) +
+            "</div>" +
+            '<input type="hidden" name="interest"><input type="hidden" name="module"><input type="hidden" name="cta">' +
+            '<div class="hp-field" aria-hidden="true"><label>Leave this empty<input type="text" name="botcheck" tabindex="-1" autocomplete="off"></label></div>' +
+            '<label class="form-consent" for="demo-consent"><input type="checkbox" id="demo-consent" name="consent" value="yes" required aria-describedby="demo-consent-error">' +
+              '<span>I agree to Apricus Labs processing my details to respond to this request, as described in the <a href="' + BASE + '/privacy" target="_blank" rel="noopener">Privacy Policy</a>. <span class="req" aria-hidden="true">*</span></span></label>' +
+            '<span class="form-error" id="demo-consent-error" data-error-for="demo-consent"></span>' +
+            '<div class="demo-actions"><button class="btn btn-primary btn-lg" type="submit" data-demo-submit>Request a demo</button>' +
+              '<p class="demo-note">We reply within one business day.</p></div>' +
+            '<p class="form-status" role="status" aria-live="polite" tabindex="-1"></p>' +
+          "</form>" +
+        "</div>" +
+        '<div class="demo-view demo-done" data-view="done" hidden>' +
+          '<span class="demo-done-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>' +
+          '<h2 class="demo-title" tabindex="-1" data-done-title>Thank you</h2>' +
+          '<p class="demo-intro" data-done-text></p>' +
+          '<button type="button" class="btn btn-secondary" data-demo-close>Close</button>' +
+        "</div>" +
+      "</div>";
+    document.body.appendChild(dialog);
+
+    dForm = dialog.querySelector("form");
+    dStatus = dForm.querySelector(".form-status");
+    dSubmit = dForm.querySelector("[data-demo-submit]");
+    dFields = Array.prototype.slice.call(dForm.querySelectorAll("input, select, textarea")).filter(function (f) {
+      return f.id && f.type !== "hidden" && !f.closest(".hp-field");
+    });
+
+    dialog.querySelectorAll("[data-demo-close]").forEach(function (b) { b.addEventListener("click", function () { dialog.close(); }); });
+    dialog.addEventListener("click", function (e) { if (e.target === dialog) dialog.close(); }); // backdrop
+    dialog.addEventListener("close", function () {
+      doc.classList.remove("has-dialog");
+      if (lastTrigger && lastTrigger.focus) lastTrigger.focus();
+    });
+    dFields.forEach(function (f) {
+      f.addEventListener("blur", function () { if (f.value || f.type === "checkbox") dValidate(f); });
+      f.addEventListener("input", function () { if (f.getAttribute("aria-invalid")) dValidate(f); });
+    });
+    dForm.addEventListener("submit", onDemoSubmit);
+  }
+
+  function dSetError(f, msg) {
+    var err = dForm.querySelector('[data-error-for="' + f.id + '"]');
+    if (err) err.textContent = msg;
+    if (msg) f.setAttribute("aria-invalid", "true"); else f.removeAttribute("aria-invalid");
+  }
+  function dValidate(f) {
+    var v = f.type === "checkbox" ? f.checked : f.value.trim();
+    var msg = "";
+    if (f.required && !v) msg = f.type === "checkbox" ? "Please confirm to continue." : f.tagName === "SELECT" ? "Please choose a product." : "This field is required.";
+    else if (f.type === "email" && v && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) msg = "Enter a valid email address.";
+    else if (f.type === "tel" && v && !/^[+()\d\s-]{7,20}$/.test(v)) msg = "Enter a valid phone number.";
+    dSetError(f, msg);
+    return !msg;
+  }
+
+  function openDemo(trigger, interest) {
+    if (!dialog) buildDialog();
+    var label = cleanText(trigger);
+    var product = trigger.getAttribute("data-product") || productFrom(interest + " " + label) || productFrom(location.pathname);
+    var module = trigger.getAttribute("data-module") || "";
+    var kind = /deck/i.test(interest) ? "deck" : /datasheet/i.test(interest) ? "datasheet" : "demo";
+    var title = kind === "deck" ? "Get the capability deck"
+      : kind === "datasheet" ? "Request the " + (product ? product + " " : "") + "datasheet"
+      : /demo/i.test(label) ? label : "Request a demo";
+    var submit = kind === "deck" ? "Request the capability deck" : kind === "datasheet" ? "Request the datasheet" : "Request a demo";
+
+    // Fresh form each time it opens
+    dForm.reset();
+    dFields.forEach(function (f) { dSetError(f, ""); });
+    dStatus.classList.remove("is-visible", "is-error"); dStatus.innerHTML = "";
+    dSubmit.disabled = false; dSubmit.textContent = submit; dSubmit.dataset.label = submit;
+    dialog.querySelector('[data-view="form"]').hidden = false;
+    dialog.querySelector('[data-view="done"]').hidden = true;
+
+    dialog.querySelector("[data-demo-eyebrow]").textContent = module ? product + " · " + module : product || "Apricus Labs";
+    dialog.querySelector("#demo-title").textContent = title;
+    dForm.elements.interest.value = interest || "Request a demo";
+    dForm.elements.module.value = module;
+    dForm.elements.cta.value = label;
+    if (product) dForm.elements.product.value = product;
+
+    lastTrigger = trigger;
+    dStarted = Date.now();
+    doc.classList.add("has-dialog");
+    dialog.showModal();
+    dForm.elements.name.focus();
+    track("open_lead_form", { interest: dForm.elements.interest.value, cta: label });
+  }
+
+  function onDemoSubmit(e) {
+    e.preventDefault();
+    var ok = true, firstBad = null;
+    dFields.forEach(function (f) { if (!dValidate(f)) { ok = false; firstBad = firstBad || f; } });
+    if (!ok) { firstBad.focus(); return; }
+
+    var data = {};
+    new FormData(dForm).forEach(function (v, k) { data[k] = typeof v === "string" ? v.trim() : v; });
+    var trapped = !!data.botcheck || Date.now() - dStarted < 2500;
+    delete data.botcheck;
+
+    function done() {
+      var first = (data.name || "").split(" ")[0];
+      dialog.querySelector("[data-done-title]").textContent = first ? "Thank you, " + first : "Thank you";
+      dialog.querySelector("[data-done-text]").innerHTML = "We have your request. Our team will call you on <strong>" +
+        esc(data.phone) + "</strong> or email <strong>" + esc(data.email) + "</strong> within one business day.";
+      dialog.querySelector('[data-view="form"]').hidden = true;
+      var view = dialog.querySelector('[data-view="done"]');
+      view.hidden = false;
+      view.querySelector("[data-done-title]").focus();
+    }
+    if (trapped) { done(); return; } // spam: look successful, send nothing
+
+    dSubmit.disabled = true; dSubmit.textContent = "Sending…";
+    sendLead(data)
+      .then(function () { track("generate_lead", { interest: data.interest, product: data.product }); done(); })
+      .catch(function (err) {
+        dStatus.innerHTML = leadFallback(data, err);
+        dStatus.classList.add("is-visible", "is-error");
+        dStatus.focus();
+        dSubmit.disabled = false; dSubmit.textContent = dSubmit.dataset.label;
+      });
+  }
+
+  if (!onContactPage && typeof HTMLDialogElement === "function") {
+    document.addEventListener("click", function (e) {
+      if (e.defaultPrevented || e.button > 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var a = e.target.closest && e.target.closest('a[data-demo], a[href*="contact?interest="]');
+      if (!a) return;
+      var interest = "";
+      try { interest = new URL(a.href, location.href).searchParams.get("interest") || ""; } catch (x) { /* keep the link */ }
+      if (!a.hasAttribute("data-demo") && !POPUP_INTERESTS.test(interest)) return;
+      e.preventDefault();
+      if (typeof closeMenu === "function") closeMenu();
+      openDemo(a, interest);
     });
   }
 
