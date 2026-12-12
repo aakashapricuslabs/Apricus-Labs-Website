@@ -21,8 +21,7 @@ Contact: info@apricuslabs.in. Website: https://apricuslabs.io
 - [Buying as a government organisation](https://apricuslabs.io/government)
 
 ## Trust
-- [Trust centre](https://apricuslabs.io/trust)
-- [Certifications](https://apricuslabs.io/trust#certifications)
+- [Trust centre & certifications](https://apricuslabs.io/trust): ISO/IEC 27001:2022, ISO 9001:2015, Make in India and GeM certificates (PDFs), data residency, security practices and support.
 - [Customers & case studies](https://apricuslabs.io/customers)
 
 ## Case studies

@@ -134,4 +134,4 @@ The page ends with a `.cta-band` section (h2 + p + `.btn-row`) before `</main>`.
 - Cards reuse `.case-card` with `.pill-row`, `.uc-points` and `.case-metrics`; tiles can carry `.tile-tag` ("Case study") or `.tile-tag.tile-tag-note` ("Use case").
 
 ## Trust centre
-- Certifications live inside `/trust` (section `#certifications` with `#iso-27001`, `#iso-9001`, `#make-in-india`, `#gem-certified-user`). `/certifications` is a noindex stub that forwards to `/trust`, keeping any `#fragment`. Link new content to `/trust#...`, never to `/certifications`.
+- Certifications live inside `/trust` (section `#certifications` with `#iso-27001`, `#iso-9001`, `#make-in-india`, `#gem-certified-user`). `/certifications` is a noindex stub that forwards to `/trust`, keeping any `#fragment`. Link new content to `/trust#...`, never to `/certifications`. Menus and footer show one item, "Trust centre & certifications".
