@@ -126,3 +126,8 @@ The page ends with a `.cta-band` section (h2 + p + `.btn-row`) before `</main>`.
 - The pop-up and the contact page both call `sendLead()`, which posts to `CONFIG.LEADS_ENDPOINT`: a Google Apps Script web app (backend/leads-apps-script.gs) that appends a row to the team's private "Apricus Labs website leads" Google Sheet and emails info@apricuslabs.in. Never store or expose lead data in the website or this repository.
 - The homepage customer strip is a full-width, logos-only marquee (`.logo-marquee`) with no text and no static parts. It holds three copies of the list so the loop is seamless: add a client logo to all three `<ul>` lists (alt text with the client name in the first list only; the other two stay `aria-hidden` with empty alt), give the `<img>` its real width and height, and add its width to the 726px figure in `--mq-gap`. The script keeps the speed at 42 px per second. It pauses on hover, keyboard focus or a tap.
 
+
+## Use cases (Government of Maharashtra concept notes)
+- `use-cases/*.html` are generated from the three concept notes (SD-WAN, AIOps, NDR). They are **use cases**, not case studies: every card carries a "Concept note" pill and every page a concept-note notice. Outcomes are always labelled expected or projected, never achieved.
+- Never publish prices, BOM rows or commercial tiers from the notes. Never name IGR until the client confirms.
+- Use-case cards reuse `.case-card` with `.pill-row` (product pill plus `.pill.pill-note`), `.uc-points` and `.case-metrics`. Page-only styles live in `css/pages/use-cases.css`.

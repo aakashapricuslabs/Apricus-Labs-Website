@@ -122,3 +122,6 @@
   .download-block .btn { width: 100%; justify-content: center; }
 }
 .nowrap { white-space: nowrap; }
+.sector-usecases-lede { margin: -0.4rem 0 1rem; color: var(--muted); max-width: 46rem; }
+.sector-usecase { margin-top: 1.25rem; max-width: 52rem; color: var(--text-soft); }
+.sector-usecase a { color: var(--leaf); text-underline-offset: 3px; }

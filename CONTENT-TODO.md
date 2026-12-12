@@ -40,6 +40,9 @@ Supply the fact → replace the placeholder (search the code for `class="tbd`). 
 
 ## Case studies (home, customers, every industry page, every product page)
 - [ ] 3 approved case studies (Police, Power utilities, Telecom suggested): customer, challenge, products used, 2–3 outcome numbers, a quote with name & designation, written approval
+- [x] Government of Maharashtra concept notes published as use cases (not case studies): `/use-cases/maharashtra-sd-wan`, `/use-cases/maharashtra-aiops`, `/use-cases/maharashtra-ndr`. Linked from home, customers, EMS, NDR, SD-WAN, government buyers and the government and police industry pages. Prices from the notes are deliberately left out.
+- [ ] Confirm whether the IGR (Inspector General of Registration) can be named on the SD-WAN use case
+- [ ] CMMI Level 3, ITIL V4, SOC 2, Startup India recognition and MSME seed funding (listed in the AIOps note): send certificates or recognition numbers before they go on the site
 
 ## Apricus EMS
 - [ ] Source for "up to 90% reduction in alert noise" (or drop the number)

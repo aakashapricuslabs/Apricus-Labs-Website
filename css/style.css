@@ -3211,3 +3211,14 @@ html.has-dialog { overflow: hidden; }
   .demo-actions .btn { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { .demo-dialog[open] { animation: none; } }
+
+/* ---------- Use-case cards (home, customers, product pages) ---------- */
+.case-card .pill-row { margin: 0 0 0.9rem; padding-left: 0; list-style: none; }
+.pill.pill-note { background: rgba(214, 155, 109, 0.14); border-color: rgba(154, 90, 44, 0.28); color: #82461E; }
+.case-card .uc-points { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; gap: 0.45rem; }
+.case-card .uc-points li { position: relative; padding-left: 1.35rem; color: var(--text-soft); font-size: 0.95rem; }
+.case-card .uc-points li::before { content: ""; position: absolute; left: 0; top: 0.5em; width: 0.55rem; height: 0.55rem; border-radius: 50%; background: var(--copper); }
+.case-card .case-link { margin-top: 1.25rem; }
+.case-card .uc-label { margin-top: 0.75rem; font-size: 0.82rem; color: var(--muted); }
+.uc-more { margin-top: 1rem; }
+.uc-more .tile { background: #FFFFFF; }

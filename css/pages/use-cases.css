@@ -1,0 +1,138 @@
+/* ==========================================================================
+   Use-case pages (use-cases/*.html): concept notes for the Government of Maharashtra
+   ========================================================================== */
+
+/* Concept-note notice under the hero buttons */
+.uc-note {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  max-width: 46rem;
+  margin-top: 1.5rem;
+  padding: 0.9rem 1.1rem;
+  border-radius: 12px;
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-crisp);
+  color: var(--text-soft);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+.uc-note svg { flex: none; width: 20px; height: 20px; margin-top: 1px; color: var(--copper-text); }
+.uc-note strong { color: var(--ink); }
+
+/* At-a-glance strip sits right under the hero */
+.uc-glance-section { padding-top: 2.5rem; padding-bottom: 1rem; }
+.uc-glance .stat-label { max-width: 15rem; margin-left: auto; margin-right: auto; }
+
+.uc-subtitle {
+  margin: 2.75rem 0 1rem;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+.uc-table-note { margin-top: 0.9rem; max-width: 46rem; font-size: 0.9rem; color: var(--muted); }
+
+/* Expected impact */
+.uc-impact {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.uc-impact li {
+  padding: 1.25rem 1.25rem 1.35rem;
+  border-radius: var(--radius);
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--copper);
+}
+.uc-impact-mist li { background: var(--mist); }
+.uc-impact-5 { grid-template-columns: repeat(5, 1fr); }
+.feature-grid.uc-grid-4 { grid-template-columns: repeat(4, 1fr); }
+.uc-impact-6 { grid-template-columns: repeat(3, 1fr); }
+.uc-split .data-table tbody th { white-space: nowrap; }
+.uc-impact h3 { margin-bottom: 0.35rem; font-family: var(--font-display); font-size: 1.02rem; letter-spacing: -0.01em; color: var(--ink); }
+.uc-impact p { font-size: 0.92rem; color: var(--muted); }
+
+/* Who benefits */
+.uc-who {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+}
+.uc-who article {
+  padding: 1.1rem 1.2rem 1.2rem;
+  border-radius: var(--radius);
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+}
+.uc-who h3 { margin-bottom: 0.3rem; font-family: var(--font-display); font-size: 0.98rem; color: var(--ink); }
+.uc-who p { font-size: 0.9rem; color: var(--muted); }
+
+/* NDR pipeline: a real sequence, so it is numbered */
+.uc-flow {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: uc-flow;
+}
+.uc-flow li {
+  position: relative;
+  padding: 1.25rem;
+  border-radius: var(--radius);
+  background: var(--mist);
+  border: 1px solid var(--border);
+  counter-increment: uc-flow;
+}
+.uc-flow li::before {
+  content: counter(uc-flow);
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  margin-bottom: 0.7rem;
+  border-radius: 50%;
+  background: var(--leaf);
+  color: #FFFFFF;
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+.uc-flow h3 { margin-bottom: 0.3rem; font-family: var(--font-display); font-size: 1rem; color: var(--ink); }
+.uc-flow p { font-size: 0.9rem; color: var(--muted); }
+
+/* Tables beside panels */
+.uc-split { display: grid; grid-template-columns: 1.35fr 1fr; gap: 1.5rem; align-items: start; }
+.uc-stack { display: grid; gap: 1rem; }
+.uc-panels { margin-top: 1.5rem; }
+.uc-panel h3 { margin-bottom: 0.6rem; font-family: var(--font-display); font-size: 1rem; color: var(--ink); }
+.uc-panel ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.35rem; color: var(--text-soft); font-size: 0.92rem; }
+.uc-panel strong { color: var(--ink); }
+
+@media (max-width: 1100px) {
+  .uc-impact-5 { grid-template-columns: repeat(3, 1fr); }
+  .feature-grid.uc-grid-4 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 960px) {
+  .uc-flow { grid-template-columns: repeat(2, 1fr); }
+  .uc-impact-6 { grid-template-columns: repeat(2, 1fr); }
+  .uc-split { grid-template-columns: 1fr; }
+}
+@media (max-width: 700px) {
+  .uc-impact-5, .uc-impact-6 { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .uc-flow { grid-template-columns: 1fr; }
+  .uc-split .data-table tbody th { white-space: normal; }
+  .uc-note { font-size: 0.86rem; }
+}
+@media (max-width: 768px) {
+  .feature-grid.uc-grid-4 { grid-template-columns: 1fr; }
+}

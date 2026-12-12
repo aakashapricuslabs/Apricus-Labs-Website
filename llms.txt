@@ -25,6 +25,11 @@ Contact: info@apricuslabs.in. Website: https://apricuslabs.io
 - [Certifications](https://apricuslabs.io/certifications)
 - [Customers & case studies](https://apricuslabs.io/customers)
 
+## Use cases (concept notes prepared for the Government of Maharashtra)
+- [SD-WAN for Maharashtra's property registration network](https://apricuslabs.io/use-cases/maharashtra-sd-wan): one network for 750+ offices over MPLS, broadband and LTE, with automatic failover and central management.
+- [AIOps for Maharashtra government IT operations](https://apricuslabs.io/use-cases/maharashtra-aiops): Apricus EMS with AIOps for state data centres, networks and citizen services.
+- [NDR for Maharashtra government cyber defence](https://apricuslabs.io/use-cases/maharashtra-ndr): network visibility, threat detection and forensics for the State Cyber Department, MahaIT and departments.
+
 ## Guides
 - [What is NDR?](https://apricuslabs.io/resources/what-is-ndr)
 - [NDR vs EDR vs SIEM](https://apricuslabs.io/resources/ndr-vs-edr-vs-siem)

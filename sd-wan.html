@@ -24,8 +24,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/style.css?v=20261212-logos">
-  <link rel="stylesheet" href="/css/pages/sd-wan.css?v=20261212-logos">
+  <link rel="stylesheet" href="/css/style.css?v=20261212-usecases">
+  <link rel="stylesheet" href="/css/pages/sd-wan.css?v=20261212-usecases">
   <script>document.documentElement.classList.add('js')</script>
   <script type="application/ld+json">
   {
@@ -417,7 +417,7 @@
             <tbody>
               <tr>
                 <th scope="row">WAN transports</th>
-                <td>MPLS, broadband, Internet and 4G/5G</td>
+                <td>MPLS, broadband, Internet, Internet leased lines (ILL), BharatNet and 4G/5G</td>
               </tr>
               <tr>
                 <th scope="row">Path selection</th>
@@ -425,11 +425,11 @@
               </tr>
               <tr>
                 <th scope="row">Hardware models</th>
-                <td><span class="tbd">Edge appliance model names to be added</span></td>
+                <td>NE-series edge routers: NE-05, NE-12, NE-15, NE-25, NE-x60Q and NE-x90Q</td>
               </tr>
               <tr>
                 <th scope="row">Throughput per model</th>
-                <td><span class="tbd">Throughput figures for each model to be added</span></td>
+                <td>Up to 500 Mbps routing throughput on branch models (NE-05, NE-15, NE-25), 1 Gbps on the NE-x60Q for regional hubs and 6 Gbps on the NE-x90Q for data centre and DR sites</td>
               </tr>
               <tr>
                 <th scope="row">Encryption</th>
@@ -474,24 +474,31 @@
       </div>
     </section>
 
-    <!-- Case study placeholder -->
+    <!-- Use case: Government of Maharashtra concept note -->
     <section class="section section-light" id="case-study" aria-labelledby="case-study-title">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow">Customer story</p>
-          <h2 class="section-title" id="case-study-title">Apricus SD-WAN in production</h2>
+          <p class="eyebrow">Use case</p>
+          <h2 class="section-title" id="case-study-title">Apricus SD-WAN for Maharashtra's property registration network</h2>
+          <p class="lede">From a concept note Apricus Labs prepared for the Government of Maharashtra.</p>
         </div>
         <article class="case-card">
           <div>
-            <h3><span class="tbd">SD-WAN case study title to be added</span></h3>
-            <p><span class="tbd">Customer name, sector, number of sites and links, and deployment summary to be added (with customer approval)</span></p>
-            <p class="sdw-after"><a class="btn-link" href="/customers">See customers &amp; case studies</a></p>
+            <ul class="pill-row" role="list"><li class="pill">750+ offices</li><li class="pill pill-note">Concept note</li></ul>
+            <h3>One resilient network for every registration office</h3>
+            <p>Property registration, digital document storage and online validation run from more than 750 urban, semi-urban and rural offices. Costly MPLS links and manual recovery from outages put those services at risk. The Apricus SD-WAN design combines MPLS, broadband and LTE at each office, puts registration traffic first and manages the whole network from one dashboard.</p>
+            <ul class="uc-points">
+              <li>Automatic failover between links at every office</li>
+              <li>Encrypted tunnels, firewall integration and central security policy</li>
+              <li>NE-05 to NE-25 at offices, NE-x60Q at regional hubs, NE-x90Q at the data centre</li>
+            </ul>
+            <p class="case-link"><a class="btn-link" href="/use-cases/maharashtra-sd-wan">Read the full use case</a></p>
           </div>
           <div class="case-metrics">
-            <div class="case-metric"><b><span class="tbd">TBD</span></b><span>Sites connected</span></div>
-            <div class="case-metric"><b><span class="tbd">TBD</span></b><span>Link types in use</span></div>
-            <div class="case-metric"><b><span class="tbd">TBD</span></b><span>Uptime / availability</span></div>
-            <div class="case-metric"><b><span class="tbd">TBD</span></b><span>Time to bring a new site online</span></div>
+            <div class="case-metric"><b>750+</b><span>Offices in the network</span></div>
+            <div class="case-metric"><b>3</b><span>Link types: MPLS, broadband and LTE</span></div>
+            <div class="case-metric"><b>1</b><span>Dashboard for configuration and monitoring</span></div>
+            <div class="case-metric"><b>6 Gbps</b><span>Edge throughput at the data centre</span></div>
           </div>
         </article>
       </div>
@@ -624,6 +631,6 @@
   </footer>
   <!-- ===== /FOOTER ===== -->
 
-  <script src="/js/script.js?v=20261212-logos" defer></script>
+  <script src="/js/script.js?v=20261212-usecases" defer></script>
 </body>
 </html>

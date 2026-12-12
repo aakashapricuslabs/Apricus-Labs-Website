@@ -25,8 +25,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/style.css?v=20261212-logos">
-  <link rel="stylesheet" href="/css/pages/ndr.css?v=20261212-logos">
+  <link rel="stylesheet" href="/css/style.css?v=20261212-usecases">
+  <link rel="stylesheet" href="/css/pages/ndr.css?v=20261212-usecases">
   <script>document.documentElement.classList.add('js')</script>
   <!-- Structured data: Organization (identical on every page) -->
   <script type="application/ld+json">
@@ -512,7 +512,7 @@
         <div class="section-head">
           <p class="eyebrow">Sizing</p>
           <h2 class="section-title" id="sizing-title">Sizing and specifications</h2>
-          <p class="lede">Every deployment is sized to the customer’s network. Published reference figures will appear here once confirmed by the product team.</p>
+          <p class="lede">Every deployment is sized to the customer’s network. Figures still being confirmed by the product team are marked.</p>
         </div>
         <div class="sizing-layout">
           <div class="table-wrap">
@@ -524,12 +524,13 @@
               <tbody>
                 <tr><th scope="row">Deployment mode</th><td>Passive, out-of-band via SPAN</td></tr>
                 <tr><th scope="row">Sensor type</th><td>Software-based sensor</td></tr>
-                <tr><th scope="row">Sensor form factors</th><td><span class="tbd">Supported form factors (e.g. virtual machine, bare-metal server, cloud) to be confirmed</span></td></tr>
+                <tr><th scope="row">Platform delivery</th><td>Cloud-native SaaS platform with central management</td></tr>
+                <tr><th scope="row">Sensor form factors</th><td>Lightweight software sensor installed on an Ubuntu server, for on-premise, cloud and hybrid environments</td></tr>
                 <tr><th scope="row">Throughput per sensor</th><td><span class="tbd">Rated throughput per sensor (Gbps) to be confirmed</span></td></tr>
                 <tr><th scope="row">Flows / events per second</th><td><span class="tbd">Flows per second processed and events per second (EPS) forwarded to an external SIEM to be confirmed</span></td></tr>
                 <tr><th scope="row">PCAP retention</th><td><span class="tbd">Packet-capture retention and storage guidance to be confirmed</span></td></tr>
                 <tr><th scope="row">Metadata retention</th><td><span class="tbd">Flow / metadata retention period to be confirmed</span></td></tr>
-                <tr><th scope="row">Sensor hardware requirements</th><td><span class="tbd">Minimum CPU, memory, storage and NIC requirements to be confirmed</span></td></tr>
+                <tr><th scope="row">Sensor hardware requirements</th><td>Ubuntu (latest stable release), at least 4 Intel CPU cores, 16 GB RAM and 500 GB storage, with two physical NICs: one for management, updates and cloud connectivity, and one dedicated to mirrored (SPAN) traffic. The monitoring NIC’s speed depends on the traffic volume sent to the sensor.</td></tr>
               </tbody>
             </table>
           </div>
@@ -540,6 +541,8 @@
               <li>Link speeds and peak traffic at each point</li>
               <li>Required packet and metadata retention</li>
               <li>Which SOC or SIEM tools should receive alerts</li>
+              <li>Network architecture, VLANs and topology</li>
+              <li>Number and types of endpoints and their operating systems</li>
             </ul>
             <p class="section-foot"><a class="btn btn-secondary btn-sm" href="/contact?interest=Apricus%20NDR%20demo#contact-form" data-track="click_demo">Request a sizing discussion</a></p>
           </aside>
@@ -555,7 +558,7 @@
             <p class="eyebrow">Pricing</p>
             <h2 class="section-title" id="pricing-title">Pricing model</h2>
             <p class="muted">Pricing depends on the sites, traffic volumes and retention you need.</p>
-            <p class="section-foot"><span class="tbd">Licensing model (per sensor, per throughput or subscription) to be confirmed</span></p>
+            <p class="section-foot">Annual subscription in capacity tiers set by the volume of monitored traffic, from under 1 Gbps to 20 Gbps, plus a one-time onboarding and configuration fee that includes up to two sensors. The final one-time price depends on the deployment architecture and support needs agreed at scoping.</p>
           </div>
           <div>
             <p class="muted small">Share your requirements and we will prepare a quote. We reply within one business day.</p>
@@ -564,6 +567,36 @@
             </div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- ===== Use case: Government of Maharashtra concept note ===== -->
+    <section class="section section-light" id="use-case" aria-labelledby="use-case-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Use case</p>
+          <h2 class="section-title" id="use-case-title">Apricus NDR for the Government of Maharashtra</h2>
+          <p class="lede">From a concept note Apricus Labs prepared for the state.</p>
+        </div>
+        <article class="case-card">
+          <div>
+            <ul class="pill-row" role="list"><li class="pill">12 state stakeholder groups</li><li class="pill pill-note">Concept note</li></ul>
+            <h3>Closing the visibility gap across state departments, data centres and cities</h3>
+            <p>Credential theft, lateral movement, insider misuse and quiet data theft slip past perimeter tools, and scattered alerts lack the context to show a whole attack. The concept note sets out how Apricus NDR would give the State Cyber Department, MahaIT, State Data Centres, the Home Department and police, municipal corporations and critical infrastructure continuous network visibility and forensic evidence.</p>
+            <ul class="uc-points">
+              <li>Faster investigation and containment, with packet-level evidence</li>
+              <li>Protection for land records, citizen databases, patient records and payment systems</li>
+              <li>Detection without decrypting sensitive data</li>
+            </ul>
+            <p class="case-link"><a class="btn-link" href="/use-cases/maharashtra-ndr">Read the full use case</a></p>
+          </div>
+          <div class="case-metrics">
+            <div class="case-metric"><b>L2 to L7</b><span>Network traffic analysed in real time</span></div>
+            <div class="case-metric"><b>SPAN</b><span>Passive deployment with software sensors</span></div>
+            <div class="case-metric"><b>SaaS</b><span>Cloud-native platform, central management</span></div>
+            <div class="case-metric"><b>12</b><span>Stakeholder groups across the state</span></div>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -659,6 +692,7 @@
           <a class="tile" href="/industries/police"><h3>Police and public safety</h3><p>Network security and monitoring for police networks.</p><span class="tile-more">See police</span></a>
           <a class="tile" href="/industries/telecom"><h3>Telecom</h3><p>Visibility and detection for telecom operators and their services.</p><span class="tile-more">See telecom</span></a>
           <a class="tile" href="/resources/what-is-ndr"><h3>What is NDR?</h3><p>A plain-language guide to network detection and response.</p><span class="tile-more">Read the guide</span></a>
+          <a class="tile" href="/use-cases/maharashtra-ndr"><h3>Use case: Government of Maharashtra</h3><p>How Apricus NDR would protect state departments, data centres and cities.</p><span class="tile-more">Read the use case</span></a>
           <a class="tile" href="/resources/ndr-vs-edr-vs-siem"><h3>NDR vs EDR vs SIEM</h3><p>How the three fit together in a security operations centre.</p><span class="tile-more">Read the comparison</span></a>
         </div>
       </div>
@@ -749,6 +783,6 @@
   </footer>
   <!-- ===== /FOOTER ===== -->
 
-  <script src="/js/script.js?v=20261212-logos" defer></script>
+  <script src="/js/script.js?v=20261212-usecases" defer></script>
 </body>
 </html>

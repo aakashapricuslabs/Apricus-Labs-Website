@@ -25,8 +25,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/style.css?v=20261212-logos">
-  <link rel="stylesheet" href="/css/pages/ems.css?v=20261212-logos">
+  <link rel="stylesheet" href="/css/style.css?v=20261212-usecases">
+  <link rel="stylesheet" href="/css/pages/ems.css?v=20261212-usecases">
   <script>document.documentElement.classList.add('js')</script>
   <!-- Structured data: Organization (identical on every page) -->
   <script type="application/ld+json">
@@ -592,7 +592,7 @@
               </tr>
               <tr>
                 <th scope="row">High availability</th>
-                <td><span class="tbd">High-availability and disaster-recovery architecture to be added</span></td>
+                <td>High availability adds a second application, database and analytics server of the same specification, with its own 6 TB SSD storage. <span class="tbd">Disaster-recovery architecture to be added</span></td>
               </tr>
               <tr>
                 <th scope="row">Data residency</th>
@@ -600,7 +600,7 @@
               </tr>
               <tr>
                 <th scope="row">Hardware &amp; sizing</th>
-                <td><span class="tbd">Reference server sizing and prerequisites to be added</span></td>
+                <td>Reference sizing for about 1,000 network devices and 100 servers: application, database and analytics servers at 16 vCPU and 64 GB RAM each, 6 TB SSD storage, on VMware or OpenStack. The large language model is reached through a cloud API; AI deployments add a server with 32 CPU cores, 128 GB RAM, an NVIDIA L40S or A100 GPU and 2 TB NVMe storage.</td>
               </tr>
             </tbody>
           </table>
@@ -732,7 +732,7 @@
       <div class="container">
         <div class="section-head">
           <p class="eyebrow">Resources</p>
-          <h2 class="section-title" id="datasheet-title">Datasheet and customer stories</h2>
+          <h2 class="section-title" id="datasheet-title">Datasheet and use case</h2>
         </div>
         <div class="grid-2">
           <div class="panel ems-resource">
@@ -743,9 +743,9 @@
             </div>
           </div>
           <div class="panel ems-resource">
-            <h3>Apricus EMS in production</h3>
-            <div class="tbd-block"><strong>To be added:</strong> one Apricus EMS case study approved by the customer: organisation and sector, deployment scope (modules, sites, devices), the problem solved and measurable outcomes.</div>
-            <a class="btn-link" href="/customers">See our customers</a>
+            <h3>Use case: AIOps for the Government of Maharashtra</h3>
+            <p>A concept note Apricus Labs prepared for the state: how the AIOps capabilities in Apricus EMS would cut alert noise, predict failures and give the state's IT leadership role-based dashboards across data centres, networks and citizen portals.</p>
+            <a class="btn-link" href="/use-cases/maharashtra-aiops">Read the AIOps use case</a>
           </div>
         </div>
       </div>
@@ -909,6 +909,6 @@
   </footer>
   <!-- ===== /FOOTER ===== -->
 
-  <script src="/js/script.js?v=20261212-logos" defer></script>
+  <script src="/js/script.js?v=20261212-usecases" defer></script>
 </body>
 </html>

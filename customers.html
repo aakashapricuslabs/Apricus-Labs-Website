@@ -25,8 +25,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/style.css?v=20261212-logos">
-  <link rel="stylesheet" href="/css/pages/trust.css?v=20261212-logos">
+  <link rel="stylesheet" href="/css/style.css?v=20261212-usecases">
+  <link rel="stylesheet" href="/css/pages/trust.css?v=20261212-usecases">
   <script>document.documentElement.classList.add('js')</script>
   <!-- Structured data: Organization (identical on every page) -->
   <script type="application/ld+json">
@@ -151,7 +151,7 @@
           <p class="solution-hero-copy">Apricus Labs works with organisations that run networks and IT estates where downtime and security incidents carry real public consequences, from police forces and power utilities to telecom operators and universities.</p>
           <div class="btn-row">
             <a class="btn btn-primary" href="/contact?interest=Request%20a%20demo#contact-form" data-track="click_demo">Request a demo</a>
-            <a class="btn btn-secondary" href="#case-studies">Case studies</a>
+            <a class="btn btn-secondary" href="#case-studies">See use cases</a>
           </div>
           <p class="page-summary"><strong>Apricus Labs</strong> customers include BSNL, BESCOM, RailTel, Karnataka Police, Maharashtra Police, the Government of Uttarakhand, Christ University, Georgia Tech, ASM IBMR and NeSecure Telecom. They span telecom, power utilities, police, state government and education, the sectors Apricus EMS (Enterprise Management System), Apricus NDR (Network Detection and Response) and Apricus SD-WAN are built for.</p>
         </div>
@@ -234,101 +234,68 @@
     <section class="section section-light" id="case-studies" aria-labelledby="case-studies-title">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow">Case studies</p>
-          <h2 class="section-title" id="case-studies-title">Results from the field</h2>
-          <p class="lede">Detailed case studies are being prepared with our customers’ approval. Each will cover the problem, what was deployed and the measurable outcome.</p>
+          <p class="eyebrow">Use cases</p>
+          <h2 class="section-title" id="case-studies-title">Designed for the Government of Maharashtra</h2>
+          <p class="lede">Apricus Labs prepared a concept note for the Government of Maharashtra for each of its products. Each use case sets out the challenge, the Apricus design and the impact it is built to deliver. Case studies from customer deployments will be added here once each customer approves publication.</p>
         </div>
         <div class="case-list">
-          <article class="case-card" aria-labelledby="case-1-title">
+          <article class="case-card" aria-labelledby="uc-sdwan-title">
             <div>
-              <span class="pill">Police</span>
-              <h3 id="case-1-title"><span class="tbd">Case study 1: Police (to be added)</span></h3>
+              <ul class="pill-row" role="list"><li class="pill">Apricus SD-WAN</li><li class="pill pill-note">Concept note</li></ul>
+              <h3 id="uc-sdwan-title">Maharashtra property registration: one network for 750+ offices</h3>
               <dl>
-                <div><dt>Challenge</dt><dd><span class="tbd">Customer’s problem and context to be added</span></dd></div>
-                <div><dt>Solution</dt><dd><span class="tbd">Apricus products deployed and scope to be added</span></dd></div>
-                <div><dt>Outcome</dt><dd><span class="tbd">Measured result to be added</span></dd></div>
+                <div><dt>Challenge</dt><dd>More than 750 urban, semi-urban and rural offices rely on costly MPLS that is hard to scale. Link failures need manual intervention, while property registration, document storage and online validation all need high availability.</dd></div>
+                <div><dt>Apricus design</dt><dd>A hybrid WAN of MPLS, broadband and LTE at each office, application-aware routing that puts registration traffic first, one dashboard for monitoring and configuration, encrypted tunnels with firewall integration, and quick roll-out of new offices.</dd></div>
+                <div><dt>Expected impact</dt><dd>Faster and more available registration services, lower connectivity cost, stronger data security, automatic failover and a better experience for citizens.</dd></div>
               </dl>
-              <blockquote class="quote">
-                <p><span class="tbd">Customer quote to be added</span></p>
-                <cite><span class="tbd">Name, title and organisation to be added</span></cite>
-              </blockquote>
+              <p class="case-link"><a class="btn-link" href="/use-cases/maharashtra-sd-wan">Read the SD-WAN use case</a></p>
             </div>
             <div class="case-side">
               <div class="case-metrics">
-                <div class="case-metric"><b><span class="tbd">TBD</span></b><span>Metric 1 to be added</span></div>
-                <div class="case-metric"><b><span class="tbd">TBD</span></b><span>Metric 2 to be added</span></div>
-                <div class="case-metric"><b><span class="tbd">TBD</span></b><span>Metric 3 to be added (optional)</span></div>
-              </div>
-              <div class="tbd-block"><strong>Needed for this case study (police):</strong>
-                <ul>
-                  <li>Customer’s written approval to publish name, logo and details</li>
-                  <li>The challenge they faced</li>
-                  <li>The solution deployed: which Apricus products and where</li>
-                  <li>2–3 measured results, with the baseline and timeframe</li>
-                  <li>An approved quote with the speaker’s name and title</li>
-                </ul>
+                <div class="case-metric"><b>750+</b><span>Offices in the network</span></div>
+                <div class="case-metric"><b>3</b><span>Link types: MPLS, broadband, LTE</span></div>
+                <div class="case-metric"><b>1</b><span>Dashboard for every office</span></div>
+                <div class="case-metric"><b>6 Gbps</b><span>Data centre edge throughput</span></div>
               </div>
             </div>
           </article>
-          <article class="case-card" aria-labelledby="case-2-title">
+          <article class="case-card" aria-labelledby="uc-aiops-title">
             <div>
-              <span class="pill">Power utilities</span>
-              <h3 id="case-2-title"><span class="tbd">Case study 2: Power utilities (to be added)</span></h3>
+              <ul class="pill-row" role="list"><li class="pill">Apricus EMS: AIOps</li><li class="pill pill-note">Concept note</li></ul>
+              <h3 id="uc-aiops-title">AIOps for Maharashtra’s state IT operations</h3>
               <dl>
-                <div><dt>Challenge</dt><dd><span class="tbd">Customer’s problem and context to be added</span></dd></div>
-                <div><dt>Solution</dt><dd><span class="tbd">Apricus products deployed and scope to be added</span></dd></div>
-                <div><dt>Outcome</dt><dd><span class="tbd">Measured result to be added</span></dd></div>
+                <div><dt>Challenge</dt><dd>E-governance, smart city, health, education and command-centre platforms produce millions of events every day. Critical incidents hide in alert noise, outages reach citizens and root causes take too long to find.</dd></div>
+                <div><dt>Apricus design</dt><dd>Apricus EMS with AIOps: one operational view across data centres, networks, cloud and applications, AI event correlation, root-cause analysis, failure forecasting, automated resolution and role-based dashboards from the Chief Secretary to command centres.</dd></div>
+                <div><dt>Expected impact</dt><dd>The concept note projects 50 to 70% less manual monitoring and 30 to 50% less downtime, with higher availability of citizen services and lower operating cost.</dd></div>
               </dl>
-              <blockquote class="quote">
-                <p><span class="tbd">Customer quote to be added</span></p>
-                <cite><span class="tbd">Name, title and organisation to be added</span></cite>
-              </blockquote>
+              <p class="case-link"><a class="btn-link" href="/use-cases/maharashtra-aiops">Read the AIOps use case</a></p>
             </div>
             <div class="case-side">
               <div class="case-metrics">
-                <div class="case-metric"><b><span class="tbd">TBD</span></b><span>Metric 1 to be added</span></div>
-                <div class="case-metric"><b><span class="tbd">TBD</span></b><span>Metric 2 to be added</span></div>
-                <div class="case-metric"><b><span class="tbd">TBD</span></b><span>Metric 3 to be added (optional)</span></div>
-              </div>
-              <div class="tbd-block"><strong>Needed for this case study (power utility):</strong>
-                <ul>
-                  <li>Customer’s written approval to publish name, logo and details</li>
-                  <li>The challenge they faced</li>
-                  <li>The solution deployed: which Apricus products and where</li>
-                  <li>2–3 measured results, with the baseline and timeframe</li>
-                  <li>An approved quote with the speaker’s name and title</li>
-                </ul>
+                <div class="case-metric"><b>Up to 90%</b><span>Less alert noise</span></div>
+                <div class="case-metric"><b>50 to 70%</b><span>Less manual monitoring (projected)</span></div>
+                <div class="case-metric"><b>30 to 50%</b><span>Less downtime (projected)</span></div>
+                <div class="case-metric"><b>8</b><span>AIOps capabilities</span></div>
               </div>
             </div>
           </article>
-          <article class="case-card" aria-labelledby="case-3-title">
+          <article class="case-card" aria-labelledby="uc-ndr-title">
             <div>
-              <span class="pill">Telecom</span>
-              <h3 id="case-3-title"><span class="tbd">Case study 3: Telecom (to be added)</span></h3>
+              <ul class="pill-row" role="list"><li class="pill">Apricus NDR</li><li class="pill pill-note">Concept note</li></ul>
+              <h3 id="uc-ndr-title">Network detection and response for Maharashtra government</h3>
               <dl>
-                <div><dt>Challenge</dt><dd><span class="tbd">Customer’s problem and context to be added</span></dd></div>
-                <div><dt>Solution</dt><dd><span class="tbd">Apricus products deployed and scope to be added</span></dd></div>
-                <div><dt>Outcome</dt><dd><span class="tbd">Measured result to be added</span></dd></div>
+                <div><dt>Challenge</dt><dd>Credential theft, lateral movement, insider misuse and quiet data theft slip past perimeter tools, and scattered alerts lack the context analysts need to see a whole attack.</dd></div>
+                <div><dt>Apricus design</dt><dd>Software sensors on SPAN ports feeding a cloud-native NDR platform: L2 to L7 traffic analysis, behavioural analytics, identity-aware visibility, packet forensics and threat intelligence, without decrypting sensitive data.</dd></div>
+                <div><dt>Expected impact</dt><dd>Better cyber situational awareness, faster incident response, forensic evidence for investigations and stronger audit readiness for the State Cyber Department, MahaIT, State Data Centres and departments.</dd></div>
               </dl>
-              <blockquote class="quote">
-                <p><span class="tbd">Customer quote to be added</span></p>
-                <cite><span class="tbd">Name, title and organisation to be added</span></cite>
-              </blockquote>
+              <p class="case-link"><a class="btn-link" href="/use-cases/maharashtra-ndr">Read the NDR use case</a></p>
             </div>
             <div class="case-side">
               <div class="case-metrics">
-                <div class="case-metric"><b><span class="tbd">TBD</span></b><span>Metric 1 to be added</span></div>
-                <div class="case-metric"><b><span class="tbd">TBD</span></b><span>Metric 2 to be added</span></div>
-                <div class="case-metric"><b><span class="tbd">TBD</span></b><span>Metric 3 to be added (optional)</span></div>
-              </div>
-              <div class="tbd-block"><strong>Needed for this case study (telecom operator):</strong>
-                <ul>
-                  <li>Customer’s written approval to publish name, logo and details</li>
-                  <li>The challenge they faced</li>
-                  <li>The solution deployed: which Apricus products and where</li>
-                  <li>2–3 measured results, with the baseline and timeframe</li>
-                  <li>An approved quote with the speaker’s name and title</li>
-                </ul>
+                <div class="case-metric"><b>L2 to L7</b><span>Traffic analysed</span></div>
+                <div class="case-metric"><b>SPAN</b><span>Passive software sensors</span></div>
+                <div class="case-metric"><b>SaaS</b><span>Cloud-native platform</span></div>
+                <div class="case-metric"><b>12</b><span>State stakeholder groups</span></div>
               </div>
             </div>
           </article>
@@ -451,6 +418,6 @@
   </footer>
   <!-- ===== /FOOTER ===== -->
 
-  <script src="/js/script.js?v=20261212-logos" defer></script>
+  <script src="/js/script.js?v=20261212-usecases" defer></script>
 </body>
 </html>
