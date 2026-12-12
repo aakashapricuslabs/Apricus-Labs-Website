@@ -70,7 +70,7 @@ Quality bar: **every single detail top-notch** — senior enterprise B2B copy, f
 9. **SEO / GEO for every page**: unique `<title>` (≤60 chars) and meta description (≤160 chars) with real search terms;
    canonical + OG tags filled; exactly one `<h1>`; logical heading order (h2 → h3, never skip to h4); a 2–3 sentence factual
    summary right after the hero intro using `<p class="page-summary">…</p>` that an AI tool could quote;
-   `BreadcrumbList` JSON-LD on every non-home page plus a visible `.breadcrumbs` nav; product pages get
+   `BreadcrumbList` JSON-LD on every non-home page (no visible breadcrumb trail: the client removed it site-wide); product pages get
    `SoftwareApplication` JSON-LD (no ratings/prices); pages with FAQs get `FAQPage` JSON-LD matching the visible Q&A exactly;
    link to related pages (e.g. industries ↔ products, explainers ↔ the matching product — never imply products integrate).
 10. **Accessibility**: meaningful `alt` text; `aria-label` on icon-only controls; colour isn't the only signal; form labels;
@@ -87,7 +87,6 @@ Standard inner-page hero (copy this structure):
   <div class="hero-bg" aria-hidden="true"><div class="orb orb-1"></div><div class="orb orb-2"></div><div class="hero-grid"></div></div>
   <div class="container solution-hero-layout">
     <div>
-      <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><span aria-current="page">Page</span></li></ol></nav>
       <p class="eyebrow">Eyebrow</p>
       <h1>Headline</h1>
       <p class="solution-hero-copy">Intro.</p>
@@ -107,7 +106,7 @@ Buttons: `.btn` + `.btn-primary` / `.btn-secondary` / `.btn-ghost`, `.btn-lg`, `
 Content: `.tile` (+`.tile-icon`, `.tile-more`), `.stats-bar` > `.stat-item` > `.stat-value` + `.stat-label`,
 `.faq-list` > `details.faq-item` > `summary` + `.faq-answer`, `.table-wrap` > `table.data-table`, `ol.steps` (+`.is-row`) > li > h3 + p,
 `ol.timeline` > li > `.when` + h3 + p, `.case-card` + `.case-metrics` > `.case-metric`, `blockquote.quote`, `.related`,
-`.prose` (+`.lead`, `.toc`), `.diagram` (inline SVG), `.pill`/`.pill-row`, `.page-summary`, `.breadcrumbs`,
+`.prose` (+`.lead`, `.toc`), `.diagram` (inline SVG), `.pill`/`.pill-row`, `.page-summary`,
 `.trust-strip` (`.trust-strip-inner`, `.trust-strip-label`, `.trust-logos`, `.trust-badges`), `.customer-grid/.customer-card`,
 `.cert-stamps-banner` > `a.cert-stamp-link` > `img.cert-stamp-img` + `.cert-stamp-label`, `.leader-card` (+`.role`, `.bio`, `.leader-links`),
 `.media-placeholder` (+`.is-portrait`/`.is-square`), `.tbd`, `.tbd-block`, `.cta-band`, `.mission-vision-grid/.mv-card`,
