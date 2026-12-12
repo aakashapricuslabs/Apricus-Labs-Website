@@ -25,8 +25,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/style.css?v=20261212-fullcta">
-  <link rel="stylesheet" href="/css/pages/home.css?v=20261212-fullcta">
+  <link rel="stylesheet" href="/css/style.css?v=20261212-marquee">
+  <link rel="stylesheet" href="/css/pages/home.css?v=20261212-marquee">
   <script>document.documentElement.classList.add('js')</script>
   <!-- Structured data: Organization (identical on every page) -->
   <script type="application/ld+json">
@@ -251,12 +251,11 @@
 
     <!-- ===== TRUST STRIP ===== -->
     <!-- Logo permissions: confirm written approval from each customer before launch. -->
-    <section class="trust-strip" aria-label="Customers and certifications">
-      <div class="container trust-strip-inner">
-        <p class="trust-strip-label" id="trusted-by">Trusted by</p>
-        <div class="logo-marquee" data-marquee>
-          <div class="logo-marquee-inner">
-            <ul class="logo-marquee-track" aria-labelledby="trusted-by">
+    <section class="trust-strip" aria-labelledby="trusted-by">
+      <h2 class="visually-hidden" id="trusted-by">Trusted by</h2>
+      <div class="logo-marquee" data-marquee tabindex="0" role="region" aria-label="Customers. The list pauses while you hover over it, focus it or tap it.">
+        <div class="logo-marquee-inner">
+          <ul class="logo-marquee-track" aria-labelledby="trusted-by">
             <li class="logo-chip is-name-only"><span>Government of Maharashtra</span></li>
             <li class="logo-chip"><img src="/assets/customers/bsnl-logo.png" alt="" width="153" height="75" decoding="async"><span>BSNL</span></li>
             <li class="logo-chip is-name-only"><span>Delhi Airport</span></li>
@@ -271,8 +270,8 @@
             <li class="logo-chip"><img src="/assets/customers/nesecure-telecom-logo.png" alt="" width="153" height="75" decoding="async"><span>NeSecure Telecom</span></li>
             <li class="logo-chip"><img src="/assets/customers/georgia-tech-logo.png" alt="" width="153" height="75" decoding="async"><span>Georgia Tech</span></li>
             <li class="logo-chip"><img src="/assets/customers/asm-ibmr-logo.png" alt="" width="153" height="75" decoding="async"><span>ASM IBMR</span></li>
-            </ul>
-            <ul class="logo-marquee-track" aria-hidden="true">
+          </ul>
+          <ul class="logo-marquee-track" aria-hidden="true">
             <li class="logo-chip is-name-only"><span>Government of Maharashtra</span></li>
             <li class="logo-chip"><img src="/assets/customers/bsnl-logo.png" alt="" width="153" height="75" loading="lazy" decoding="async"><span>BSNL</span></li>
             <li class="logo-chip is-name-only"><span>Delhi Airport</span></li>
@@ -287,17 +286,23 @@
             <li class="logo-chip"><img src="/assets/customers/nesecure-telecom-logo.png" alt="" width="153" height="75" loading="lazy" decoding="async"><span>NeSecure Telecom</span></li>
             <li class="logo-chip"><img src="/assets/customers/georgia-tech-logo.png" alt="" width="153" height="75" loading="lazy" decoding="async"><span>Georgia Tech</span></li>
             <li class="logo-chip"><img src="/assets/customers/asm-ibmr-logo.png" alt="" width="153" height="75" loading="lazy" decoding="async"><span>ASM IBMR</span></li>
-            </ul>
-          </div>
-        </div>
-        <button class="marquee-toggle" type="button" aria-pressed="false" data-marquee-toggle>
-          <svg class="icon-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="3" width="2.6" height="10" rx="1"/><rect x="9.4" y="3" width="2.6" height="10" rx="1"/></svg>
-          <svg class="icon-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6a.6.6 0 0 0 .9.5l7.4-4.8a.6.6 0 0 0 0-1L5.9 2.7a.6.6 0 0 0-.9.5z"/></svg>
-          <span class="visually-hidden">Pause the moving customer list</span>
-        </button>
-        <div class="trust-badges">
-          <a href="/certifications#iso-27001"><img src="/assets/logo/stamp-iso-27001.png" alt="" width="38" height="38"><span>ISO/IEC 27001:2022</span></a>
-          <a href="/certifications#make-in-india"><img src="/assets/logo/stamp-make-in-india.png" alt="" width="83" height="38"><span>Make in India</span></a>
+          </ul>
+          <ul class="logo-marquee-track" aria-hidden="true">
+            <li class="logo-chip is-name-only"><span>Government of Maharashtra</span></li>
+            <li class="logo-chip"><img src="/assets/customers/bsnl-logo.png" alt="" width="153" height="75" loading="lazy" decoding="async"><span>BSNL</span></li>
+            <li class="logo-chip is-name-only"><span>Delhi Airport</span></li>
+            <li class="logo-chip"><img src="/assets/customers/karnataka-police-logo.png" alt="" width="153" height="75" loading="lazy" decoding="async"><span>Karnataka Police</span></li>
+            <li class="logo-chip is-name-only"><span>Government of Tamil Nadu</span></li>
+            <li class="logo-chip"><img src="/assets/customers/railtel-logo.png" alt="" width="153" height="75" loading="lazy" decoding="async"><span>RailTel</span></li>
+            <li class="logo-chip is-name-only"><span>ELCOT</span></li>
+            <li class="logo-chip"><img src="/assets/customers/bescom-logo.png" alt="" width="153" height="75" loading="lazy" decoding="async"><span>BESCOM</span></li>
+            <li class="logo-chip"><img src="/assets/customers/maharashtra-police-logo.png" alt="" width="153" height="75" loading="lazy" decoding="async"><span>Maharashtra Police</span></li>
+            <li class="logo-chip"><img src="/assets/customers/govt-uttarakhand-logo.png" alt="" width="153" height="75" loading="lazy" decoding="async"><span>Government of Uttarakhand</span></li>
+            <li class="logo-chip"><img src="/assets/customers/christ-university-logo.png" alt="" width="153" height="75" loading="lazy" decoding="async"><span>Christ University</span></li>
+            <li class="logo-chip"><img src="/assets/customers/nesecure-telecom-logo.png" alt="" width="153" height="75" loading="lazy" decoding="async"><span>NeSecure Telecom</span></li>
+            <li class="logo-chip"><img src="/assets/customers/georgia-tech-logo.png" alt="" width="153" height="75" loading="lazy" decoding="async"><span>Georgia Tech</span></li>
+            <li class="logo-chip"><img src="/assets/customers/asm-ibmr-logo.png" alt="" width="153" height="75" loading="lazy" decoding="async"><span>ASM IBMR</span></li>
+          </ul>
         </div>
       </div>
     </section>
@@ -717,6 +722,6 @@
   </footer>
   <!-- ===== /FOOTER ===== -->
 
-  <script src="/js/script.js?v=20261212-fullcta" defer></script>
+  <script src="/js/script.js?v=20261212-marquee" defer></script>
 </body>
 </html>

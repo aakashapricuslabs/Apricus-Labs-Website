@@ -314,14 +314,12 @@
     });
   }
 
-  /* ---------------- Customer marquee: pause / play ---------------- */
-  document.querySelectorAll("[data-marquee-toggle]").forEach(function (btn) {
-    var strip = btn.closest(".trust-strip");
-    var marquee = strip && strip.querySelector("[data-marquee]");
-    if (!marquee) return;
-    btn.addEventListener("click", function () {
-      var paused = marquee.classList.toggle("is-paused");
-      btn.setAttribute("aria-pressed", paused ? "true" : "false");
+  /* ---------------- Customer marquee: tap or press Enter to pause ---------------- */
+  document.querySelectorAll("[data-marquee]").forEach(function (marquee) {
+    function toggle() { marquee.classList.toggle("is-paused"); }
+    marquee.addEventListener("click", toggle);
+    marquee.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); }
     });
   });
 

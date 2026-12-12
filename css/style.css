@@ -3089,66 +3089,44 @@ h3, h4 { letter-spacing: -0.008em; }
 .resource-actions .btn { width: 100%; }
 
 /* =====================================================================
-   Customer marquee — homepage "Trusted by" strip.
-   Moves slowly left to right, pauses on hover or with the pause button,
-   and stands still for visitors who ask for reduced motion.
+   Customer marquee: homepage strip under the hero.
+   One full-width row that moves slowly left to right, edge to edge, with
+   nothing static in it. Three copies of the list keep the loop seamless
+   on very wide screens. It pauses while hovered, focused or tapped, and
+   stands still for visitors who ask for reduced motion.
    ===================================================================== */
-.trust-strip { padding: 1.1rem 0 1.25rem; }
-.trust-strip .trust-strip-inner {
-  display: grid; grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-areas: "label badges" "marquee toggle";
-  align-items: center; gap: 0.6rem 1rem; justify-content: stretch;
-}
-.trust-strip .trust-strip-label { grid-area: label; margin: 0; }
-.trust-strip .trust-badges { grid-area: badges; justify-content: flex-end; gap: 0.25rem; }
-.trust-strip .trust-badges img { height: 28px; }
-.trust-strip .trust-badges a { font-size: 0.78rem; }
-.logo-marquee { grid-area: marquee; }
-.marquee-toggle { grid-area: toggle; }
-.logo-marquee {
-  position: relative; overflow: hidden; min-width: 0;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
-  mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
-}
+.trust-strip { padding: 1.5rem 0; overflow: hidden; }
+.logo-marquee { position: relative; width: 100%; overflow: hidden; cursor: default; }
+.logo-marquee:focus-visible { outline: 2px solid var(--leaf); outline-offset: -2px; }
 .logo-marquee-inner { display: flex; width: max-content; animation: logo-marquee-ltr 70s linear infinite; }
-.logo-marquee:hover .logo-marquee-inner, .logo-marquee.is-paused .logo-marquee-inner { animation-play-state: paused; }
-@keyframes logo-marquee-ltr { from { transform: translateX(-50%); } to { transform: translateX(0); } }
-.logo-marquee-track { display: flex; align-items: center; gap: 2.75rem; margin: 0; padding: 0.25rem 1.375rem; list-style: none; }
-.logo-chip { display: inline-flex; align-items: center; gap: 0.65rem; flex-shrink: 0; white-space: nowrap; }
+.logo-marquee:hover .logo-marquee-inner,
+.logo-marquee:focus-visible .logo-marquee-inner,
+.logo-marquee.is-paused .logo-marquee-inner { animation-play-state: paused; }
+@keyframes logo-marquee-ltr { from { transform: translateX(-33.3333%); } to { transform: translateX(0); } }
+.logo-marquee-track { display: flex; align-items: center; gap: 3rem; margin: 0; padding: 0.25rem 1.5rem; list-style: none; }
+.logo-chip { display: inline-flex; align-items: center; gap: 0.7rem; flex-shrink: 0; white-space: nowrap; }
 .logo-chip img {
-  height: 40px; width: auto; object-fit: contain;
+  height: 42px; width: auto; object-fit: contain;
   filter: grayscale(1) contrast(1.05); mix-blend-mode: multiply; opacity: 0.78;
   transition: filter var(--ease), opacity var(--ease);
 }
 .logo-chip:hover img { filter: none; opacity: 1; }
-.logo-chip span { font-size: 0.86rem; font-weight: 600; color: var(--text-soft); }
-.logo-chip.is-name-only span { font-size: 0.95rem; color: var(--ink); letter-spacing: -0.005em; }
+.logo-chip span { font-size: 0.9rem; font-weight: 600; color: var(--text-soft); }
+.logo-chip.is-name-only span { font-size: 0.98rem; color: var(--ink); letter-spacing: -0.005em; }
 .logo-chip.is-name-only::before {
   content: ""; width: 0.45rem; height: 0.45rem; border-radius: 50%;
   background: var(--copper); box-shadow: 0 0 0 3px var(--copper-tint); flex-shrink: 0;
 }
-.marquee-toggle {
-  display: inline-grid; place-items: center; width: 2rem; height: 2rem; padding: 0;
-  border-radius: 50%; border: 1px solid var(--border-strong); background: #FFFFFF;
-  color: var(--text-soft); cursor: pointer; transition: color var(--ease), border-color var(--ease);
-}
-.marquee-toggle svg { width: 12px; height: 12px; fill: currentColor; }
-.marquee-toggle .icon-play, .marquee-toggle[aria-pressed="true"] .icon-pause { display: none; }
-.marquee-toggle[aria-pressed="true"] .icon-play { display: block; }
-.marquee-toggle:hover { color: var(--ink); border-color: var(--ink); }
-.marquee-toggle:focus-visible { outline: 2px solid var(--leaf); outline-offset: 2px; }
 @media (max-width: 640px) {
-  .trust-strip .trust-strip-inner { grid-template-areas: "label label" "marquee toggle" "badges badges"; gap: 0.75rem; }
-  .trust-strip .trust-strip-label { text-align: center; }
-  .trust-strip .trust-badges { justify-content: center; }
+  .trust-strip { padding: 1.1rem 0; }
   .logo-chip img { height: 32px; }
   .logo-marquee-track { gap: 2rem; padding: 0.25rem 1rem; }
   .logo-marquee-inner { animation-duration: 55s; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .logo-marquee { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+  .logo-marquee { overflow-x: auto; }
   .logo-marquee-inner { animation: none; }
-  .logo-marquee-track[aria-hidden="true"], .marquee-toggle { display: none; }
+  .logo-marquee-track[aria-hidden="true"] { display: none; }
 }
 
 /* =====================================================================
