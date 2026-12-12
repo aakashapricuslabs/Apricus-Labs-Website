@@ -3095,29 +3095,28 @@ h3, h4 { letter-spacing: -0.008em; }
    on very wide screens. It pauses while hovered, focused or tapped, and
    stands still for visitors who ask for reduced motion.
    ===================================================================== */
-.trust-strip { padding: 1.5rem 0; overflow: hidden; }
-.logo-marquee { position: relative; width: 100%; overflow: hidden; cursor: default; }
+.trust-strip { padding: 1.6rem 0; overflow: hidden; }
+.logo-marquee {
+  position: relative; width: 100%; overflow: hidden; cursor: default;
+  /* Space between logos grows with the screen, so one cycle of the ten logos is
+     always wider than the screen and no logo shows twice at once. 726px is the
+     combined width of the ten logos. */
+  --mq-gap: max(4.5rem, calc((100vw - 726px) / 10 + 1rem));
+}
 .logo-marquee:focus-visible { outline: 2px solid var(--leaf); outline-offset: -2px; }
-.logo-marquee-inner { display: flex; width: max-content; animation: logo-marquee-ltr 70s linear infinite; }
+/* Duration is set by the site script to keep the speed at 42 px per second; 40s is the fallback. */
+.logo-marquee-inner { display: flex; width: max-content; animation: logo-marquee-ltr 40s linear infinite; }
 .logo-marquee:hover .logo-marquee-inner,
 .logo-marquee:focus-visible .logo-marquee-inner,
 .logo-marquee.is-paused .logo-marquee-inner { animation-play-state: paused; }
 @keyframes logo-marquee-ltr { from { transform: translateX(-33.3333%); } to { transform: translateX(0); } }
-.logo-marquee-track { display: flex; align-items: center; gap: 3rem; margin: 0; padding: 0.25rem 1.5rem; list-style: none; }
-.logo-chip { display: inline-flex; align-items: center; gap: 0.7rem; flex-shrink: 0; white-space: nowrap; }
-.logo-chip img { height: 42px; width: auto; object-fit: contain; mix-blend-mode: multiply; } /* full colour, as on the customer cards */
-.logo-chip span { font-size: 0.9rem; font-weight: 600; color: var(--text-soft); }
-.logo-chip.is-name-only span { font-size: 0.98rem; color: var(--ink); letter-spacing: -0.005em; }
-.logo-chip.is-name-only::before {
-  content: ""; width: 0.45rem; height: 0.45rem; border-radius: 50%;
-  background: var(--copper); box-shadow: 0 0 0 3px var(--copper-tint); flex-shrink: 0;
+.logo-marquee-track {
+  display: flex; align-items: center; gap: var(--mq-gap);
+  margin: 0; padding: 0.25rem calc(var(--mq-gap) / 2); list-style: none;
 }
-@media (max-width: 640px) {
-  .trust-strip { padding: 1.1rem 0; }
-  .logo-chip img { height: 32px; }
-  .logo-marquee-track { gap: 2rem; padding: 0.25rem 1rem; }
-  .logo-marquee-inner { animation-duration: 55s; }
-}
+.logo-chip { display: inline-flex; align-items: center; flex-shrink: 0; }
+/* Logos at their natural size (never enlarged, so they stay sharp) and in full colour */
+.logo-chip img { display: block; width: auto; height: auto; max-height: 61px; mix-blend-mode: multiply; }
 @media (prefers-reduced-motion: reduce) {
   .logo-marquee { overflow-x: auto; }
   .logo-marquee-inner { animation: none; }

@@ -314,7 +314,18 @@
     });
   }
 
-  /* ---------------- Customer marquee: tap or press Enter to pause ---------------- */
+  /* ---------------- Customer marquee: steady speed; tap or press Enter to pause ---------------- */
+  var MARQUEE_PX_PER_SECOND = 42;
+  function setMarqueeSpeed() {
+    document.querySelectorAll("[data-marquee]").forEach(function (m) {
+      var inner = m.querySelector(".logo-marquee-inner"), track = m.querySelector(".logo-marquee-track");
+      if (inner && track && track.offsetWidth) inner.style.animationDuration = (track.offsetWidth / MARQUEE_PX_PER_SECOND).toFixed(1) + "s";
+    });
+  }
+  setMarqueeSpeed();
+  window.addEventListener("load", setMarqueeSpeed);
+  var marqueeResize;
+  window.addEventListener("resize", function () { clearTimeout(marqueeResize); marqueeResize = setTimeout(setMarqueeSpeed, 200); });
   document.querySelectorAll("[data-marquee]").forEach(function (marquee) {
     function toggle() { marquee.classList.toggle("is-paused"); }
     marquee.addEventListener("click", toggle);
