@@ -19,6 +19,7 @@
     { "source": "/APRICUS%20LABS%20PRIVATE%20LIMITED%2027001%20final%20icv.pdf", "destination": "/certificates/apricus-labs-iso-27001-2022.pdf", "permanent": true },
     { "source": "/APRICUS LABS PRIVATE LIMITED 27001 final icv.pdf", "destination": "/certificates/apricus-labs-iso-27001-2022.pdf", "permanent": true },
     { "source": "/eam", "destination": "/ems", "permanent": true },
+    { "source": "/use-cases/maharashtra-sd-wan", "destination": "/case-studies/igr-maharashtra-sd-wan", "permanent": true },
     { "source": "/index", "destination": "/", "permanent": true }
   ],
   "headers": [

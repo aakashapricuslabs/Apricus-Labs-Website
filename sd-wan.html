@@ -24,8 +24,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/style.css?v=20261212-usecases">
-  <link rel="stylesheet" href="/css/pages/sd-wan.css?v=20261212-usecases">
+  <link rel="stylesheet" href="/css/style.css?v=20261212-cases">
+  <link rel="stylesheet" href="/css/pages/sd-wan.css?v=20261212-cases">
   <script>document.documentElement.classList.add('js')</script>
   <script type="application/ld+json">
   {
@@ -474,33 +474,47 @@
       </div>
     </section>
 
-    <!-- Use case: Government of Maharashtra concept note -->
+    <!-- Case studies -->
     <section class="section section-light" id="case-study" aria-labelledby="case-study-title">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow">Use case</p>
-          <h2 class="section-title" id="case-study-title">Apricus SD-WAN for Maharashtra's property registration network</h2>
-          <p class="lede">From a concept note Apricus Labs prepared for the Government of Maharashtra.</p>
+          <p class="eyebrow">Case studies</p>
+          <h2 class="section-title" id="case-study-title">Apricus SD-WAN in production</h2>
+          <p class="lede">578 sites for IGR Maharashtra and 3,000 substation sites for BESCOM.</p>
         </div>
         <article class="case-card">
           <div>
-            <ul class="pill-row" role="list"><li class="pill">750+ offices</li><li class="pill pill-note">Concept note</li></ul>
-            <h3>One resilient network for every registration office</h3>
-            <p>Property registration, digital document storage and online validation run from more than 750 urban, semi-urban and rural offices. Costly MPLS links and manual recovery from outages put those services at risk. The Apricus SD-WAN design combines MPLS, broadband and LTE at each office, puts registration traffic first and manages the whole network from one dashboard.</p>
+            <ul class="pill-row" role="list"><li class="pill">Government of Maharashtra</li><li class="pill">Case study</li></ul>
+            <h3>IGR Maharashtra: one resilient network for property registration</h3>
+            <p>The Inspector General of Registration (IGR) runs property registration, digital document storage and online validation from more than 750 offices. Apricus SD-WAN replaced costly MPLS dependence and manual failover with an active-active hybrid of MPLS, broadband and LTE, managed from one dashboard.</p>
             <ul class="uc-points">
-              <li>Automatic failover between links at every office</li>
-              <li>Encrypted tunnels, firewall integration and central security policy</li>
-              <li>NE-05 to NE-25 at offices, NE-x60Q at regional hubs, NE-x90Q at the data centre</li>
+              <li>Sub-second automatic failover between links at every site</li>
+              <li>Registration and validation traffic prioritised at peak citizen hours</li>
+              <li>IPsec tunnels, next-generation firewalls and standard security policies</li>
             </ul>
-            <p class="case-link"><a class="btn-link" href="/use-cases/maharashtra-sd-wan">Read the full use case</a></p>
+            <p class="case-link"><a class="btn-link" href="/case-studies/igr-maharashtra-sd-wan">Read the IGR case study</a></p>
           </div>
           <div class="case-metrics">
-            <div class="case-metric"><b>750+</b><span>Offices in the network</span></div>
+            <div class="case-metric"><b>578</b><span>Sites connected</span></div>
+            <div class="case-metric"><b>578</b><span>Devices actively monitored</span></div>
             <div class="case-metric"><b>3</b><span>Link types: MPLS, broadband and LTE</span></div>
-            <div class="case-metric"><b>1</b><span>Dashboard for configuration and monitoring</span></div>
-            <div class="case-metric"><b>6 Gbps</b><span>Edge throughput at the data centre</span></div>
+            <div class="case-metric"><b>&lt;1 s</b><span>Automatic failover</span></div>
           </div>
         </article>
+        <div class="related uc-more">
+          <a class="tile" href="/case-studies/bescom-smart-grid-sd-wan">
+            <span class="tile-tag">Case study</span>
+            <h3>BESCOM: substations to SCADA</h3>
+            <p>Encrypted VPN tunnels, IP whitelisting and intelligent routing for cellular M2M links from 3,000 substation sites.</p>
+            <span class="tile-more">Read the BESCOM case study <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="tile" href="/customers#case-studies">
+            <span class="tile-tag">All stories</span>
+            <h3>Customers, case studies and use cases</h3>
+            <p>Every Apricus Labs case study, plus AIOps and NDR concept notes for the Government of Maharashtra.</p>
+            <span class="tile-more">See all <span aria-hidden="true">→</span></span>
+          </a>
+        </div>
       </div>
     </section>
 
@@ -631,6 +645,6 @@
   </footer>
   <!-- ===== /FOOTER ===== -->
 
-  <script src="/js/script.js?v=20261212-usecases" defer></script>
+  <script src="/js/script.js?v=20261212-cases" defer></script>
 </body>
 </html>

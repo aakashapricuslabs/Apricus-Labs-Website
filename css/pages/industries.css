@@ -125,3 +125,5 @@
 .sector-usecases-lede { margin: -0.4rem 0 1rem; color: var(--muted); max-width: 46rem; }
 .sector-usecase { margin-top: 1.25rem; max-width: 52rem; color: var(--text-soft); }
 .sector-usecase a { color: var(--leaf); text-underline-offset: 3px; }
+.sector-casecard { margin-top: 1.75rem; }
+.sector-case-kicker { margin-bottom: 0.5rem; font-size: 0.82rem; font-weight: 600; color: var(--leaf); }

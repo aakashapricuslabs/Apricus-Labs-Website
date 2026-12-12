@@ -3222,3 +3222,5 @@ html.has-dialog { overflow: hidden; }
 .case-card .uc-label { margin-top: 0.75rem; font-size: 0.82rem; color: var(--muted); }
 .uc-more { margin-top: 1rem; }
 .uc-more .tile { background: #FFFFFF; }
+.tile-tag { align-self: flex-start; padding: 0.2rem 0.6rem; border-radius: 999px; font-size: 0.72rem; font-weight: 600; background: var(--leaf-tint); border: 1px solid rgba(45, 103, 97, 0.18); color: var(--leaf); }
+.tile-tag.tile-tag-note { background: rgba(214, 155, 109, 0.14); border-color: rgba(154, 90, 44, 0.28); color: #82461E; }

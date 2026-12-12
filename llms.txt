@@ -25,8 +25,11 @@ Contact: info@apricuslabs.in. Website: https://apricuslabs.io
 - [Certifications](https://apricuslabs.io/certifications)
 - [Customers & case studies](https://apricuslabs.io/customers)
 
+## Case studies
+- [IGR, Government of Maharashtra: SD-WAN](https://apricuslabs.io/case-studies/igr-maharashtra-sd-wan): Apricus SD-WAN connects 578 sites of the Inspector General of Registration (750+ offices) over MPLS, broadband and LTE, with sub-second failover, IPsec encryption and central management.
+- [BESCOM: SD-WAN and IoT for smart grid connectivity](https://apricuslabs.io/case-studies/bescom-smart-grid-sd-wan): Apricus SD-WAN secures cellular M2M links from 3,000 substation sites to BESCOM's central SCADA system.
+
 ## Use cases (concept notes prepared for the Government of Maharashtra)
-- [SD-WAN for Maharashtra's property registration network](https://apricuslabs.io/use-cases/maharashtra-sd-wan): one network for 750+ offices over MPLS, broadband and LTE, with automatic failover and central management.
 - [AIOps for Maharashtra government IT operations](https://apricuslabs.io/use-cases/maharashtra-aiops): Apricus EMS with AIOps for state data centres, networks and citizen services.
 - [NDR for Maharashtra government cyber defence](https://apricuslabs.io/use-cases/maharashtra-ndr): network visibility, threat detection and forensics for the State Cyber Department, MahaIT and departments.
 

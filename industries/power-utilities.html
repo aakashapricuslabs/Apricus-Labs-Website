@@ -25,8 +25,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/style.css?v=20261212-usecases">
-  <link rel="stylesheet" href="/css/pages/industries.css?v=20261212-usecases">
+  <link rel="stylesheet" href="/css/style.css?v=20261212-cases">
+  <link rel="stylesheet" href="/css/pages/industries.css?v=20261212-cases">
   <script>document.documentElement.classList.add('js')</script>
   <!-- Structured data: Organization (identical on every page) -->
   <script type="application/ld+json">
@@ -117,7 +117,7 @@
         "name": "Does Apricus Labs work with power distribution companies?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. BESCOM, the electricity distribution company serving Bengaluru and surrounding districts in Karnataka, is an Apricus Labs customer. A case study will be published once approved."
+          "text": "Yes. BESCOM, the electricity distribution company serving Bengaluru and surrounding districts in Karnataka, is an Apricus Labs customer. Apricus SD-WAN secures cellular links from 3,000 BESCOM substation sites to its central SCADA system; see the BESCOM case study."
         }
       }
     ]
@@ -337,8 +337,26 @@
             <span class="customer-name">BESCOM</span>
           </li>
         </ul>
-        <div class="tbd-block sector-case"><strong>Case study to be added:</strong> an approved case study for BESCOM: scope, products used and outcomes, cleared by the customer for publication.</div>
-        <p class="sector-more"><a class="btn-link" href="/customers">See all customers and case studies</a></p>
+        <article class="case-card sector-casecard">
+          <div>
+            <p class="sector-case-kicker">Case study: Apricus SD-WAN and IoT</p>
+            <h3>BESCOM: secure cellular links from substations to central SCADA</h3>
+            <p>Remote substations relied on leased lines, radio and standard mobile links with coverage gaps, frequent outages and high costs. Substation protection and automation devices now send real-time telemetry over industrial GPRS modems and M2M SIMs, secured by Apricus SD-WAN with encrypted VPN tunnels, IP whitelisting, intelligent routing and central monitoring.</p>
+            <ul class="uc-points">
+              <li>Faster fault detection and power restoration</li>
+              <li>No expensive wired line roll-outs to remote sites</li>
+              <li>A platform ready for 4G and 5G</li>
+            </ul>
+            <p class="case-link"><a class="btn-link" href="/case-studies/bescom-smart-grid-sd-wan">Read the BESCOM case study</a></p>
+          </div>
+          <div class="case-metrics">
+            <div class="case-metric"><b>3,000</b><span>Sites connected</span></div>
+            <div class="case-metric"><b>3,000</b><span>Devices actively monitored</span></div>
+            <div class="case-metric"><b>M2M</b><span>Cellular SIM links, urban and rural</span></div>
+            <div class="case-metric"><b>SCADA</b><span>Real-time telemetry to the control centre</span></div>
+          </div>
+        </article>
+        <p class="sector-more"><a class="btn-link" href="/customers#case-studies">See all customers and case studies</a></p>
       </div>
     </section>
     <section class="section section-light" id="faq" aria-labelledby="faq-title">
@@ -363,7 +381,7 @@
           <details class="faq-item">
             <summary>Does Apricus Labs work with power distribution companies?</summary>
             <div class="faq-answer">
-              <p>Yes. BESCOM, the electricity distribution company serving Bengaluru and surrounding districts in Karnataka, is an Apricus Labs customer. A case study will be published once approved.</p>
+              <p>Yes. BESCOM, the electricity distribution company serving Bengaluru and surrounding districts in Karnataka, is an Apricus Labs customer. Apricus SD-WAN secures cellular links from 3,000 BESCOM substation sites to its central SCADA system. Read the <a href="/case-studies/bescom-smart-grid-sd-wan">BESCOM case study</a>.</p>
             </div>
           </details>
         </div>
@@ -499,6 +517,6 @@
   </footer>
   <!-- ===== /FOOTER ===== -->
 
-  <script src="/js/script.js?v=20261212-usecases" defer></script>
+  <script src="/js/script.js?v=20261212-cases" defer></script>
 </body>
 </html>

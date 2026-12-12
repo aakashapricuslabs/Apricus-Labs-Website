@@ -40,8 +40,11 @@ Supply the fact → replace the placeholder (search the code for `class="tbd`). 
 
 ## Case studies (home, customers, every industry page, every product page)
 - [ ] 3 approved case studies (Police, Power utilities, Telecom suggested): customer, challenge, products used, 2–3 outcome numbers, a quote with name & designation, written approval
-- [x] Government of Maharashtra concept notes published as use cases (not case studies): `/use-cases/maharashtra-sd-wan`, `/use-cases/maharashtra-aiops`, `/use-cases/maharashtra-ndr`. Linked from home, customers, EMS, NDR, SD-WAN, government buyers and the government and police industry pages. Prices from the notes are deliberately left out.
-- [ ] Confirm whether the IGR (Inspector General of Registration) can be named on the SD-WAN use case
+- [x] Case studies published: `/case-studies/igr-maharashtra-sd-wan` (578 sites) and `/case-studies/bescom-smart-grid-sd-wan` (3,000 sites), from ALPL_WEBSITE_USED_CASE.docx. The old `/use-cases/maharashtra-sd-wan` URL redirects to the IGR case study.
+- [x] AIOps and NDR concept notes published as use cases: `/use-cases/maharashtra-aiops`, `/use-cases/maharashtra-ndr`. Prices from the notes are deliberately left out.
+- [ ] "28 states served" and "7 years of operational excellence" (in the case study doc) conflict with the homepage (5+ states, founded 2022): not published until confirmed
+- [ ] Homepage "20+ sites connected" vs 578 (IGR) + 3,000 (BESCOM) sites in the case studies: confirm the figure
+- [ ] Written approval from IGR and BESCOM to publish their case studies
 - [ ] CMMI Level 3, ITIL V4, SOC 2, Startup India recognition and MSME seed funding (listed in the AIOps note): send certificates or recognition numbers before they go on the site
 
 ## Apricus EMS
