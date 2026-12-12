@@ -3105,12 +3105,7 @@ h3, h4 { letter-spacing: -0.008em; }
 @keyframes logo-marquee-ltr { from { transform: translateX(-33.3333%); } to { transform: translateX(0); } }
 .logo-marquee-track { display: flex; align-items: center; gap: 3rem; margin: 0; padding: 0.25rem 1.5rem; list-style: none; }
 .logo-chip { display: inline-flex; align-items: center; gap: 0.7rem; flex-shrink: 0; white-space: nowrap; }
-.logo-chip img {
-  height: 42px; width: auto; object-fit: contain;
-  filter: grayscale(1) contrast(1.05); mix-blend-mode: multiply; opacity: 0.78;
-  transition: filter var(--ease), opacity var(--ease);
-}
-.logo-chip:hover img { filter: none; opacity: 1; }
+.logo-chip img { height: 42px; width: auto; object-fit: contain; mix-blend-mode: multiply; } /* full colour, as on the customer cards */
 .logo-chip span { font-size: 0.9rem; font-weight: 600; color: var(--text-soft); }
 .logo-chip.is-name-only span { font-size: 0.98rem; color: var(--ink); letter-spacing: -0.005em; }
 .logo-chip.is-name-only::before {
