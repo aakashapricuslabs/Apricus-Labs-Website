@@ -3156,6 +3156,7 @@ h3, h4 { letter-spacing: -0.008em; }
    ===================================================================== */
 .module-cta {
   position: relative; margin-top: 2.5rem;
+  grid-column: 1 / -1; /* span the full row, also inside two-column module layouts */
   display: flex; align-items: center; justify-content: space-between; gap: 1.25rem 2rem;
   padding: 1.25rem 1.5rem 1.25rem 1.75rem; border-radius: 16px;
   background:
@@ -3168,6 +3169,7 @@ h3, h4 { letter-spacing: -0.008em; }
   content: ""; position: absolute; left: 0; top: 1rem; bottom: 1rem; width: 3px;
   border-radius: 0 3px 3px 0; background: var(--copper);
 }
+.ems-split > .module-cta, .sdw-split > .module-cta { margin-top: 0; } /* the grid gap already spaces it */
 .module-cta-text { margin: 0; display: grid; gap: 0.2rem; max-width: 46rem; }
 .module-cta-text strong { color: var(--ink); font-size: 1.05rem; font-weight: 600; letter-spacing: -0.01em; }
 .module-cta-text span { color: var(--text-soft); font-size: 0.92rem; }
