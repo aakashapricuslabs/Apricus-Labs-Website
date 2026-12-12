@@ -25,8 +25,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/style.css?v=20261212-nocrumbs">
-  <link rel="stylesheet" href="/css/pages/use-cases.css?v=20261212-nocrumbs">
+  <link rel="stylesheet" href="/css/style.css?v=20261212-visuals">
+  <link rel="stylesheet" href="/css/pages/use-cases.css?v=20261212-visuals">
   <script>document.documentElement.classList.add('js')</script>
   <!-- Structured data: Organization (identical on every page) -->
   <script type="application/ld+json">
@@ -266,12 +266,10 @@
           <h2 class="section-title" id="solution-title">Cellular M2M connectivity secured by Apricus SD-WAN</h2>
           <p class="lede">Telemetry travels from each substation to the control centre in four steps.</p>
         </div>
-        <ol class="uc-flow">
-          <li><h3>Substation devices</h3><p>Substation protection and automation (SPB) devices capture real-time electrical parameters and trigger protective actions.</p></li>
-          <li><h3>GPRS modems and M2M SIMs</h3><p>Industrial GPRS modems send the data over existing cellular networks on M2M SIM cards, reaching urban and rural sites alike.</p></li>
-          <li><h3>Apricus SD-WAN layer</h3><p>SD-WAN appliances encrypt, filter and route the traffic so high-priority SCADA data arrives reliably.</p></li>
-          <li><h3>Central SCADA</h3><p>Secure, continuous data streams feed real-time grid visualisation, automated fault detection and remote switching.</p></li>
-        </ol>
+        <figure class="ig" aria-labelledby="bescom-cap">
+          <div class="ig-flow"><div class="ig-node"><span class="ig-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12L13 2z"/></svg></span><span class="ig-node-body"><span class="ig-node-title">Substation devices</span><span class="ig-node-text">SPB devices capture electrical parameters and trigger protection</span></span></div><div class="ig-link"><span class="ig-link-label">Telemetry</span></div><div class="ig-node"><span class="ig-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12v9"/><circle cx="12" cy="10" r="1.6"/><path d="M8.5 6.5a5 5 0 0 0 0 7M15.5 6.5a5 5 0 0 1 0 7M5.7 3.7a9 9 0 0 0 0 12.6M18.3 3.7a9 9 0 0 1 0 12.6"/></svg></span><span class="ig-node-body"><span class="ig-node-title">GPRS modems and M2M SIMs</span><span class="ig-node-text">Existing cellular networks, urban and rural</span></span></div><div class="ig-link"><span class="ig-link-label">Encrypted VPN</span></div><div class="ig-node is-key"><span class="ig-icon is-ink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="5" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M7.3 11 16.8 6.2M7.3 13l9.5 4.8"/></svg></span><span class="ig-node-body"><span class="ig-node-title">Apricus SD-WAN layer</span><span class="ig-node-text">IP whitelisting, intelligent routing, monitoring</span></span></div><div class="ig-link"><span class="ig-link-label">Secure stream</span></div><div class="ig-node"><span class="ig-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="m7 13 3-3 2.5 2.5L17 8M8 21h8M12 17v4"/></svg></span><span class="ig-node-body"><span class="ig-node-title">Central SCADA</span><span class="ig-node-text">Grid visualisation, fault detection, remote switching</span></span></div></div>
+          <figcaption class="ig-caption" id="bescom-cap">How telemetry travels from each substation to BESCOM's control centre.</figcaption>
+        </figure>
         <h3 class="uc-subtitle">The SD-WAN security and routing layer</h3>
         <div class="feature-grid feature-grid-3 uc-grid-4">
           <article class="feature-item">
@@ -466,6 +464,6 @@
   </footer>
   <!-- ===== /FOOTER ===== -->
 
-  <script src="/js/script.js?v=20261212-nocrumbs" defer></script>
+  <script src="/js/script.js?v=20261212-visuals" defer></script>
 </body>
 </html>

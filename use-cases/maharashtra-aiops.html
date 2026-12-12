@@ -25,8 +25,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/style.css?v=20261212-nocrumbs">
-  <link rel="stylesheet" href="/css/pages/use-cases.css?v=20261212-nocrumbs">
+  <link rel="stylesheet" href="/css/style.css?v=20261212-visuals">
+  <link rel="stylesheet" href="/css/pages/use-cases.css?v=20261212-visuals">
   <script>document.documentElement.classList.add('js')</script>
   <!-- Structured data: Organization (identical on every page) -->
   <script type="application/ld+json">
@@ -266,6 +266,11 @@
           <h2 class="section-title" id="design-title">Eight AIOps capabilities in Apricus EMS</h2>
           <p class="lede">AIOps applies machine learning, predictive analytics and automation to the operational data the state already produces.</p>
         </div>
+        <figure class="ig ig-noise" aria-labelledby="noise-cap" style="margin:0 0 2rem">
+          <div class="ig-bars"><div class="ig-bar-row"><span class="ig-bar-label"><strong>Before correlation</strong>Every raw event and alert across the state estate</span><span class="ig-bar-track" style="--w:100%"><span class="ig-bar-fill"></span><span class="ig-bar-value">All alerts</span></span></div><div class="ig-bar-row"><span class="ig-bar-label"><strong>After AI event correlation</strong>Related events grouped into one incident</span><span class="ig-bar-track" style="--w:10%"><span class="ig-bar-fill is-good"></span><span class="ig-bar-value">Up to 90% less alert noise</span></span></div></div>
+          <div class="ig-steps"><span class="ig-step"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>Correlated incident</span><span class="ig-step-arrow" aria-hidden="true">→</span><span class="ig-step"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>Root cause identified</span><span class="ig-step-arrow" aria-hidden="true">→</span><span class="ig-step"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 0 5 5L12 19a2.1 2.1 0 0 1-3-3l7.5-7.5a4 4 0 0 0-2-2z"/></svg>Automated or guided fix</span></div>
+          <figcaption class="ig-caption" id="noise-cap">AI event correlation in Apricus EMS cuts alert noise by up to 90%, then traces each incident to its cause.</figcaption>
+        </figure>
         <div class="feature-grid feature-grid-3 uc-grid-4">
           <article class="feature-item">
             <h3>Unified operations visibility</h3>
@@ -533,6 +538,6 @@
   </footer>
   <!-- ===== /FOOTER ===== -->
 
-  <script src="/js/script.js?v=20261212-nocrumbs" defer></script>
+  <script src="/js/script.js?v=20261212-visuals" defer></script>
 </body>
 </html>

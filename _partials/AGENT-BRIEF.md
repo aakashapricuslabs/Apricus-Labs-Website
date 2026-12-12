@@ -134,3 +134,8 @@ The page ends with a `.cta-band` section (h2 + p + `.btn-row`) before `</main>`.
 
 ## Trust centre
 - Certifications live inside `/trust` (section `#certifications` with `#iso-27001`, `#iso-9001`, `#make-in-india`, `#gem-certified-user`). `/certifications` is a noindex stub that forwards to `/trust`, keeping any `#fragment`. Link new content to `/trust#...`, never to `/certifications`. Menus and footer show one item, "Trust centre & certifications".
+
+## Infographics and background gradients
+- Section backgrounds carry soft teal (top) and copper (bottom) radial light; alternate sections mirror it. Keep washes under 0.10 opacity so contrast stays AA.
+- Infographics are HTML, not images, so they reflow on mobile: `figure.ig` with `.ig-flow` (nodes `.ig-node` joined by `.ig-link` with an optional `.ig-link-label`), `.ig-layers`/`.ig-band`, `.ig-bars`, `.ig-hub` + `.ig-sites`, `.ig-boundary`. Add `.is-vertical` to a flow for narrow columns. Every figure needs a `figcaption.ig-caption`.
+- Connectors animate a gentle dash; `prefers-reduced-motion` turns it off. Diagrams show only what each product does; they never draw data passing between products.

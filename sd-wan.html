@@ -24,8 +24,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/style.css?v=20261212-nocrumbs">
-  <link rel="stylesheet" href="/css/pages/sd-wan.css?v=20261212-nocrumbs">
+  <link rel="stylesheet" href="/css/style.css?v=20261212-visuals">
+  <link rel="stylesheet" href="/css/pages/sd-wan.css?v=20261212-visuals">
   <script>document.documentElement.classList.add('js')</script>
   <script type="application/ld+json">
   {
@@ -283,10 +283,19 @@
           </ul>
           <p class="sdw-copy">The result: resilient connectivity that scales with your organisation, without multiplying management overhead.</p>
         </div>
-        <div class="media-placeholder" role="img" aria-label="Screenshot of the Apricus SD-WAN orchestrator dashboard (to be added)">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 17-5-5-9 9"/></svg>
-          <span>Orchestrator dashboard screenshot to be added</span>
-        </div>
+        <!-- ig:sdwan-orchestrator -->
+        <figure class="ig ig-wan" aria-labelledby="wan-cap">
+          <div class="ig-hub"><span class="ig-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg></span><div><strong>Apricus SD-WAN orchestrator</strong><span>Policies, zero-touch provisioning and monitoring</span></div></div>
+          <div class="ig-drops" aria-hidden="true"><span class="ig-drops-bar"></span><i></i><i></i><span class="ig-drops-label">One policy, every site</span></div>
+          <div class="ig-sites">
+            <div class="ig-site"><span class="ig-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v16"/><path d="M15 9h4a1 1 0 0 1 1 1v11"/><path d="M8 8h3M8 12h3M8 16h3M3 21h18"/></svg></span><span class="ig-node-title">Branch office</span><span class="ig-chips"><span class="ig-chip">Broadband</span><span class="ig-chip is-standby">4G/5G</span></span></div>
+            <div class="ig-site"><span class="ig-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span class="ig-node-title">District hub</span><span class="ig-chips"><span class="ig-chip">MPLS</span><span class="ig-chip">Broadband</span><span class="ig-chip is-standby">4G/5G</span></span></div>
+            <div class="ig-site"><span class="ig-icon is-ink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="7" rx="1.5"/><rect x="4" y="14" width="16" height="7" rx="1.5"/><path d="M8 6.5h.01M8 17.5h.01M12 6.5h4M12 17.5h4"/></svg></span><span class="ig-node-title">Data centre</span><span class="ig-chips"><span class="ig-chip">MPLS</span><span class="ig-chip">Internet</span></span></div>
+          </div>
+          <div class="ig-legend"><span>Active link</span><span class="is-standby">Failover link</span></div>
+          <figcaption class="ig-caption" id="wan-cap">Each site uses the best available link for each application and fails over automatically when a link degrades.</figcaption>
+        </figure>
+        <!-- /ig:sdwan-orchestrator -->
         <div class="module-cta">
           <p class="module-cta-text"><strong>See every site from one control plane</strong><span>We show zero-touch roll-out, policies and monitoring for a network with many sites.</span></p>
           <a class="btn btn-primary" href="/contact?interest=Apricus%20SD-WAN%20demo#contact-form" data-demo data-product="Apricus SD-WAN" data-module="Central orchestration" data-track="click_demo">Request a demo<span class="visually-hidden">: Apricus SD-WAN, Central orchestration</span></a>
@@ -642,6 +651,6 @@
   </footer>
   <!-- ===== /FOOTER ===== -->
 
-  <script src="/js/script.js?v=20261212-nocrumbs" defer></script>
+  <script src="/js/script.js?v=20261212-visuals" defer></script>
 </body>
 </html>
