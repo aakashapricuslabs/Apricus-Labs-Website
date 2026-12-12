@@ -27,7 +27,7 @@ redirects from the old certificate PDF names, security headers and caching. Verc
 | `/ems`, `/ndr`, `/sd-wan` | Products: Apricus EMS, Apricus NDR, Apricus SD-WAN |
 | `/industries`, `/industries/*` | Government & PSUs, Police, Power utilities, Telecom, Education, MSSPs |
 | `/government` | Government buyers (GeM, Make in India, tenders) |
-| `/customers`, `/trust`, `/certifications` | Proof & trust |
+| `/customers`, `/trust` (certificates included; `/certifications` forwards here) | Proof & trust |
 | `/resources`, `/resources/*`, `/faq` | Guides, explainers, FAQ |
 | `/about`, `/partners`, `/careers`, `/contact` | Company |
 | `/privacy`, `/terms`, `/thank-you`, `404.html` | Legal & system |

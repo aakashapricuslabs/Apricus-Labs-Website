@@ -1,5 +1,5 @@
 /* =====================================================================
-   Trust pages: /trust, /certifications, /customers
+   Trust pages: /trust (certificates merged in), /customers
    Page-specific layout only. Shared components live in /css/style.css.
    ===================================================================== */
 
@@ -96,3 +96,10 @@
 ul.customer-grid { list-style: none; margin: 0; padding: 0; }
 .case-card h3 .tbd { font-size: 0.75em; }
 .case-card blockquote.quote p { margin: 0; }
+
+/* Certificates inside the trust centre */
+.cert-tiles { margin-top: 0.5rem; }
+.cert-help { margin-top: 1.5rem; max-width: 46rem; color: var(--text-soft); font-size: 0.95rem; }
+.cert-help a { color: var(--leaf); text-underline-offset: 3px; }
+.cert-section .cert-title { font-size: clamp(1.45rem, 2.4vw, 1.9rem); }
+.cert-section { scroll-margin-top: 80px; }

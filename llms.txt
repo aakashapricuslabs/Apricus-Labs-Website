@@ -22,7 +22,7 @@ Contact: info@apricuslabs.in. Website: https://apricuslabs.io
 
 ## Trust
 - [Trust centre](https://apricuslabs.io/trust)
-- [Certifications](https://apricuslabs.io/certifications)
+- [Certifications](https://apricuslabs.io/trust#certifications)
 - [Customers & case studies](https://apricuslabs.io/customers)
 
 ## Case studies
